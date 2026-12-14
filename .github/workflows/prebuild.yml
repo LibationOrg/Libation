@@ -52,25 +52,30 @@ jobs:
             exit 1
           fi
 
-      - name: Get build verion and dotnet target version
+      - name: Get build version and dotnet target version
         id: get_version
         run: |
           PROPS_FILE="Directory.Build.props"
           PROPS_URL="https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.get_sha.outputs.commit-sha }}/$PROPS_FILE"
-          wget $PROPS_URL
-          echo "Build Proprities retrieved from latest [$PROPS_FILE]($PROPS_URL) " \
-               "on [${{ inputs.release-branch }}](https://github.com/${{ github.repository }}/tree/${{ inputs.release-branch }})"  >> $GITHUB_STEP_SUMMARY
+          if ! wget -q "$PROPS_URL" -O props.xml; then
+            PROPS_FILE="Source/AppScaffolding/AppScaffolding.csproj"
+            PROPS_URL="https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.get_sha.outputs.commit-sha }}/$PROPS_FILE"
+            wget -q "$PROPS_URL" -O props.xml
+          fi
+          echo "props-file=${PROPS_FILE}" >> "${GITHUB_OUTPUT}"
+          echo "Build Properties retrieved from latest [$PROPS_FILE]($PROPS_URL) " \
+               "on [${{ inputs.release-branch }}](https://github.com/${{ github.repository }}/tree/${{ inputs.release-branch }})" >> $GITHUB_STEP_SUMMARY
           echo "| Property | Value |" >> $GITHUB_STEP_SUMMARY
           echo "|----------|-------|" >> $GITHUB_STEP_SUMMARY
           
-          build_version="$(sed -En 's/.*<Version>(.*)<\/Version>.*/\1/p' ./$PROPS_FILE)"
+          build_version="$(sed -En 's/.*<Version>(.*)<\/Version>.*/\1/p' ./props.xml)"
           echo "build-version=${build_version}" >> "${GITHUB_OUTPUT}"
           echo "| Build Version | $build_version |" >> $GITHUB_STEP_SUMMARY
           
-          target_framework="$(sed -En 's/.*<TargetFramework>(.*)<\/TargetFramework>.*/\1/p' ./$PROPS_FILE)"
+          target_framework="$(sed -En 's/.*<TargetFramework>(.*)<\/TargetFramework>.*/\1/p' ./props.xml)"
           echo "| Target Framework | $target_framework |" >> $GITHUB_STEP_SUMMARY
           
-          dotnet_version="$(sed -En 's/net([0-9]+).*/\1/p' <<< $target_framework).x"
+          dotnet_version="$(sed -En 's/net([0-9]+).*/\1/p' <<< "$target_framework").x"
           echo "dotnet-version=${dotnet_version}" >> "${GITHUB_OUTPUT}"
           echo "| Dotnet Version | $dotnet_version |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
@@ -83,12 +88,12 @@ jobs:
         run: |
           version_tag="v${{ steps.get_version.outputs.build-version }}"
           echo "version-tag=${version_tag}" >> "${GITHUB_OUTPUT}"
-          if (gh api repos/MBucari/Libation/git/ref/tags/$version_tag --silent); then            
-            PROPS_FILE="Directory.Build.props"
-            PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ inputs.release-branch }}/Directory.Build.props"
+          if gh api "repos/${{ github.repository }}/git/ref/tags/$version_tag" --silent; then
+            PROPS_FILE="${{ steps.get_version.outputs.props-file }}"
+            PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ inputs.release-branch }}/$PROPS_FILE"
             echo ":x: The $version_tag release tag [already exists](https://github.com/${{ github.repository }}/releases/tag/$version_tag). " \
-                 "Try editing the \`<Version number>\` in [$PROPS_FILE]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
+                 "Try editing the \`<Version>\` in [$PROPS_FILE]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
             exit 1
           else
-            echo ":white_check_mark: Building ${{ github.repository }} release with tag \`$version_tag"\` >> $GITHUB_STEP_SUMMARY
+            echo ":white_check_mark: Building ${{ github.repository }} release with tag \`$version_tag\`" >> $GITHUB_STEP_SUMMARY
           fi
