@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="350"
         x:Class="LibationAvalonia.Dialogs.SetupDialog"
 		WindowStartupLocation="CenterScreen"
-		Width="500" Height="350"
+		Width="500" SizeToContent="Height"
 		Icon="/Assets/libation.ico"
         Title="Welcome to Libation"
 		ShowInTaskbar="True"
@@ -17,7 +17,7 @@
 		HorizontalAlignment="Stretch"
 		RowDefinitions="*,Auto,Auto">
 		
-		<TextBlock Grid.Row="0" TextWrapping="Wrap" Text="This appears to be your first time using Libation or a previous setup was incomplete.
+		<TextBlock Grid.Row="0" Margin="0,0,0,10" TextWrapping="Wrap" Text="This appears to be your first time using Libation or a previous setup was incomplete.
 &#xa;
 &#xa;Please fill in a few settings. You can also change these settings later.
 &#xa;
@@ -72,11 +72,13 @@
 		
 		<Button
 			Grid.Row="2"
-			Width="480"
+			HorizontalAlignment="Stretch"
+			HorizontalContentAlignment="Center"
 			Click="ReturningUser_Click">
 
 			<TextBlock
 				TextAlignment="Center"
+				TextWrapping="Wrap"
 				Text="RETURNING USER&#xa;&#xa;I have previously installed Libation. This is an upgrade or re-install."/>
 		
 		</Button>		
