@@ -1,7 +1,7 @@
 # build-windows.yml
 # Reusable workflow that builds the Windows versions of Libation.
 ---
-name: build
+name: Build Windows
 
 on:
   workflow_call:
@@ -44,6 +44,11 @@ jobs:
             artifact_stem: Libation
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          
+      - name: Override version in props file
+        run: (Get-Content -Path "Directory.Build.props" -Raw) -replace '(<Version>).*(</Version>)', '${1}14.5.1${2}' | Set-Content -Path "Directory.Build.props" -NoNewline
       
       - uses: actions/setup-dotnet@v6
         with:
@@ -85,12 +90,6 @@ jobs:
         id: zip
         working-directory: ./bin
         run: |
-          $delfiles = @(
-            "WindowsConfigApp.exe",
-            "WindowsConfigApp.runtimeconfig.json",
-            "WindowsConfigApp.deps.json")
-          
-          foreach ($file in $delfiles){ if (test-path $file){ Remove-Item $file } }
           
           # Both UIs publish as Libation.exe. upload-artifact's if-no-files-found only proves the zip exists,
           # which it does whether or not the app is inside it, so say outright that it has to be.
@@ -142,4 +141,3 @@ jobs:
           path: ./bin/${{ steps.setup.outputs.setup }}
           if-no-files-found: error
           retention-days: ${{ inputs.retention-days }}
-

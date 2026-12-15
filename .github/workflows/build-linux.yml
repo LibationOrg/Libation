@@ -1,7 +1,7 @@
 # build-linux.yml
 # Reusable workflow that builds the Linux and MacOS (x64 and arm64) versions of Libation.
 ---
-name: build
+name: Build Linux
 
 on:
   workflow_call:
@@ -38,6 +38,11 @@ jobs:
       RUNTIME_ID: "linux-${{ inputs.architecture }}"
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          
+      - name: Override version in props file
+        run: sed -Ei 's/(<Version>).*(<\/Version>)/\1${{ inputs.libation-version }}\2/' Directory.Build.props
       
       - uses: actions/setup-dotnet@v6
         with:

@@ -1,7 +1,7 @@
 # validate.yml
 # Validates that Libation will build on a pull request or push to master.
 ---
-name: validate
+name: Validate Builds
 
 on:
   push:
@@ -16,31 +16,25 @@ on:
       - .github/workflows/**
 
 jobs:
-  get_version:
-    runs-on: ubuntu-slim
-    outputs:
-      version: ${{ steps.get_version.outputs.version }}
-    steps:
-      - name: Get version
-        id: get_version
-        run: |
-          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Source/AppScaffolding/AppScaffolding.csproj"
-          version="$(grep -Eio -m 1 '<Version>.*</Version>' ./AppScaffolding.csproj | sed -r 's/<\/?Version>//g')"
-          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+  prebuild:
+    uses: ./.github/workflows/get-version-info.yml
+    secrets: inherit
+      
   build:
-    needs: [get_version]
+    needs: [prebuild]
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
-      libation-version: ${{ needs.get_version.outputs.version }}
+      libation-version: ${{ needs.prebuild.outputs.build-version }}
+      dotnet-version: ${{ needs.prebuild.outputs.dotnet-version }}
       retention-days: 14
       run-unit-tests: true
       
   docker:
-    needs: [get_version]
+    needs: [prebuild]
     uses: ./.github/workflows/docker.yml
     with:
-      version: ${{ needs.get_version.outputs.version }}
+      version: ${{ needs.prebuild.outputs.build-version }}
       release: false
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}

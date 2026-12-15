@@ -1,7 +1,7 @@
 # build-mac.yml
 # Reusable workflow that builds the MacOS (x64 and arm64) versions of Libation.
 ---
-name: build
+name: Build macOS
 
 on:
   workflow_call:
@@ -41,6 +41,11 @@ jobs:
           p12-password: ${{ secrets.DISTRIBUTION_SIGNING_CERT_PW }}       
           
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          
+      - name: Override version in props file
+        run: sed -i '' -E 's/(<Version>).*(<\/Version>)/\1${{ inputs.libation-version }}\2/' Directory.Build.props
       
       - uses: actions/setup-dotnet@v6
         with:

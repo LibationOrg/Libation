@@ -1,45 +1,79 @@
 # release.yml
 # Builds and creates the release on any tags starting with a `v`
 ---
-name: release
+name: Release
+
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      build-docker:
+        type: boolean
+        default: true
+        description: 'Build Docker?'
+      build-windows:
+        type: boolean
+        default: true
+        description: "Build for Windows"
+      build-macos:
+        type: boolean
+        default: true
+        description: "Build for macOS"
+      build-linux:
+        type: boolean
+        default: true
+        description: "Build for linux"
+      publish-r2r:
+        type: boolean
+        default: true
+        description: 'Compile Ready-to-Run?'
+      run-unit-tests:
+        type: boolean
+        description: "Run unit tests before build?"
+      docker-release:
+        type: boolean
+        default: true
+        description: 'Debugging: Release docker image?'
+      version-override:
+        type: string
+        description: 'Debugging: Version number override'
+
 jobs:
-  prerelease:
-    runs-on: ubuntu-slim
-    outputs:
-      version: ${{ steps.get_version.outputs.version }}
-    steps:
-      - name: Get tag version
-        id: get_version
-        run: |
-          export TAG="${{ github.ref_name }}"
-          echo "version=${TAG#v}" >> "${GITHUB_OUTPUT}"
+  prebuild:
+    uses: ./.github/workflows/get-version-info.yml
+    secrets: inherit
+    with:
+      version-override: ${{ inputs.version-override }}
+      #validate only if building at least one platform, otherwise release won't run, no tag will be created, and so duplicate tags don't matter
+      validate-version-tag: ${{ inputs.build-windows != '' || inputs.build-macos != '' || inputs.build-linux != '' }}
 
   docker:
-    needs: [prerelease]
+    if: ${{ inputs.build-docker }}
+    needs: [prebuild]
     uses: ./.github/workflows/docker.yml
     with:
-      version: ${{ needs.prerelease.outputs.version }}
-      release: true
+      version: ${{ needs.prebuild.outputs.build-version }}
+      release: ${{ inputs.docker-release }}
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
       docker_token: ${{ secrets.DOCKERHUB_TOKEN }}
 
   build:
-    needs: [prerelease]
+    needs: [prebuild]
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
-      libation-version: ${{ needs.prerelease.outputs.version }}
-      publish-r2r: true
+      build-windows: ${{ inputs.build-windows }}
+      build-linux: ${{ inputs.build-linux }}
+      build-macos: ${{ inputs.build-macos }}
+      libation-version: ${{ needs.prebuild.outputs.build-version }}
+      dotnet-version: ${{ needs.prebuild.outputs.dotnet-version }}
+      publish-r2r: ${{ inputs.publish-r2r }}
+      run-unit-tests: ${{ inputs.run-unit-tests }}
       release: true
 
   release:
-    needs: [prerelease, build]
-    runs-on: ubuntu-latest
+    needs: [prebuild, build]
+    runs-on: ubuntu-slim
     steps:
       - name: Download Chardonnay, Linux, and Mac artifacts
         uses: actions/download-artifact@v8
@@ -59,7 +93,8 @@ jobs:
         id: release
         uses: softprops/action-gh-release@v3
         with:
-          name: Libation ${{ needs.prerelease.outputs.version }}
+          name: Libation ${{ needs.prebuild.outputs.build-version }}
+          tag_name: ${{ needs.prebuild.outputs.version-tag }}
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true
