@@ -214,11 +214,27 @@ public partial class DownloadOptions
 
 			using var session = cdm.OpenSession();
 			var challenge = session.GetLicenseChallenge(dash);
-			var licenseMessage = await ExecuteWithTransientRetryAsync(
-				() => api.WidevineDrmLicense(libraryBook.Book.AudibleProductId, challenge),
-				libraryBook.Book.AudibleProductId,
-				"Widevine DRM license exchange",
-				token);
+			string licenseMessage;
+			try
+			{
+				licenseMessage = await ExecuteWithTransientRetryAsync(
+					() => api.WidevineDrmLicense(libraryBook.Book.AudibleProductId, challenge),
+					libraryBook.Book.AudibleProductId,
+					"Widevine DRM license exchange",
+					token);
+			}
+			catch (AudibleApi.ApiErrorException)
+			{
+				var psshs = dash.DescribePsshs(Cdm.WidevineContentProtection);
+				Serilog.Log.Logger.Warning(
+					"Widevine DRM license exchange failed for {Asin} (DrmType={DrmType}, Format={ContentFormat}). MPD Widevine PSSH count={PsshCount}: {@Psshs}",
+					libraryBook.Book.AudibleProductId,
+					contentLic.DrmType,
+					contentLic.ContentMetadata?.ContentReference?.ContentFormat,
+					psshs.Count,
+					psshs);
+				throw;
+			}
 			var keys = session.ParseLicense(licenseMessage);
 			return LicenseInfo.Create(contentLic, keys.Select(k => new KeyData(k.Kid.ToByteArray(bigEndian: true), k.Key)));
 		}
