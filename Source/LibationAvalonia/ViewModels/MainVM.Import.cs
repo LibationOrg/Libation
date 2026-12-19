@@ -232,7 +232,7 @@ public partial class MainVM
 				await MessageBox.Show(
 					MainWindow,
 					mismatchEx.Message,
-					"Wrong Amazon Account",
+					Strings.WrongAmazonAccount,
 					MessageBoxButtons.OK,
 					MessageBoxIcon.Warning);
 			}

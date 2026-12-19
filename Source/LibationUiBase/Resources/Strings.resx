@@ -27,6 +27,12 @@
   <data name="AboutDialog_Donate" xml:space="preserve">
     <value>Donate</value>
   </data>
+  <data name="AboutDialog_IncludePreReleases" xml:space="preserve">
+    <value>Include pre-releases</value>
+  </data>
+  <data name="AboutDialog_IncludePreReleasesTip" xml:space="preserve">
+    <value>Include pre-release versions (alphas, betas, and release candidates) for this check without changing Settings.</value>
+  </data>
   <data name="AboutDialog_LibationIsUpToDateCheck" xml:space="preserve">
     <value>Libation is up to date. Check Again.</value>
   </data>
@@ -320,11 +326,11 @@ Library</value>
     <value>- {0} ({1}). Next attempt {2}.</value>
     <comment>{0} = reason, {1} = title count, e.g. "3 titles", {2} = when</comment>
   </data>
-  <data name="BackupRequest_DownloadNotQueued" xml:space="preserve">
-    <value>Download not queued</value>
-  </data>
   <data name="BackupRequest_DownloadATitleOnItsOwn" xml:space="preserve">
     <value>download a title on its own to try it now</value>
+  </data>
+  <data name="BackupRequest_DownloadNotQueued" xml:space="preserve">
+    <value>Download not queued</value>
   </data>
   <data name="BackupRequest_LibationFoundNoTitlesThatNeed" xml:space="preserve">
     <value>Libation found no titles that need downloading.
@@ -1918,6 +1924,12 @@ Please move or delete the account settings file &apos;{0}&apos;
   <data name="MainWindow_TakeAGuidedTourOfLibation2" xml:space="preserve">
     <value>Take a Guided _Tour of Libation</value>
   </data>
+  <data name="MainWindow_TrySigningInAgain" xml:space="preserve">
+    <value>{0}&#xD;
+&#xD;
+Try signing in again?</value>
+    <comment>{0} = why the sign-in was rejected</comment>
+  </data>
   <data name="MainWindow_UpgradeFailed" xml:space="preserve">
     <value>Upgrade Failed</value>
   </data>
@@ -3365,5 +3377,9 @@ Owned</value>
     <value>Remove&#xD;
 From&#xD;
 Wishlist</value>
+  </data>
+  <data name="WrongAmazonAccount" xml:space="preserve">
+    <value>Wrong Amazon Account</value>
+    <comment>Title of the message shown when the signed-in Amazon account is not the one this Libation account belongs to</comment>
   </data>
 </root>

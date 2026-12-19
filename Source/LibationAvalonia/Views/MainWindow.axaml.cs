@@ -30,8 +30,8 @@ public partial class MainWindow : ReactiveWindow<MainVM>
 		ApiExtended.AccountMismatchRetryHandler = ex => Dispatcher.UIThread.InvokeAsync(async () =>
 			await MessageBox.Show(
 				this,
-				$"{ex.Message}\r\n\r\nTry signing in again?",
-				"Wrong Amazon Account",
+				string.Format(Strings.MainWindow_TrySigningInAgain, ex.Message),
+				Strings.WrongAmazonAccount,
 				MessageBoxButtons.YesNo,
 				MessageBoxIcon.Warning) is DialogResult.Yes);
 

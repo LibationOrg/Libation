@@ -68,7 +68,7 @@
 					<NativeMenuItem Command="{Binding ShowTrashBinAsync}" Header="{Binding TrashBinMenuText}" Gesture="{OnPlatform macOS='alt+⌘+T'}" />
 					<NativeMenuItem Command="{Binding LaunchHangover}" Header="{x:Static res:Strings.MainWindow_LaunchHangover}" />
 					<NativeMenuItemSeparator />
-					<NativeMenuItem Command="{Binding ShowFindBetterQualityBooksAsync}" Header="Scan for Better Quality Audiobooks" />
+					<NativeMenuItem Command="{Binding ShowFindBetterQualityBooksAsync}" Header="{x:Static res:Strings.MainWindow_ScanForBetterQualityAudiobooks}" />
 					<NativeMenuItemSeparator />
 					<NativeMenuItem Command="{Binding StartWalkthroughAsync}" Header="{x:Static res:Strings.MainWindow_TakeAGuidedTourOfLibation}" />
 					<NativeMenuItem Command="{Binding ShowAboutAsync}" Header="{x:Static res:Strings.MainWindow_About}" />
