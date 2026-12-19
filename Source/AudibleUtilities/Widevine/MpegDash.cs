@@ -1,7 +1,9 @@
 ﻿using Mpeg4Lib.Boxes;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Linq;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.XPath;
@@ -45,14 +47,15 @@ public class MpegDash
 		return false;
 	}
 
+	private static bool matchesScheme(XElement psshEle, Guid protectionSystemId)
+		=> psshEle.Parent?.Attribute(XName.Get("schemeIdUri"))?.Value is string uuid
+		&& uuid.Equals(UuidPreamble + protectionSystemId.ToString(), StringComparison.OrdinalIgnoreCase);
+
 	public bool TryGetPssh(Guid protectionSystemId, [NotNullWhen(true)] out PsshBox? pssh)
 	{
 		foreach (var psshEle in DashMpd.XPathSelectElements("/dash:Period/dash:AdaptationSet/dash:ContentProtection/cenc:pssh", NamespaceManager))
 		{
-			if (psshEle?.Value?.Trim() is string psshStr
-				&& psshEle.Parent?.Attribute(XName.Get("schemeIdUri")) is XAttribute scheme
-				&& scheme.Value is string uuid
-				&& uuid.Equals(UuidPreamble + protectionSystemId.ToString(), StringComparison.OrdinalIgnoreCase))
+			if (psshEle?.Value?.Trim() is string psshStr && matchesScheme(psshEle, protectionSystemId))
 			{
 				Span<byte> buffer = new byte[psshStr.Length * 3 / 4];
 				if (Convert.TryFromBase64String(psshStr, buffer, out var written))
@@ -65,5 +68,36 @@ public class MpegDash
 		}
 		pssh = null;
 		return false;
+	}
+
+	/// <summary>
+	/// Returns a diagnostic summary of all &lt;cenc:pssh&gt; entries matching <paramref name="protectionSystemId"/>
+	/// (non-secret DASH manifest metadata) for troubleshooting Widevine DRM license errors.
+	/// </summary>
+	public IReadOnlyList<string> DescribePsshs(Guid protectionSystemId)
+	{
+		var results = new List<string>();
+		foreach (var psshEle in DashMpd.XPathSelectElements("/dash:Period/dash:AdaptationSet/dash:ContentProtection/cenc:pssh", NamespaceManager))
+		{
+			if (!matchesScheme(psshEle, protectionSystemId))
+				continue;
+
+			var cp = psshEle.Parent;
+			var adaptationSet = cp?.Parent;
+			var defaultKid = cp?.Attribute(XName.Get("default_KID", CencNamespace))?.Value;
+			var adaptationId = adaptationSet?.Attribute(XName.Get("id"))?.Value;
+			var contentType = adaptationSet?.Attribute(XName.Get("contentType"))?.Value;
+			var mimeType = adaptationSet?.Attribute(XName.Get("mimeType"))?.Value;
+			var codecs = adaptationSet?.Elements(XName.Get("Representation", MpegDashNamespace))
+				.Select(r => r.Attribute(XName.Get("codecs"))?.Value)
+				.Where(c => !string.IsNullOrEmpty(c))
+				.Distinct()
+				.ToArray();
+
+			var psshStr = psshEle.Value?.Trim() ?? string.Empty;
+			results.Add(
+				$"AdaptationSet[id={adaptationId ?? "?"},contentType={contentType ?? "?"},mimeType={mimeType ?? "?"},codecs={string.Join(',', codecs ?? [])},default_KID={defaultKid ?? "?"}] pssh={psshStr}");
+		}
+		return results;
 	}
 }
