@@ -7,6 +7,7 @@
   "LinuxAvalonia_RPM":       "Libation\\.\\d+\\.\\d+\\.\\d+.*?-linux-chardonnay-amd64\\.rpm",
   "MacOSAvalonia":           "Libation\\.\\d+\\.\\d+\\.\\d+.*?-macOS-chardonnay-x64\\.dmg",
   "LinuxAvalonia_Arm64":     "Libation\\.\\d+\\.\\d+\\.\\d+.*?-linux-chardonnay-arm64\\.deb",
+  "LinuxAvalonia_Arm64_DEB": "Libation\\.\\d+\\.\\d+\\.\\d+.*?-linux-chardonnay-arm64\\.deb",
   "LinuxAvalonia_Arm64_RPM": "Libation\\.\\d+\\.\\d+\\.\\d+.*?-linux-chardonnay-arm64\\.rpm",
   "MacOSAvalonia_Arm64":     "Libation\\.\\d+\\.\\d+\\.\\d+.*?-macOS-chardonnay-arm64\\.dmg"
 }
