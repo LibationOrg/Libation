@@ -109,6 +109,8 @@ public class LibationFiles
 	/// <summary>
 	/// Returns true if <paramref name="settingsFile"/> exists and the <see cref="Configuration.Books"/> property has a non-null, non-empty value.
 	/// Does not verify the existence of the <see cref="Configuration.Books"/> directory.
+	/// A file that can't be read right now is left alone. A file that can't be parsed is moved to
+	/// Settings.json.&lt;timestamp&gt;.bak and replaced with an empty one.
 	/// </summary>
 	/// <param name="settingsFile">File path to the Settings.json file</param>
 	public static bool SettingsFileIsValid(string settingsFile)
@@ -121,13 +123,21 @@ public class LibationFiles
 			var settingsJson = JObject.Parse(File.ReadAllText(settingsFile));
 			return !string.IsNullOrWhiteSpace(settingsJson[nameof(Configuration.Books)]?.Value<string>());
 		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			// Locked by another process (a sync client, an antivirus scan) or not readable right now.
+			// The contents may be fine, so leave the file alone.
+			StartupLog.Error(ex, $"Could not read settings file: {settingsFile}");
+			return false;
+		}
 		catch (Exception ex)
 		{
 			StartupLog.Error(ex, $"Failed to load settings file: {settingsFile}");
 			try
 			{
-				StartupLog.Information($"Deleting invalid settings file: {settingsFile}");
-				FileUtility.SaferDelete(settingsFile);
+				var backupFile = $"{settingsFile}.{DateTime.Now:yyyyMMdd-HHmmss}.bak";
+				StartupLog.Information($"Moving invalid settings file to: {backupFile}");
+				FileUtility.SaferMove(settingsFile, backupFile);
 				StartupLog.Information($"Creating a new, empty setting file: {settingsFile}");
 				try
 				{
@@ -139,9 +149,9 @@ public class LibationFiles
 					StartupLog.Error(createEx, $"Failed to create new settings file: {settingsFile}");
 				}
 			}
-			catch (Exception deleteEx)
+			catch (Exception moveEx)
 			{
-				StartupLog.Error(deleteEx, $"Failed to delete the invalid settings file: {settingsFile}");
+				StartupLog.Error(moveEx, $"Failed to move the invalid settings file: {settingsFile}");
 			}
 
 			return false;
