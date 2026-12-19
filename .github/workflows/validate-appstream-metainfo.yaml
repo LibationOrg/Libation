@@ -11,12 +11,17 @@ name: Validate MetaInfo
       - .github/workflows/validate-appstream-metainfo.yml
       - Source/LoadByOS/LinuxConfigApp/com.getlibation.Libation.metainfo.xml
 
+permissions:
+  contents: read
+
 jobs:
   validate-appstream-metainfo:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/flathub/flatpak-builder-lint:latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Check the MetaInfo file
         run: flatpak-builder-lint appstream Source/LoadByOS/LinuxConfigApp/com.getlibation.Libation.metainfo.xml

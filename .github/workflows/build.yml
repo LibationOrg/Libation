@@ -38,6 +38,19 @@ on:
         type: boolean
         default: true
         description: "Whether to build for Windows"
+    # Only the macOS build uses secrets, to sign and notarize the app.
+    secrets:
+      DISTRIBUTION_SIGNING_CERT:
+        required: false
+      DISTRIBUTION_SIGNING_CERT_PW:
+        required: false
+      APPLE_DEV_PASSWORD:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+
+permissions:
+  contents: read
 
 jobs:
   windows:
@@ -65,7 +78,11 @@ jobs:
       retention-days: ${{ inputs.retention-days }}
       architecture: ${{ matrix.architecture }}
       sign-app: ${{ inputs.release || vars.SIGN_MAC_APP_ON_VALIDATE == 'true' }}
-    secrets: inherit
+    secrets:
+      DISTRIBUTION_SIGNING_CERT: ${{ secrets.DISTRIBUTION_SIGNING_CERT }}
+      DISTRIBUTION_SIGNING_CERT_PW: ${{ secrets.DISTRIBUTION_SIGNING_CERT_PW }}
+      APPLE_DEV_PASSWORD: ${{ secrets.APPLE_DEV_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
 
   linux:
     if: ${{ inputs.build-linux }}

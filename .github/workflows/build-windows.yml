@@ -23,6 +23,9 @@ on:
       retention-days:
         type: number
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: "Windows-${{ matrix.release_name }}-${{ matrix.architecture }} (${{ matrix.ui }})"
@@ -43,14 +46,15 @@ jobs:
             release_name: chardonnay
             artifact_stem: Libation
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref }}
           
       - name: Override version in props file
         run: (Get-Content -Path "Directory.Build.props" -Raw) -replace '(<Version>).*(</Version>)', '${1}${{ inputs.libation-version }}${2}' | Set-Content -Path "Directory.Build.props" -NoNewline
       
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: ${{ inputs.dotnet-version }}
           dotnet-quality: "ga"
@@ -99,7 +103,7 @@ jobs:
           "artifact=$artifact" >> $env:GITHUB_OUTPUT
           Compress-Archive -Path * -DestinationPath "../$artifact"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.zip.outputs.artifact }}
           path: ./${{ steps.zip.outputs.artifact }}
@@ -135,7 +139,7 @@ jobs:
 
       - name: Upload installer artifact
         if: ${{ inputs.build-installer }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.setup.outputs.setup }}
           path: ./bin/${{ steps.setup.outputs.setup }}

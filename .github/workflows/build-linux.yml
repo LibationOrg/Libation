@@ -30,6 +30,9 @@ on:
           There must be a corresponding Bundle_$OS.sh script file in ./Scripts
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: "${{ inputs.OS }}-${{ inputs.architecture }}"
@@ -37,14 +40,15 @@ jobs:
     env:
       RUNTIME_ID: "linux-${{ inputs.architecture }}"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref }}
           
       - name: Override version in props file
         run: sed -Ei 's/(<Version>).*(<\/Version>)/\1${{ inputs.libation-version }}\2/' Directory.Build.props
       
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: ${{ inputs.dotnet-version }}
           dotnet-quality: "ga"
@@ -82,7 +86,7 @@ jobs:
           artifact=$(ls ./bundle)
           echo "artifact=${artifact}" >> "${GITHUB_OUTPUT}"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.bundle.outputs.artifact }}
           path: ./bundle/${{ steps.bundle.outputs.artifact }}

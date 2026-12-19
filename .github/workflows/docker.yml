@@ -20,24 +20,28 @@ on:
       docker_token:
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref }}
           
       - name: Override version in props file
         run: sed -Ei 's/(<Version>).*(<\/Version>)/\1${{ inputs.version }}\2/' Directory.Build.props
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
+        uses: docker/setup-qemu-action@v4.4.0
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Login to Docker Hub
         if: ${{ inputs.release }}
@@ -48,7 +52,7 @@ jobs:
 
       - name: Generate docker image tags
         id: metadata
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@v6.2.0
         with:
           # Pre-release versions (e.g. 14.3.0-rc.1) get only their version tag,
           # so `latest` keeps pointing at the newest stable release.
@@ -60,7 +64,7 @@ jobs:
             type=raw,value=${{ inputs.version }},enable=${{ inputs.release }}
 
       - name: Build and push image
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v7.4.0
         with:
           # Avoid default git context refs/pull/*/merge (breaks after PR merge or on some re-runs).
           context: .

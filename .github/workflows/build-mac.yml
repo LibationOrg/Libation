@@ -25,6 +25,19 @@ on:
         type: string
         description: "CPU architecture targeted by the build."
         required: true
+    # Used only when sign-app is true.
+    secrets:
+      DISTRIBUTION_SIGNING_CERT:
+        required: false
+      DISTRIBUTION_SIGNING_CERT_PW:
+        required: false
+      APPLE_DEV_PASSWORD:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -34,20 +47,21 @@ jobs:
       RUNTIME_ID: "osx-${{ inputs.architecture }}"
       WAIT_FOR_NOTARIZE: ${{ vars.WAIT_FOR_NOTARIZE == 'true' }}
     steps:    
-      - uses: apple-actions/import-codesign-certs@v7
+      - uses: apple-actions/import-codesign-certs@v7.2.0
         if: ${{ inputs.sign-app }}
         with: 
           p12-file-base64: ${{ secrets.DISTRIBUTION_SIGNING_CERT }}
           p12-password: ${{ secrets.DISTRIBUTION_SIGNING_CERT_PW }}       
           
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref }}
           
       - name: Override version in props file
         run: sed -i '' -E 's/(<Version>).*(<\/Version>)/\1${{ inputs.libation-version }}\2/' Directory.Build.props
       
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: ${{ inputs.dotnet-version }}
           dotnet-quality: "ga"
@@ -110,7 +124,7 @@ jobs:
             xcrun stapler staple "./bundle/${{ steps.bundle.outputs.artifact }}"
           fi
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.bundle.outputs.artifact }}
           path: ./bundle/${{ steps.bundle.outputs.artifact }}

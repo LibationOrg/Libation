@@ -31,6 +31,9 @@ on:
         description: "The tag name to use to create a release (only if inputs.validate-version-tag is true)"
         value: ${{ jobs.get-version-info.outputs.version-tag }}
 
+permissions:
+  contents: read
+
 env:
   VERSION_PROPERTY_FILE: 'Directory.Build.props'
 
@@ -44,8 +47,9 @@ jobs:
     steps:
     
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref }}
           sparse-checkout: ${{ env.VERSION_PROPERTY_FILE }}
           sparse-checkout-cone-mode: false
