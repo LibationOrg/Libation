@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using LibationAvalonia.Dialogs;
+using LibationAvalonia.Themes;
 using LibationFileManager;
 using LibationUiBase.Forms;
 using ReactiveUI.Avalonia;
@@ -122,6 +123,7 @@ static class Program
 		{
 			return AppBuilder.Configure<App>()
 				.UsePlatformDetect()
+				.UseDesktopFont()
 				.LogToTrace()
 				.UseReactiveUI(_ => { })
 				.AfterSetup(_ => SetupLock.Exit());
