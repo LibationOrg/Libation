@@ -36,8 +36,10 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 
 	public override async Task CancelAsync()
 	{
-		if (abDownloader is not null) await abDownloader.CancelAsync();
+		// Token first. Stopping the downloader makes RunAsync return false right away, on another thread, and
+		// ProcessAsync reports that as "Decrypt failed" unless the token is already cancelled when it checks.
 		if (cancellationTokenSource is not null) await cancellationTokenSource.CancelAsync();
+		if (abDownloader is not null) await abDownloader.CancelAsync();
 	}
 
 	public override async Task<StatusHandler> ProcessAsync(LibraryBook libraryBook)
@@ -113,42 +115,25 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 			// or a still-warming Amazon image cache for the 300x300 asset.
 			Serilog.Log.Verbose("Starting post-liberation finalization tasks");
 			var moveFilesTask = Task.Run(() => MoveFilesToBooksDir(libraryBook, finalStorageDir, result.ResultFiles, cancellationToken));
-			Task[] finalTasks =
-			[
+			await AwaitFinalizationTasksAsync(
 				moveFilesTask,
 				Task.Run(() => DownloadCoverArt(finalStorageDir, downloadOptions, cancellationToken)),
 				Task.Run(() => DownloadRecordsAsync(api, finalStorageDir, downloadOptions, cancellationToken)),
-				Task.Run(() => DownloadMetadataAsync(api, finalStorageDir, downloadOptions, cancellationToken)),
-			];
+				Task.Run(() => DownloadMetadataAsync(api, finalStorageDir, downloadOptions, cancellationToken)));
 
-			try
-			{
-				Serilog.Log.Verbose("Awaiting post-liberation finalization tasks");
-				await Task.WhenAll(finalTasks);
-			}
-			catch (Exception ex)
-			{
-				Serilog.Log.Verbose(ex, "An error occurred in the post-liberation finalization tasks");
-				//Swallow DownloadCoverArt, DownloadRecordsAsync, and DownloadMetadataAsync exceptions.
-				//Only fail if the downloaded audio files failed to move to Books directory
-				if (moveFilesTask.IsFaulted)
-					throw;
-			}
+			audioMovedToBooks = true;
 
-			audioMovedToBooks = moveFilesTask.IsCompletedSuccessfully;
+			// The move finished, so record the book before the folder icon, the one step left that a cancel can
+			// interrupt. Otherwise a cancel from here on leaves it NotLiberated and the next run downloads it again.
+			Serilog.Log.Verbose("Updating liberated status for {@Book}", libraryBook.LogFriendly());
+			await libraryBook.UpdateBookStatusAsync(LiberatedStatus.Liberated, Configuration.LibationVersion, audioFormat, audioVersion);
+			RecordDownloadForDailyLimit(libraryBook, result.ResultFiles);
 
-			if (moveFilesTask.IsCompletedSuccessfully && !cancellationToken.IsCancellationRequested)
-			{
-				// Same picture key as DownloadCoverArt so we hit the same Amazon asset (and Images cache) the parallel task likely just populated.
-				var folderIconPictureId = libraryBook.Book.PictureLarge ?? libraryBook.Book.PictureId;
-				await Task.Run(() => WindowsDirectory.SetCoverAsFolderIcon(folderIconPictureId, finalStorageDir, cancellationToken), cancellationToken);
-
-				Serilog.Log.Verbose("Updating liberated status for {@Book}", libraryBook.LogFriendly());
-				await libraryBook.UpdateBookStatusAsync(LiberatedStatus.Liberated, Configuration.LibationVersion, audioFormat, audioVersion);
-				RecordDownloadForDailyLimit(libraryBook, result.ResultFiles);
-				Serilog.Log.Verbose("Setting directory time for {@Book}", libraryBook.LogFriendly());
-				SetDirectoryTime(libraryBook, finalStorageDir);
-			}
+			// Same picture key as DownloadCoverArt so we hit the same Amazon asset (and Images cache) the parallel task likely just populated.
+			var folderIconPictureId = libraryBook.Book.PictureLarge ?? libraryBook.Book.PictureId;
+			await Task.Run(() => WindowsDirectory.SetCoverAsFolderIcon(folderIconPictureId, finalStorageDir, cancellationToken), cancellationToken);
+			Serilog.Log.Verbose("Setting directory time for {@Book}", libraryBook.LogFriendly());
+			SetDirectoryTime(libraryBook, finalStorageDir);
 
 			Serilog.Log.Verbose("Returning successful status handler for {@Book}", libraryBook.LogFriendly());
 			return new StatusHandler();
@@ -164,6 +149,26 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 			OnCompleted(libraryBook);
 			cancellationTokenSource.Dispose();
 			cancellationTokenSource = null;
+		}
+	}
+
+	/// <summary>
+	/// Waits for the post-download tasks. Only the move to Books decides the outcome: failures in the other tasks
+	/// (cover art, records, metadata) are logged and swallowed. A move that failed or was cancelled throws, so a
+	/// cancel during the move is reported as Cancelled instead of falling through to success.
+	/// </summary>
+	internal static async Task AwaitFinalizationTasksAsync(Task moveFilesTask, params Task[] otherTasks)
+	{
+		try
+		{
+			Serilog.Log.Verbose("Awaiting post-liberation finalization tasks");
+			await Task.WhenAll([moveFilesTask, .. otherTasks]);
+		}
+		catch (Exception ex)
+		{
+			Serilog.Log.Verbose(ex, "An error occurred in the post-liberation finalization tasks");
+			if (!moveFilesTask.IsCompletedSuccessfully)
+				await moveFilesTask;
 		}
 	}
 

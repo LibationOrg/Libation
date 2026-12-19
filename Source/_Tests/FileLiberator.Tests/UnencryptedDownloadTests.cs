@@ -116,7 +116,7 @@ public class UnencryptedDownloadTests
 		}
 	}
 
-	private sealed class Options(string url) : IDownloadOptions
+	internal sealed class Options(string url) : IDownloadOptions
 	{
 		public const string ProductId = "B0TEST2105";
 
