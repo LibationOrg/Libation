@@ -39,7 +39,8 @@ Choose the option that matches your situation:
   ```console
   libationcli set-status -d
   ```
-  Add `-p` (`--download-pending`) to also mark books whose files are missing on disk as *Download Pending*, or `-f` (`--force`) to re-check books already marked *Downloaded*.
+  Add `-p` (`--download-pending`) to also mark books whose files are missing on disk as *Download Pending*.
+  - Do **not** pass `-f` (`--force`) when checking files on disk: `-f` skips disk checking entirely and unconditionally sets the status (use it only with *one* of `-d` or `-p` when overriding status manually).
 
 ### 2. Files are in a different folder
 - **GUI:** **Import > Locate Audiobooks...** opens a folder picker, scans that directory recursively for audiobook files with matching ASINs, adds their paths to Libation's `FilePathCache`, and marks any matching books in your database as **Downloaded**.
