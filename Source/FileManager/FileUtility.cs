@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace FileManager;
@@ -71,6 +72,9 @@ public static class FileUtility
 			= Path.Combine(dir, filenameWithoutExtension.TruncateFilename(LongPath.MaxFilenameLength - fileExtension.Length))
 			.TruncateFilename(LongPath.MaxPathLength - fileExtension.Length);
 
+		// after truncating, so that names keep the length they have always had
+		fileStem = ToMacSmbForm(fileStem, IsOnMacSmbShare);
+
 		var fullfilename = removeInvalidWhitespace(fileStem) + fileExtension;
 
 		var i = 0;
@@ -81,6 +85,59 @@ public static class FileUtility
 		}
 
 		return fullfilename;
+	}
+
+	/// <summary>
+	/// The runs of a path that macOS decomposes. It leaves U+2000-U+2FFF and the compatibility ideographs
+	/// (U+F900-U+FAFF) alone, and decomposing those would replace one kanji with another.
+	/// </summary>
+	private static Regex macDecomposedRuns_regex { get; } = new(@"[^\u2000-\u2FFF\uF900-\uFAFF]+", RegexOptions.Compiled);
+
+	/// <summary>
+	/// Spell a path the way macOS lists it on an SMB share: with accents and kana voicing marks as separate
+	/// characters (NFD). The composed spelling (NFC), which is what Audible sends, opens a new folder at first but
+	/// can stop working once something has listed the folder above it. It then fails with "Could not find a part
+	/// of the path", while the decomposed spelling keeps working. Other volumes are left alone, because some of
+	/// them (NFS, and anything on Linux) can treat the two spellings as different names.
+	/// </summary>
+	/// <param name="isOnMacSmbShare">Only called for a path that has something to decompose.</param>
+	internal static string ToMacSmbForm(string path, Func<string, bool> isOnMacSmbShare)
+	{
+		string decomposed;
+		try
+		{
+			decomposed = macDecomposedRuns_regex.Replace(path, m => m.Value.Normalize(NormalizationForm.FormD));
+		}
+		catch (ArgumentException)
+		{
+			// Not valid Unicode, eg: truncated between the two halves of an emoji.
+			return path;
+		}
+
+		return decomposed != path
+			&& Encoding.UTF8.GetByteCount(decomposed) <= LongPath.MaxPathLength
+			&& isOnMacSmbShare(path)
+			? decomposed
+			: path;
+	}
+
+	private static bool IsOnMacSmbShare(string path)
+	{
+		if (!LongPath.IsOSX) return false;
+
+		try
+		{
+			// The book's folder may not exist yet, so ask about the nearest folder that does.
+			var existing = path;
+			while (!string.IsNullOrEmpty(existing) && !Directory.Exists(existing))
+				existing = Path.GetDirectoryName(existing);
+
+			return !string.IsNullOrEmpty(existing) && new DriveInfo(existing).DriveFormat == "smbfs";
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return false;
+		}
 	}
 
 	/// <summary>Use with full path, not file name. Valid path characters which are invalid file name characters will be retained: '\\', '/'</summary>
