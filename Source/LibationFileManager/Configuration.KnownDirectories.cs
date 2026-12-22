@@ -22,9 +22,12 @@ public partial class Configuration
 	/// Temp root for files the size of an audiobook. On Linux, file-hierarchy(7) keeps /tmp for small files, because it
 	/// is usually in RAM and may have a per-user quota, and says to use /var/tmp for larger ones.
 	/// TMPDIR still wins, and a snap can't be assumed to have access to /var/tmp.
+	/// Inside a Flatpak sandbox both /tmp and /var/tmp are private to the sandbox, so large downloads go to the
+	/// app's cache directory instead: it is on disk and lives in ~/.var/app/&lt;app-id&gt;/cache.
 	/// </summary>
 	private static string LargeFileTempPath
-		=> IsLinux && !IsRunningUnderSnap && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("TMPDIR")) && Directory.Exists("/var/tmp")
+		=> IsRunningUnderFlatpak ? Path.Combine(LocalCacheAppData, "tmp")
+		: IsLinux && !IsRunningUnderSnap && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("TMPDIR")) && Directory.Exists("/var/tmp")
 		? "/var/tmp"
 		: Path.GetTempPath();
 	public static string UserProfile => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Libation"));
@@ -74,6 +77,28 @@ public partial class Configuration
 		var dirFunc = directoryOptionsPaths.SingleOrDefault(dirFunc => dirFunc.directory == directory);
 		return dirFunc == default ? null : dirFunc.getPathFunc();
 	}
+	/// <summary>
+	/// The known-directory presets that make sense in this environment, in their original order.
+	/// Under Flatpak the folder Libation runs from is inside the read-only application image (/app), so
+	/// "the same folder that Libation is running from" can hold neither settings nor books and is left out.
+	/// </summary>
+	public static List<KnownDirectories> SelectableKnownDirectories(IEnumerable<KnownDirectories> directories)
+		=> SelectableKnownDirectories(directories, IsRunningUnderFlatpak);
+
+	internal static List<KnownDirectories> SelectableKnownDirectories(IEnumerable<KnownDirectories> directories, bool isFlatpak)
+	{
+		var selectable = new List<KnownDirectories>();
+		foreach (var directory in directories)
+		{
+			if (directory == KnownDirectories.None)
+				continue;
+			if (isFlatpak && directory == KnownDirectories.AppDir)
+				continue;
+			selectable.Add(directory);
+		}
+		return selectable;
+	}
+
 	public static KnownDirectories GetKnownDirectory(string directory)
 	{
 		// especially important so a very early call doesn't match null => LibationFiles

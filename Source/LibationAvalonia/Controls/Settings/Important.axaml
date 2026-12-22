@@ -83,7 +83,7 @@
 						FontStyle="Italic"
 						Opacity="0.8"
 						Margin="0,2,0,0"
-						Text="{Binding UseWebViewSnapMessage}" />
+						Text="{Binding UseWebViewSandboxMessage}" />
 				</StackPanel>
 			</CheckBox>
 

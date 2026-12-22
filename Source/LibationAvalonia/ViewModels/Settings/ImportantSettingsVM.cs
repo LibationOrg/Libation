@@ -129,14 +129,14 @@ public class ImportantSettingsVM : ViewModelBase
 	private TokenStorageMethod SelectedTokenStorageMethod
 		=> TokenStorageSettingsUi.MethodFromCheckbox(EncryptTokens);
 
-	public List<Configuration.KnownDirectories> KnownDirectories { get; } = new()
-	{
+	public List<Configuration.KnownDirectories> KnownDirectories { get; } = Configuration.SelectableKnownDirectories(
+	[
 		Configuration.KnownDirectories.LibationFiles,
 		Configuration.KnownDirectories.MyMusic,
 		Configuration.KnownDirectories.MyDocs,
 		Configuration.KnownDirectories.AppDir,
 		Configuration.KnownDirectories.UserProfile
-	};
+	]);
 
 	public string BooksText { get; } = Configuration.GetDescription(nameof(Configuration.Books));
 	public string SavePodcastsToParentFolderText { get; } = Configuration.GetDescription(nameof(Configuration.SavePodcastsToParentFolder));
@@ -149,9 +149,13 @@ public class ImportantSettingsVM : ViewModelBase
 		.ToArray();
 
 	public string UseWebViewText { get; } = Configuration.GetDescription(nameof(Configuration.UseWebView));
-	/// <summary>When true, the Use WebView setting is disabled (e.g. when running in Linux Snap to avoid portal/sandbox crashes).</summary>
-	public bool UseWebViewSettingDisabled => Configuration.IsRunningUnderSnap;
-	public string UseWebViewSnapMessage { get; } = Configuration.IsRunningUnderSnap ? "Disabled when running in Linux Snap (avoids login crash). Use external browser instead." : "";
+	/// <summary>When true, the Use WebView setting is disabled (e.g. when running in Linux Snap or Flatpak to avoid portal/sandbox crashes).</summary>
+	public bool UseWebViewSettingDisabled => Configuration.IsRunningInLinuxSandbox;
+	public string UseWebViewSandboxMessage { get; } = Configuration.IsRunningUnderSnap
+		? "Disabled when running in Linux Snap (avoids login crash). Use external browser instead."
+		: Configuration.IsRunningUnderFlatpak
+			? "Disabled when running as a Flatpak (avoids login crash). Use external browser instead."
+			: "";
 	public string CheckForUpgradesAtStartupText { get; } = Configuration.GetDescription(nameof(Configuration.CheckForUpgradesAtStartup));
 	public string CheckForUpgradesAtStartupTip { get; } = Configuration.GetHelpText(nameof(Configuration.CheckForUpgradesAtStartup));
 	public string CheckForPreReleaseText { get; } = Configuration.GetDescription(nameof(Configuration.CheckForPreRelease));

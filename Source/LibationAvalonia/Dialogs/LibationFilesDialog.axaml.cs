@@ -10,12 +10,12 @@ public partial class LibationFilesDialog : DialogWindow, ILibationInstallLocatio
 {
 	public class DirSelectOptions
 	{
-		public List<Configuration.KnownDirectories> KnownDirectories { get; } = new()
-		{
+		public List<Configuration.KnownDirectories> KnownDirectories { get; } = Configuration.SelectableKnownDirectories(
+		[
 			Configuration.KnownDirectories.UserProfile,
 			Configuration.KnownDirectories.AppDir,
 			Configuration.KnownDirectories.MyDocs
-		};
+		]);
 
 		public string? Directory { get; set; }
 	}

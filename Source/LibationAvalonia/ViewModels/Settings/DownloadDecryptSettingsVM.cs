@@ -34,15 +34,15 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 		_dailyDownloadLimitUnit = DailyDownloadLimitUnits.SingleOrDefault(u => u.Value == config.DailyDownloadLimitUnit) ?? DailyDownloadLimitUnits[0];
 	}
 
-	public List<Configuration.KnownDirectories> KnownDirectories { get; } = new()
-	{
+	public List<Configuration.KnownDirectories> KnownDirectories { get; } = Configuration.SelectableKnownDirectories(
+	[
 		Configuration.KnownDirectories.WinTemp,
 		Configuration.KnownDirectories.ApplicationData,
 		Configuration.KnownDirectories.UserProfile,
 		Configuration.KnownDirectories.AppDir,
 		Configuration.KnownDirectories.MyDocs,
 		Configuration.KnownDirectories.LibationFiles
-	};
+	]);
 
 	public void SaveSettings(Configuration config)
 	{

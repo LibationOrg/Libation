@@ -6,6 +6,31 @@
 
 New Libation releases are automatically packed into `.deb` and `.rpm` package and are available from the [Libation repository's releases page](https://github.com/rmcrackan/Libation/releases).
 
+## Flatpak
+
+Libation can run inside a Flatpak sandbox. The manifest is [Flatpak/com.getlibation.Libation.yml](https://github.com/LibationOrg/Libation/blob/master/Flatpak/com.getlibation.Libation.yml); it packages the `Libation.X.X.X-linux-chardonnay-ARCH.tar.gz` release tarballs.
+
+Install the bundle attached to a release:
+
+```bash
+flatpak install ./com.getlibation.Libation.flatpak
+```
+
+To build the bundle from a checkout, first refresh the tarball urls and checksums in the manifest for a release with `Scripts/Update_Flatpak_Manifest.sh X.X.X`, then:
+
+```bash
+flatpak-builder --user --install-deps-from=flathub --force-clean --repo=repo build-dir Flatpak/com.getlibation.Libation.yml
+flatpak build-bundle repo com.getlibation.Libation.flatpak com.getlibation.Libation
+```
+
+What is different under Flatpak:
+
+- Settings, the library database, logs and large temporary download files live in Libation's own directories under `~/.var/app/com.getlibation.Libation/` (`data/Libation` and `cache/Libation`). They are separate from a `.deb`/`.rpm` install and survive Flatpak updates.
+- Books default to `~/Music/Libation/Books`. `~/Music`, `~/Documents` and `~/Libation` are shared with the sandbox at the same paths, so books remain visible to the rest of your desktop. Any other folder can be picked with **Browse**, which goes through the desktop portal.
+- "The same folder that Libation is running from" is not offered: inside Flatpak that is the read-only application image.
+- The built-in browser for Audible sign-in is disabled (use external browser sign-in), the same as under Snap.
+- Libation does not self-upgrade under Flatpak. Updates come from the Flatpak bundle (or Flathub); the startup upgrade check can be turned off in Important settings.
+
 ## Snap
 
 If you install Libation from [Snapcraft](https://snapcraft.io/) (or another Snap channel), data lives under your home directory in versioned folders, for example `~/snap/libation/177/.local/share/Libation/`. Snap keeps a `current` symlink that points at the active revision. Each refresh can add a new numeric folder while copying config into it.
