@@ -17,7 +17,6 @@ services:
       - DISPLAY_WIDTH=1280
       - DISPLAY_HEIGHT=800
       - LIBATION_CONFIG_DIR=/config/Libation
-      - LIBATION_BOOKS_DIR=/data
     volumes:
       - ./config:/config/Libation
       - ./books:/data

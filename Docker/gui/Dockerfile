@@ -10,8 +10,7 @@ ENV APP_NAME="Libation" \
     KEEP_APP_RUNNING=1 \
     DISPLAY_WIDTH=1280 \
     DISPLAY_HEIGHT=800 \
-    LIBATION_CONFIG_DIR=/config/Libation \
-    LIBATION_BOOKS_DIR=/data
+    LIBATION_CONFIG_DIR=/config/Libation
 
 # Install GUI, X11, and helper dependencies.
 RUN . /opt/base/bin/cmn-pkg \

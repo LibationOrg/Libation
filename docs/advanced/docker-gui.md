@@ -21,9 +21,10 @@ The environment variables follow the same naming as the headless [Docker image](
 | `USER_UID` | `1000` | UID to run the GUI and own generated files (mapped to `USER_ID` at startup). |
 | `USER_GID` | `1000` | GID to run the GUI and own generated files (mapped to `GROUP_ID` at startup). |
 | `LIBATION_CONFIG_DIR` | `/config/Libation` | Directory for `Settings.json`, `AccountsSettings.json`, `LibationContext.db`, and logs. Kept in a subdirectory so it does not mix with `jlesage`'s own state in `/config`. |
-| `LIBATION_BOOKS_DIR` | `/data` | Directory where audiobooks are stored (matches the headless default). |
 | `LIBATION_MASTER_KEY_FILE` / `LIBATION_MASTER_KEY` | *(unset)* | Same encrypted-token key variables as the headless image. |
 | `DISPLAY_WIDTH` / `DISPLAY_HEIGHT` | `1280` / `800` | Browser desktop resolution (GUI-only). |
+
+Unlike the headless container, this image does not use `LIBATION_BOOKS_DIR`: the GUI reads and edits **Books location** directly in `Settings.json`. The example Compose file mounts `./books:/data` so you can point **Settings > Books location** at `/data` (or bind-mount your host path directly).
 
 ## Quick start
 
@@ -45,5 +46,5 @@ docker exec -u 1000:1000 -it libation-gui /usr/local/bin/libationcli list-accoun
 - **Locking:** If `libationcli` holds the lock when the GUI starts, `libation-gui` opens an `xterm` notice instead of colliding on the SQLite database. If the GUI is open when `libationcli` runs, `libationcli` exits non-zero with a clear error.
 - **Exec user:** Always pass `-u <USER_UID>:<USER_GID>` with `docker exec` so newly created logs, lockfiles, or refreshed tokens stay owned by the GUI user instead of `root`.
 - **Encrypted tokens:** There is no desktop keyring in the container. Supply `libation-master.key` in your mounted config directory (or set `LIBATION_MASTER_KEY_FILE` / `LIBATION_MASTER_KEY`). See [Docker Support](/docs/installation/docker#configuration).
-- **Sharing paths with the host:** If your `Settings.json` is shared with a host install, bind-mount the same absolute paths on both sides (for example `/home/you/Libation:/home/you/Libation` and `/home/you/Books:/home/you/Books`) and set `LIBATION_CONFIG_DIR=/home/you/Libation` and `LIBATION_BOOKS_DIR=/home/you/Books`.
+- **Sharing paths with the host:** If your `Settings.json` is shared with a host install, bind-mount the same absolute paths on both sides (for example `/home/you/Libation:/home/you/Libation` and `/home/you/Books:/home/you/Books`) and set `LIBATION_CONFIG_DIR=/home/you/Libation`.
 - **Network exposure:** `compose.yaml` binds port `5800` to `127.0.0.1` only. Put it behind a reverse proxy or VPN with authentication if you access it remotely.
