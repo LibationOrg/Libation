@@ -116,7 +116,7 @@ public class UploadToAudiobookshelf : Processable, IProcessable<UploadToAudioboo
 		catch (Exception ex)
 		{
 			var message = FormatUploadFailure(ex);
-			Serilog.Log.Logger.Error(ex, "Audiobookshelf upload failed; continuing as soft-failure. See log for details.");
+			Serilog.Log.Logger.Error(ex, "Error uploading {Book} to Audiobookshelf; continuing as soft-failure", libraryBook.LogFriendly());
 			OnStatusUpdate(message);
 			// Soft-fail: log the error but do not mark the book as failed
 			OnOutcomeDetermined(UploadOutcome.Failed, message);

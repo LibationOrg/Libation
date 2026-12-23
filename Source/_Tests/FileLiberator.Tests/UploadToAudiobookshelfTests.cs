@@ -13,7 +13,8 @@ using System.Threading.Tasks;
 namespace FileLiberator.Tests;
 
 /// <summary>
-	/// Configuration uses process-wide test state, so these tests must not run alongside others.
+/// <see cref="Configuration.CreateMockInstance"/> replaces the process-wide
+/// <see cref="Configuration.Instance"/>, so these tests must not run alongside others.
 /// </summary>
 [TestClass]
 [DoNotParallelize]
