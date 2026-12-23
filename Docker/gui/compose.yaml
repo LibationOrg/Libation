@@ -12,12 +12,13 @@ services:
       # Access the web UI at http://localhost:5800 (bound to localhost by default).
       - "127.0.0.1:5800:5800"
     environment:
-      - USER_ID=1000
-      - GROUP_ID=1000
+      - USER_UID=1000
+      - USER_GID=1000
       - DISPLAY_WIDTH=1280
       - DISPLAY_HEIGHT=800
-      - LIBATION_FILES_DIR=/config/Libation
+      - LIBATION_CONFIG_DIR=/config/Libation
+      - LIBATION_BOOKS_DIR=/data
     volumes:
       - ./config:/config/Libation
-      - ./books:/config/Books
+      - ./books:/data
       - /etc/localtime:/etc/localtime:ro

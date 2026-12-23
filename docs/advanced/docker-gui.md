@@ -8,8 +8,22 @@
 
 - `Docker/gui/Dockerfile` — installs the official Libation Chardonnay `.deb` on `jlesage/baseimage-gui:debian-12-v4` (`LIBATION_VERSION=latest`, or pin a specific release like `14.3.4`).
 - `Docker/gui/compose.yaml` — ready-to-run Docker Compose file exposing the web UI on `http://127.0.0.1:5800`.
-- `Docker/gui/libation-gui` and `Docker/gui/libationcli` — `flock` wrappers sharing `${LIBATION_FILES_DIR}/.libation.lock` so the GUI and scheduled/manual `libationcli` runs do not write to `LibationContext.db` or `AccountsSettings.json` at the same time.
+- `Docker/gui/entrypoint.sh` — maps `USER_UID` / `USER_GID` (matching the headless image) to `jlesage`'s `USER_ID` / `GROUP_ID` before launching `/init`.
+- `Docker/gui/libation-gui` and `Docker/gui/libationcli` — `flock` wrappers sharing `${LIBATION_CONFIG_DIR}/.libation.lock` so the GUI and scheduled/manual `libationcli` runs do not write to `LibationContext.db` or `AccountsSettings.json` at the same time.
 - `Docker/gui/startapp.sh` — starts the GUI wrapper inside the container's Openbox session.
+
+## Configuration interface
+
+The environment variables follow the same naming as the headless [Docker image](/docs/installation/docker#environment-variables) wherever they overlap:
+
+| Env Var | Default | Description |
+| --- | --- | --- |
+| `USER_UID` | `1000` | UID to run the GUI and own generated files (mapped to `USER_ID` at startup). |
+| `USER_GID` | `1000` | GID to run the GUI and own generated files (mapped to `GROUP_ID` at startup). |
+| `LIBATION_CONFIG_DIR` | `/config/Libation` | Directory for `Settings.json`, `AccountsSettings.json`, `LibationContext.db`, and logs. Kept in a subdirectory so it does not mix with `jlesage`'s own state in `/config`. |
+| `LIBATION_BOOKS_DIR` | `/data` | Directory where audiobooks are stored (matches the headless default). |
+| `LIBATION_MASTER_KEY_FILE` / `LIBATION_MASTER_KEY` | *(unset)* | Same encrypted-token key variables as the headless image. |
+| `DISPLAY_WIDTH` / `DISPLAY_HEIGHT` | `1280` / `800` | Browser desktop resolution (GUI-only). |
 
 ## Quick start
 
@@ -20,15 +34,16 @@ docker compose up -d --build
 
 Then open `http://127.0.0.1:5800` in your browser.
 
-To run a CLI command against the same container safely (respecting the shared lock):
+To run a CLI command against the same container safely (matching `USER_UID:USER_GID` and respecting the shared lock):
 
 ```bash
-docker exec -it libation-gui /usr/local/bin/libationcli list-accounts
+docker exec -u 1000:1000 -it libation-gui /usr/local/bin/libationcli list-accounts
 ```
 
 ## Notes
 
 - **Locking:** If `libationcli` holds the lock when the GUI starts, `libation-gui` opens an `xterm` notice instead of colliding on the SQLite database. If the GUI is open when `libationcli` runs, `libationcli` exits non-zero with a clear error.
+- **Exec user:** Always pass `-u <USER_UID>:<USER_GID>` with `docker exec` so newly created logs, lockfiles, or refreshed tokens stay owned by the GUI user instead of `root`.
 - **Encrypted tokens:** There is no desktop keyring in the container. Supply `libation-master.key` in your mounted config directory (or set `LIBATION_MASTER_KEY_FILE` / `LIBATION_MASTER_KEY`). See [Docker Support](/docs/installation/docker#configuration).
-- **Sharing paths with the host:** If your `Settings.json` is shared with a host install, you can bind-mount the same absolute paths on both sides (for example `/home/you/Libation:/home/you/Libation` and `/home/you/Books:/home/you/Books`) and set `LIBATION_FILES_DIR=/home/you/Libation`.
+- **Sharing paths with the host:** If your `Settings.json` is shared with a host install, bind-mount the same absolute paths on both sides (for example `/home/you/Libation:/home/you/Libation` and `/home/you/Books:/home/you/Books`) and set `LIBATION_CONFIG_DIR=/home/you/Libation` and `LIBATION_BOOKS_DIR=/home/you/Books`.
 - **Network exposure:** `compose.yaml` binds port `5800` to `127.0.0.1` only. Put it behind a reverse proxy or VPN with authentication if you access it remotely.

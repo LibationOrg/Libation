@@ -5,12 +5,13 @@ FROM jlesage/baseimage-gui:debian-12-v4
 ARG LIBATION_VERSION=latest
 
 ENV APP_NAME="Libation" \
-    USER_ID=1000 \
-    GROUP_ID=1000 \
+    USER_UID=1000 \
+    USER_GID=1000 \
     KEEP_APP_RUNNING=1 \
     DISPLAY_WIDTH=1280 \
     DISPLAY_HEIGHT=800 \
-    LIBATION_FILES_DIR=/config/Libation
+    LIBATION_CONFIG_DIR=/config/Libation \
+    LIBATION_BOOKS_DIR=/data
 
 # Install GUI, X11, and helper dependencies.
 RUN . /opt/base/bin/cmn-pkg \
@@ -46,7 +47,10 @@ RUN set -e \
 # Keep normal titlebars on dialogs and child windows.
 RUN sed -i '/<!-- Main window/,/<\/application>/{s|<decor>no</decor>|<decor>yes</decor>|;s|<maximized>true</maximized>|<maximized>false</maximized>|;/<layer>below<\/layer>/d}' /opt/base/etc/openbox/rc.xml.template
 
+COPY entrypoint.sh /entrypoint.sh
 COPY libation-gui /usr/local/bin/libation-gui
 COPY libationcli /usr/local/bin/libationcli
 COPY startapp.sh /startapp.sh
-RUN chmod +x /usr/local/bin/libation-gui /usr/local/bin/libationcli /startapp.sh
+RUN chmod +x /entrypoint.sh /usr/local/bin/libation-gui /usr/local/bin/libationcli /startapp.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
