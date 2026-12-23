@@ -87,8 +87,6 @@ namespace LibationWinForms.Dialogs
 			autoScanCb = new System.Windows.Forms.CheckBox();
 			showImportedStatsCb = new System.Windows.Forms.CheckBox();
 			useWebViewCb = new System.Windows.Forms.CheckBox();
-			deviceRegistrationLbl = new System.Windows.Forms.Label();
-			deviceRegistrationCb = new System.Windows.Forms.ComboBox();
 			tab3DownloadDecrypt = new System.Windows.Forms.TabPage();
 			saveMetadataToFileCbox = new System.Windows.Forms.CheckBox();
 			useCoverAsFolderIconCb = new System.Windows.Forms.CheckBox();
@@ -795,8 +793,6 @@ namespace LibationWinForms.Dialogs
 			tab2ImportLibrary.Controls.Add(autoScanCb);
 			tab2ImportLibrary.Controls.Add(showImportedStatsCb);
 			tab2ImportLibrary.Controls.Add(useWebViewCb);
-			tab2ImportLibrary.Controls.Add(deviceRegistrationLbl);
-			tab2ImportLibrary.Controls.Add(deviceRegistrationCb);
 			tab2ImportLibrary.Controls.Add(importEpisodesCb);
 			tab2ImportLibrary.Controls.Add(downloadEpisodesCb);
 			tab2ImportLibrary.Location = new System.Drawing.Point(4, 24);
@@ -855,24 +851,6 @@ namespace LibationWinForms.Dialogs
 			useWebViewCb.TabIndex = 3;
 			useWebViewCb.Text = "[use webview desc]";
 			useWebViewCb.UseVisualStyleBackColor = true;
-			// 
-			// deviceRegistrationLbl
-			// 
-			deviceRegistrationLbl.AutoSize = true;
-			deviceRegistrationLbl.Location = new System.Drawing.Point(6, 81);
-			deviceRegistrationLbl.Name = "deviceRegistrationLbl";
-			deviceRegistrationLbl.Size = new System.Drawing.Size(139, 15);
-			deviceRegistrationLbl.TabIndex = 4;
-			deviceRegistrationLbl.Text = "[device registration desc]";
-			// 
-			// deviceRegistrationCb
-			// 
-			deviceRegistrationCb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-			deviceRegistrationCb.FormattingEnabled = true;
-			deviceRegistrationCb.Location = new System.Drawing.Point(6, 100);
-			deviceRegistrationCb.Name = "deviceRegistrationCb";
-			deviceRegistrationCb.Size = new System.Drawing.Size(520, 23);
-			deviceRegistrationCb.TabIndex = 5;
 			// 
 			// tab3DownloadDecrypt
 			// 
@@ -1982,8 +1960,6 @@ namespace LibationWinForms.Dialogs
 		private System.Windows.Forms.CheckBox createCueSheetCbox;
 		private System.Windows.Forms.CheckBox autoScanCb;
 		private System.Windows.Forms.CheckBox useWebViewCb;
-		private System.Windows.Forms.Label deviceRegistrationLbl;
-		private System.Windows.Forms.ComboBox deviceRegistrationCb;
 		private System.Windows.Forms.CheckBox checkForUpgradesCbox;
 		private System.Windows.Forms.CheckBox downloadCoverArtCbox;
 		private System.Windows.Forms.CheckBox autoDownloadEpisodesCb;

@@ -356,11 +356,11 @@ public partial class Configuration
 		set => SetNonString(value);
 	}
 
-	[Description("Experimental: virtual device to register as when signing in.")]
+	[Description("Virtual device to register as when signing in (always Android; legacy enum values retained for config compatibility).")]
 	public DeviceRegistrationKind DeviceRegistrationKind
 	{
-		get => GetNonString(defaultValue: DeviceRegistrationKind.CurrentAndroid);
-		set => SetNonString(value);
+		get => DeviceRegistrationKind.CurrentAndroid;
+		set => SetNonString(DeviceRegistrationKind.CurrentAndroid);
 	}
 
 	public DeviceRegistrationProfile GetDeviceRegistrationProfile()
