@@ -4,6 +4,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Net.Sockets;
 using System.Threading.Tasks;
 
 namespace ApplicationServices.Tests;
@@ -124,5 +127,125 @@ public class ProgressStreamTests
 		progress.Report(1);
 		completed = true;
 		calls.Should().Be(1);
+	}
+
+	[TestMethod]
+	public async Task UploadBookAsync_propagates_network_exception_and_disposes_file_streams()
+	{
+		var tempFile = Path.Combine(Path.GetTempPath(), $"libation-upload-test-{Guid.NewGuid():N}.m4b");
+		await File.WriteAllBytesAsync(tempFile, new byte[64]);
+
+		var listener = new TcpListener(IPAddress.Loopback, 0);
+		listener.Start();
+		var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+		var serverTask = Task.Run(async () =>
+		{
+			while (true)
+			{
+				TcpClient client;
+				try { client = await listener.AcceptTcpClientAsync(); }
+				catch { return; }
+
+				using (client)
+				{
+					client.LingerState = new LingerOption(true, 0);
+				}
+			}
+		});
+
+		try
+		{
+			await Assert.ThrowsAsync<HttpRequestException>(() =>
+				AudiobookshelfApiService.UploadBookAsync(
+					$"http://127.0.0.1:{port}",
+					"test-token",
+					"lib-1",
+					"folder-1",
+					"Test Book",
+					"Test Author",
+					null,
+					[tempFile],
+					"B0TEST0001"));
+		}
+		finally
+		{
+			listener.Stop();
+			await serverTask;
+			File.Delete(tempFile);
+		}
+	}
+
+	[TestMethod]
+	public async Task UploadBookAsync_propagates_progress_callback_exception_and_disposes_file_streams()
+	{
+		var tempFile = Path.Combine(Path.GetTempPath(), $"libation-upload-test-{Guid.NewGuid():N}.m4b");
+		await File.WriteAllBytesAsync(tempFile, new byte[64]);
+		var expected = new InvalidOperationException("progress failed");
+
+		var listener = new TcpListener(IPAddress.Loopback, 0);
+		listener.Start();
+		var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+		var connectionCount = 0;
+		var serverTask = Task.Run(async () =>
+		{
+			while (true)
+			{
+				TcpClient client;
+				try { client = await listener.AcceptTcpClientAsync(); }
+				catch { return; }
+
+				var index = System.Threading.Interlocked.Increment(ref connectionCount);
+				_ = Task.Run(async () =>
+				{
+					using (client)
+					{
+						if (index == 1)
+						{
+							// Fail the BookExistsAsync pre-check immediately.
+							client.LingerState = new LingerOption(true, 0);
+							return;
+						}
+
+						var buffer = new byte[1024];
+						using var stream = client.GetStream();
+						try
+						{
+							while (await stream.ReadAsync(buffer) > 0) { }
+						}
+						catch { /* client closed on exception */ }
+					}
+				});
+			}
+		});
+
+		try
+		{
+			var progress = new SynchronousProgress<(long bytesSent, long totalBytes)>(p =>
+			{
+				if (p.bytesSent > 0)
+					throw expected;
+			});
+
+			var actual = await Assert.ThrowsAsync<Exception>(() =>
+				AudiobookshelfApiService.UploadBookAsync(
+					$"http://127.0.0.1:{port}",
+					"test-token",
+					"lib-1",
+					"folder-1",
+					"Test Book",
+					"Test Author",
+					null,
+					[tempFile],
+					"B0TEST0001",
+					progress));
+
+			actual.GetBaseException().Should().BeSameAs(expected);
+		}
+		finally
+		{
+			listener.Stop();
+			await serverTask;
+			File.Delete(tempFile);
+		}
 	}
 }

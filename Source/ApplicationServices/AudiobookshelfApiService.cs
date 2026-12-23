@@ -647,49 +647,41 @@ public static class AudiobookshelfApiService
 		void OnBytesRead(int count) => progress?.Report((System.Threading.Interlocked.Add(ref bytesSent, count), totalBytes));
 
 		int fileIndex = 0;
-		try
+		progress?.Report((0, totalBytes));
+		foreach (var path in existingFiles)
 		{
-			progress?.Report((0, totalBytes));
-			foreach (var path in existingFiles)
-			{
-				var stream = File.OpenRead(path);
-				var fileContent = new StreamContent(new ProgressStream(stream, OnBytesRead));
-				fileContent.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-				form.Add(fileContent, fileIndex.ToString(), Path.GetFileName(path));
-				fileIndex++;
-			}
+			var stream = File.OpenRead(path);
+			var fileContent = new StreamContent(new ProgressStream(stream, OnBytesRead));
+			fileContent.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+			form.Add(fileContent, fileIndex.ToString(), Path.GetFileName(path));
+			fileIndex++;
+		}
 
-			if (fileIndex == 0)
-			{
-				Serilog.Log.Logger.Warning("No audio files found to upload to Audiobookshelf for '{Title}'", title);
-				return UploadResult.Failed;
-			}
-
-			var response = await client.PostAsync("api/upload", form);
-
-			if (response.IsSuccessStatusCode)
-			{
-				progress?.Report((totalBytes, totalBytes));
-				return UploadResult.Success;
-			}
-
-			var responseBody = await response.Content.ReadAsStringAsync();
-			Serilog.Log.Logger.Error("Audiobookshelf upload failed for '{Title}' with status {(int)response.StatusCode} ({StatusCode}). Response body: {ResponseBody}",
-				title, (int)response.StatusCode, response.StatusCode, responseBody);
-
-			// Treat "already exists" 500 errors as skip/success
-			if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError
-				&& responseBody.Contains("already exists", StringComparison.OrdinalIgnoreCase))
-			{
-				return UploadResult.AlreadyExists;
-			}
-
+		if (fileIndex == 0)
+		{
+			Serilog.Log.Logger.Warning("No audio files found to upload to Audiobookshelf for '{Title}'", title);
 			return UploadResult.Failed;
 		}
-		catch (Exception ex)
+
+		var response = await client.PostAsync("api/upload", form);
+
+		if (response.IsSuccessStatusCode)
 		{
-			Serilog.Log.Logger.Error(ex, "Audiobookshelf upload failed for '{Title}'", title);
-			return UploadResult.Failed;
+			progress?.Report((totalBytes, totalBytes));
+			return UploadResult.Success;
 		}
+
+		var responseBody = await response.Content.ReadAsStringAsync();
+		Serilog.Log.Logger.Error("Audiobookshelf upload failed for '{Title}' with status {(int)response.StatusCode} ({StatusCode}). Response body: {ResponseBody}",
+			title, (int)response.StatusCode, response.StatusCode, responseBody);
+
+		// Treat "already exists" 500 errors as skip/success
+		if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError
+			&& responseBody.Contains("already exists", StringComparison.OrdinalIgnoreCase))
+		{
+			return UploadResult.AlreadyExists;
+		}
+
+		return UploadResult.Failed;
 	}
 }
