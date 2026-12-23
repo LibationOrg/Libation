@@ -202,6 +202,25 @@ yourself in `Settings.json`; Libation only fills in the ones you leave out. Lowe
 `MinimumLevel` is not an option (`Information` is the lowest that still records what a bug report
 needs), but a smaller `retainedFileCountLimit` bounds total disk use.
 
+## Sharing paths with a desktop install
+
+The default container layout uses `/config` and `/data` because most headless Docker installs run on servers or NAS boxes. If you share the same `Settings.json` and library database with a desktop install, you can bind-mount matching host paths instead and point the container at them with `LIBATION_CONFIG_DIR`, `LIBATION_BOOKS_DIR`, and (if separate) `LIBATION_DB_DIR`:
+
+```bash
+sudo docker run -d \
+  -v "$HOME/Libation:$HOME/Libation" \
+  -v "$HOME/Books:$HOME/Books" \
+  -e LIBATION_CONFIG_DIR="$HOME/Libation" \
+  -e LIBATION_BOOKS_DIR="$HOME/Books" \
+  --name libation \
+  --restart=always \
+  rmcrackan/libation:latest
+```
+
+## GUI in Docker (Advanced Example)
+
+If you prefer a browser-accessible Chardonnay (Avalonia) GUI alongside safe `libationcli` locking, see the optional example in [Running Libation's GUI in Docker](/docs/advanced/docker-gui). The official `rmcrackan/libation` image remains CLI-only.
+
 ## Getting Help
 
 As mentioned above: docker is not officially supported. I'm adding this at the bottom of the page for anyone serious enough to have read this far. If you've tried everything above and would still like help, you can open an [issue](https://github.com/rmcrackan/Libation/issues). Please include `[docker]` in the title. There are also some docker folks who have offered occasional assistance who you can tag within your issue: `@ducamagnifico` , `@wtanksleyjr` , `@CLHatch` , `@oxivanisher`.

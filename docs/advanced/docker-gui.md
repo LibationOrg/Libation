@@ -1,0 +1,34 @@
+# Running Libation's GUI in Docker (Advanced Example)
+
+> [!NOTE]
+> The official `rmcrackan/libation` Docker image is intentionally headless and CLI-only.
+> The example in [`Docker/gui/`](https://github.com/LibationOrg/Libation/tree/master/Docker/gui) is an optional, community-maintained blueprint for running Libation's Chardonnay (Avalonia) GUI in a browser using [`jlesage/baseimage-gui`](https://github.com/jlesage/docker-baseimage-gui).
+
+## What's included
+
+- `Docker/gui/Dockerfile` — installs the official Libation Chardonnay `.deb` on `jlesage/baseimage-gui:debian-12-v4` (`LIBATION_VERSION=latest`, or pin a specific release like `14.3.4`).
+- `Docker/gui/compose.yaml` — ready-to-run Docker Compose file exposing the web UI on `http://127.0.0.1:5800`.
+- `Docker/gui/libation-gui` and `Docker/gui/libationcli` — `flock` wrappers sharing `${LIBATION_FILES_DIR}/.libation.lock` so the GUI and scheduled/manual `libationcli` runs do not write to `LibationContext.db` or `AccountsSettings.json` at the same time.
+- `Docker/gui/startapp.sh` — starts the GUI wrapper inside the container's Openbox session.
+
+## Quick start
+
+```bash
+cd Docker/gui
+docker compose up -d --build
+```
+
+Then open `http://127.0.0.1:5800` in your browser.
+
+To run a CLI command against the same container safely (respecting the shared lock):
+
+```bash
+docker exec -it libation-gui /usr/local/bin/libationcli list-accounts
+```
+
+## Notes
+
+- **Locking:** If `libationcli` holds the lock when the GUI starts, `libation-gui` opens an `xterm` notice instead of colliding on the SQLite database. If the GUI is open when `libationcli` runs, `libationcli` exits non-zero with a clear error.
+- **Encrypted tokens:** There is no desktop keyring in the container. Supply `libation-master.key` in your mounted config directory (or set `LIBATION_MASTER_KEY_FILE` / `LIBATION_MASTER_KEY`). See [Docker Support](/docs/installation/docker#configuration).
+- **Sharing paths with the host:** If your `Settings.json` is shared with a host install, you can bind-mount the same absolute paths on both sides (for example `/home/you/Libation:/home/you/Libation` and `/home/you/Books:/home/you/Books`) and set `LIBATION_FILES_DIR=/home/you/Libation`.
+- **Network exposure:** `compose.yaml` binds port `5800` to `127.0.0.1` only. Put it behind a reverse proxy or VPN with authentication if you access it remotely.
