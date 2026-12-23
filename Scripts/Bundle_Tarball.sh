@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Packs the published Linux binaries into a tarball. This is the source archive the Flatpak
-# manifest (Flatpak/com.getlibation.Libation.yml) builds from, and is also handy for a
+# manifest (Flatpak/com.getlibation.Libation.yml.in) builds from, and is also handy for a
 # portable install. Unlike the .deb / .rpm bundles it does not move or delete the bin dir.
 
 BIN_DIR=$1; shift

@@ -1,10 +1,11 @@
 #!/bin/bash
 
-# Refreshes the tarball urls and sha256 checksums in Flatpak/com.getlibation.Libation.yml.
+# Generates Flatpak/com.getlibation.Libation.yml from the template
+# Flatpak/com.getlibation.Libation.yml.in for a release.
 #
 #   Scripts/Update_Flatpak_Manifest.sh <version>
 #       Downloads Libation.<version>-linux-chardonnay-{amd64,arm64}.tar.gz from the GitHub
-#       release tagged v<version> and rewrites the manifest.
+#       release tagged v<version> and fills in the urls and sha256 checksums.
 #
 #   Scripts/Update_Flatpak_Manifest.sh <version> <tarball-dir>
 #       Uses tarballs that are already on disk (eg: the ./tarball dir made by Bundle_Tarball.sh).
@@ -13,6 +14,7 @@ set -e
 
 VERSION=$1
 TARBALL_DIR=$2
+TEMPLATE=$(dirname "$0")/../Flatpak/com.getlibation.Libation.yml.in
 MANIFEST=$(dirname "$0")/../Flatpak/com.getlibation.Libation.yml
 
 if [ -z "$VERSION" ]
@@ -21,9 +23,9 @@ then
   exit 1
 fi
 
-if [ ! -f "$MANIFEST" ]
+if [ ! -f "$TEMPLATE" ]
 then
-  echo "Manifest not found: $MANIFEST"
+  echo "Template not found: $TEMPLATE"
   exit 1
 fi
 
@@ -42,6 +44,8 @@ then
   done
 fi
 
+SHA_AMD64=""
+SHA_ARM64=""
 for ARCH in amd64 arm64
 do
   FILE="$TARBALL_DIR/Libation.${VERSION}-linux-chardonnay-${ARCH}.tar.gz"
@@ -52,16 +56,18 @@ do
   fi
 
   SHA=$(sha256sum "$FILE" | cut -d' ' -f1)
-  URL="https://github.com/LibationOrg/Libation/releases/download/v${VERSION}/Libation.${VERSION}-linux-chardonnay-${ARCH}.tar.gz"
-
-  awk -v arch="$ARCH" -v url="$URL" -v sha="$SHA" '
-    $0 ~ ("url: .*/Libation\\.[^/]*-" arch "\\.tar\\.gz$") { print "        url: " url; hit = 1; next }
-    hit && /sha256:/ { sub(/sha256: .*/, "sha256: " sha); hit = 0; print; next }
-    { print }
-  ' "$MANIFEST" > "$MANIFEST.tmp"
-  mv "$MANIFEST.tmp" "$MANIFEST"
-
   echo "$ARCH: $SHA"
+  if [ "$ARCH" = amd64 ]
+  then
+    SHA_AMD64=$SHA
+  else
+    SHA_ARM64=$SHA
+  fi
 done
 
-echo "Updated $MANIFEST"
+sed -e "s/@VERSION@/${VERSION}/g" \
+    -e "s/@SHA256_AMD64@/${SHA_AMD64}/" \
+    -e "s/@SHA256_ARM64@/${SHA_ARM64}/" \
+    "$TEMPLATE" > "$MANIFEST"
+
+echo "Generated $MANIFEST (Libation $VERSION)"

@@ -8,15 +8,15 @@ New Libation releases are automatically packed into `.deb` and `.rpm` package an
 
 ## Flatpak
 
-Libation can run inside a Flatpak sandbox. The manifest is [Flatpak/com.getlibation.Libation.yml](https://github.com/LibationOrg/Libation/blob/master/Flatpak/com.getlibation.Libation.yml); it packages the `Libation.X.X.X-linux-chardonnay-ARCH.tar.gz` release tarballs.
+Libation can run inside a Flatpak sandbox. The manifest template is [Flatpak/com.getlibation.Libation.yml.in](https://github.com/LibationOrg/Libation/blob/master/Flatpak/com.getlibation.Libation.yml.in); it packages the `Libation.X.X.X-linux-chardonnay-ARCH.tar.gz` release tarballs.
 
-Install the bundle attached to a release:
+The Flatpak workflow (`.github/workflows/flatpak.yml`) runs on each release, generates the manifest from the template and uploads the bundle as the `com.getlibation.Libation.flatpak` workflow artifact, together with the generated `com.getlibation.Libation.yml` manifest. It is not attached to the GitHub release page: download the artifact from the workflow run and install it:
 
 ```bash
 flatpak install ./com.getlibation.Libation.flatpak
 ```
 
-To build the bundle from a checkout, first refresh the tarball urls and checksums in the manifest for a release with `Scripts/Update_Flatpak_Manifest.sh X.X.X`, then:
+To build the bundle from a checkout, first generate the manifest for a release with `Scripts/Update_Flatpak_Manifest.sh X.X.X` (this fills in the release tarball urls and checksums in `Flatpak/com.getlibation.Libation.yml` from the template), then:
 
 ```bash
 flatpak-builder --user --install-deps-from=flathub --force-clean --repo=repo build-dir Flatpak/com.getlibation.Libation.yml

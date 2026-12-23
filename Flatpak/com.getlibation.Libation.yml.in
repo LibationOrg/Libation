@@ -1,14 +1,15 @@
-# Flatpak manifest for Libation.
+# Flatpak manifest template for Libation.
 #
 # The module repackages the Linux tarballs that .github/workflows/build-linux.yml publishes
 # with every release (Libation.<version>-linux-chardonnay-<arch>.tar.gz).
 #
-# Build & install locally:
+# This is a template: the release version and tarball checksums are not checked in.
+# Run Scripts/Update_Flatpak_Manifest.sh <version> to generate Flatpak/com.getlibation.Libation.yml
+# from it (fill in the real urls and sha256 checksums). The generated file is gitignored.
+#
+# Build & install locally (after generating the manifest):
 #   flatpak-builder --user --install-deps-from=flathub --force-clean --repo=repo build-dir Flatpak/com.getlibation.Libation.yml
 #   flatpak build-bundle repo com.getlibation.Libation.flatpak com.getlibation.Libation
-#
-# After each release run Scripts/Update_Flatpak_Manifest.sh <version> to refresh the urls
-# and sha256 checksums below.
 app-id: com.getlibation.Libation
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
@@ -59,12 +60,12 @@ modules:
         done
     sources:
       - type: archive
-        url: https://github.com/LibationOrg/Libation/releases/download/v14.6.0/Libation.14.6.0-linux-chardonnay-amd64.tar.gz
-        sha256: 94ea28cff2e0856c073317a95808d6990623edd739b93d24b655060794ff6841
+        url: https://github.com/LibationOrg/Libation/releases/download/v@VERSION@/Libation.@VERSION@-linux-chardonnay-amd64.tar.gz
+        sha256: @SHA256_AMD64@
         only-arches: [x86_64]
       - type: archive
-        url: https://github.com/LibationOrg/Libation/releases/download/v14.6.0/Libation.14.6.0-linux-chardonnay-arm64.tar.gz
-        sha256: 673097706a44cf49b7c2dce936d34237c392d6fabb024596db281e291d3b007b
+        url: https://github.com/LibationOrg/Libation/releases/download/v@VERSION@/Libation.@VERSION@-linux-chardonnay-arm64.tar.gz
+        sha256: @SHA256_ARM64@
         only-arches: [aarch64]
       - type: file
         path: ../Source/LoadByOS/LinuxConfigApp/com.getlibation.Libation.metainfo.xml

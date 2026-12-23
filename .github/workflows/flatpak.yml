@@ -62,3 +62,10 @@ jobs:
           name: com.getlibation.Libation.flatpak
           path: com.getlibation.Libation.flatpak
           if-no-files-found: error
+
+      - name: Upload generated manifest
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: com.getlibation.Libation.yml
+          path: Flatpak/com.getlibation.Libation.yml
+          if-no-files-found: error
