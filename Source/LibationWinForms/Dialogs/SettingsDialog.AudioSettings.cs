@@ -15,6 +15,7 @@ partial class SettingsDialog
 		this.fileDownloadQualityLbl.Text = desc(nameof(config.FileDownloadQuality));
 		this.allowLibationFixupCbox.Text = desc(nameof(config.AllowLibationFixup));
 		this.createCueSheetCbox.Text = desc(nameof(config.CreateCueSheet));
+		this.saveMetadataToFileAudioCbox.Text = desc(nameof(config.SaveMetadataToFile));
 		this.downloadCoverArtCbox.Text = desc(nameof(config.DownloadCoverArt));
 		this.retainAaxFileCbox.Text = desc(nameof(config.RetainAaxFile));
 		this.combineNestedChapterTitlesCbox.Text = desc(nameof(config.CombineNestedChapterTitles));
@@ -69,6 +70,8 @@ partial class SettingsDialog
 
 		allowLibationFixupCbox.Checked = config.AllowLibationFixup;
 		createCueSheetCbox.Checked = config.CreateCueSheet;
+		saveMetadataToFileAudioCbox.Checked = config.SaveMetadataToFile;
+		saveMetadataToFileCbox.CheckedChanged += saveMetadataToFileCbox_CheckedChanged;
 		downloadCoverArtCbox.Checked = config.DownloadCoverArt;
 		downloadClipsBookmarksCbox.Checked = config.DownloadClipsBookmarks;
 		fileDownloadQualityCb.SelectedItem = config.FileDownloadQuality;
@@ -116,6 +119,7 @@ partial class SettingsDialog
 	{
 		config.AllowLibationFixup = allowLibationFixupCbox.Checked;
 		config.CreateCueSheet = createCueSheetCbox.Checked;
+		config.SaveMetadataToFile = saveMetadataToFileAudioCbox.Checked;
 		config.DownloadCoverArt = downloadCoverArtCbox.Checked;
 		config.DownloadClipsBookmarks = downloadClipsBookmarksCbox.Checked;
 		config.FileDownloadQuality = (fileDownloadQualityCb.SelectedItem as EnumDisplay<Configuration.DownloadQuality>)?.Value ?? config.FileDownloadQuality;
@@ -175,6 +179,18 @@ partial class SettingsDialog
 		lameTargetRb_CheckedChanged(sender, e);
 		LameMatchSourceBRCbox_CheckedChanged(sender, e);
 	}
+	private void saveMetadataToFileCbox_CheckedChanged(object? sender, EventArgs e)
+	{
+		if (saveMetadataToFileAudioCbox.Checked != saveMetadataToFileCbox.Checked)
+			saveMetadataToFileAudioCbox.Checked = saveMetadataToFileCbox.Checked;
+	}
+
+	private void saveMetadataToFileAudioCbox_CheckedChanged(object? sender, EventArgs e)
+	{
+		if (saveMetadataToFileCbox.Checked != saveMetadataToFileAudioCbox.Checked)
+			saveMetadataToFileCbox.Checked = saveMetadataToFileAudioCbox.Checked;
+	}
+
 	private void allowLibationFixupCbox_CheckedChanged(object sender, EventArgs e)
 	{
 		audiobookFixupsGb.Enabled = allowLibationFixupCbox.Checked;

@@ -32,6 +32,7 @@ public class AudioSettingsVM : ViewModelBase
 	public AudioSettingsVM(Configuration config)
 	{
 		CreateCueSheet = config.CreateCueSheet;
+		SaveMetadataToFile = config.SaveMetadataToFile;
 		CombineNestedChapterTitles = config.CombineNestedChapterTitles;
 		AllowLibationFixup = config.AllowLibationFixup;
 		DownloadCoverArt = config.DownloadCoverArt;
@@ -65,6 +66,7 @@ public class AudioSettingsVM : ViewModelBase
 	public void SaveSettings(Configuration config)
 	{
 		config.CreateCueSheet = CreateCueSheet;
+		config.SaveMetadataToFile = SaveMetadataToFile;
 		config.CombineNestedChapterTitles = CombineNestedChapterTitles;
 		config.AllowLibationFixup = AllowLibationFixup;
 		config.DownloadCoverArt = DownloadCoverArt;
@@ -113,6 +115,7 @@ public class AudioSettingsVM : ViewModelBase
 	public string RequestSpatialTip { get; } = Configuration.GetHelpText(nameof(Configuration.RequestSpatial));
 	public string SpatialAudioCodecTip { get; } = Configuration.GetHelpText(nameof(Configuration.SpatialAudioCodec));
 	public string CreateCueSheetText { get; } = Configuration.GetDescription(nameof(Configuration.CreateCueSheet));
+	public string SaveMetadataToFileText { get; } = Configuration.GetDescription(nameof(Configuration.SaveMetadataToFile));
 	public string CombineNestedChapterTitlesText { get; } = Configuration.GetDescription(nameof(Configuration.CombineNestedChapterTitles));
 	public string CombineNestedChapterTitlesTip => Configuration.GetHelpText(nameof(CombineNestedChapterTitles));
 	public string AllowLibationFixupText { get; } = Configuration.GetDescription(nameof(Configuration.AllowLibationFixup));
@@ -129,6 +132,7 @@ public class AudioSettingsVM : ViewModelBase
 	public string MoveMoovToBeginningTip => Configuration.GetHelpText(nameof(MoveMoovToBeginning));
 
 	public bool CreateCueSheet { get; set; }
+	public bool SaveMetadataToFile { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 	public bool CombineNestedChapterTitles { get; set; }
 	public bool DownloadCoverArt { get; set; }
 	public bool RetainAaxFile { get; set; }

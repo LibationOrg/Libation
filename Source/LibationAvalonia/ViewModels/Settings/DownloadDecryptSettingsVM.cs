@@ -136,7 +136,7 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 	public string FileTemplate { get => _fileTemplate; set { this.RaiseAndSetIfChanged(ref _fileTemplate, value); } }
 	public string ChapterFileTemplate { get => _chapterFileTemplate; set { this.RaiseAndSetIfChanged(ref _chapterFileTemplate, value); } }
 	public bool UseCoverAsFolderIcon { get; set; }
-	public bool SaveMetadataToFile { get; set; }
+	public bool SaveMetadataToFile { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 
 	public bool BadBookAsk { get; set; }
 	public bool BadBookAbort { get; set; }

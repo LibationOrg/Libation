@@ -159,6 +159,7 @@ namespace LibationWinForms.Dialogs
 			retainAaxFileCbox = new System.Windows.Forms.CheckBox();
 			downloadCoverArtCbox = new System.Windows.Forms.CheckBox();
 			createCueSheetCbox = new System.Windows.Forms.CheckBox();
+			saveMetadataToFileAudioCbox = new System.Windows.Forms.CheckBox();
 			tab5Audiobookshelf = new System.Windows.Forms.TabPage();
 			absEnabledCb = new System.Windows.Forms.CheckBox();
 			absIncludePdfsCb = new System.Windows.Forms.CheckBox();
@@ -1071,6 +1072,7 @@ namespace LibationWinForms.Dialogs
 			tab4AudioFileOptions.Controls.Add(retainAaxFileCbox);
 			tab4AudioFileOptions.Controls.Add(downloadCoverArtCbox);
 			tab4AudioFileOptions.Controls.Add(createCueSheetCbox);
+			tab4AudioFileOptions.Controls.Add(saveMetadataToFileAudioCbox);
 			tab4AudioFileOptions.Controls.Add(allowLibationFixupCbox);
 			tab4AudioFileOptions.Location = new System.Drawing.Point(4, 24);
 			tab4AudioFileOptions.Name = "tab4AudioFileOptions";
@@ -1686,6 +1688,17 @@ namespace LibationWinForms.Dialogs
 			createCueSheetCbox.UseVisualStyleBackColor = true;
 			createCueSheetCbox.CheckedChanged += allowLibationFixupCbox_CheckedChanged;
 			// 
+			// saveMetadataToFileAudioCbox
+			// 
+			saveMetadataToFileAudioCbox.AutoSize = true;
+			saveMetadataToFileAudioCbox.Location = new System.Drawing.Point(210, 60);
+			saveMetadataToFileAudioCbox.Name = "saveMetadataToFileAudioCbox";
+			saveMetadataToFileAudioCbox.Size = new System.Drawing.Size(260, 19);
+			saveMetadataToFileAudioCbox.TabIndex = 7;
+			saveMetadataToFileAudioCbox.Text = "[SaveMetadataToFile desc]";
+			saveMetadataToFileAudioCbox.UseVisualStyleBackColor = true;
+			saveMetadataToFileAudioCbox.CheckedChanged += saveMetadataToFileAudioCbox_CheckedChanged;
+			// 
 			// tab5Audiobookshelf
 			// 
 			tab5Audiobookshelf.AutoScroll = true;
@@ -1980,6 +1993,7 @@ namespace LibationWinForms.Dialogs
 		private System.Windows.Forms.Label label17;
 		private System.Windows.Forms.Label label16;
 		private System.Windows.Forms.CheckBox createCueSheetCbox;
+		private System.Windows.Forms.CheckBox saveMetadataToFileAudioCbox;
 		private System.Windows.Forms.CheckBox autoScanCb;
 		private System.Windows.Forms.CheckBox useWebViewCb;
 		private System.Windows.Forms.Label deviceRegistrationLbl;

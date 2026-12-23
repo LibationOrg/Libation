@@ -99,9 +99,17 @@
 			</Grid>
 			-->
 
-			<CheckBox IsChecked="{Binding CreateCueSheet, Mode=TwoWay}">
-				<TextBlock Text="{Binding CreateCueSheetText}" />
-			</CheckBox>
+			<Grid ColumnDefinitions="Auto,*">
+				<CheckBox IsChecked="{Binding CreateCueSheet, Mode=TwoWay}">
+					<TextBlock Text="{Binding CreateCueSheetText}" />
+				</CheckBox>
+				<CheckBox
+					Grid.Column="1"
+					Margin="20,0,0,0"
+					IsChecked="{Binding SaveMetadataToFile, Mode=TwoWay}">
+					<TextBlock Text="{Binding SaveMetadataToFileText}" />
+				</CheckBox>
+			</Grid>
 
 			<CheckBox IsChecked="{Binding DownloadCoverArt, Mode=TwoWay}">
 				<TextBlock Text="{Binding DownloadCoverArtText}" />

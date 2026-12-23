@@ -109,7 +109,7 @@ public partial class Configuration
 	[Description("Set cover art as the folder's icon.")]
 	public bool UseCoverAsFolderIcon { get => GetNonString(defaultValue: false); set => SetNonString(value); }
 
-	[Description("Save audiobook metadata to metadata.json")]
+	[Description("Save audiobook metadata to <filename>.metadata.json")]
 	public bool SaveMetadataToFile { get => GetNonString(defaultValue: false); set => SetNonString(value); }
 
 	[Description("Book display grid size")]
