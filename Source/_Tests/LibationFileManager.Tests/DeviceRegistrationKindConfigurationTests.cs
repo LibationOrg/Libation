@@ -59,11 +59,12 @@ public class DeviceRegistrationKindConfigurationTests
 	}
 
 	[TestMethod]
-	public void ValidateEnumSettings_throws_for_invalid_DeviceRegistrationKind()
+	public void ValidateEnumSettings_ignores_invalid_DeviceRegistrationKind_because_it_thunks_to_CurrentAndroid()
 	{
 		var config = Configuration.CreateMockInstance();
 		config.SetNonString("NotARealProfile", nameof(Configuration.DeviceRegistrationKind));
 
-		Assert.ThrowsExactly<InvalidConfigurationValueException>(config.ValidateEnumSettings);
+		config.ValidateEnumSettings();
+		Assert.AreEqual(DeviceRegistrationKind.CurrentAndroid, config.DeviceRegistrationKind);
 	}
 }
