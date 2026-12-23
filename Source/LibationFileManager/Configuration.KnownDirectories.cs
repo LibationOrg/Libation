@@ -16,7 +16,17 @@ public partial class Configuration
 	// Use a per-user subdir so we don't collide with -- or get blocked by -- another local
 	// user's leftover dir on shared-/tmp systems (Linux). On Windows and macOS, GetTempPath
 	// already returns a per-user location, so this is just a harmless extra path segment.
-	public static string WinTemp => Path.GetFullPath(Path.Combine(Path.GetTempPath(), $"Libation-{Environment.UserName}"));
+	public static string WinTemp => Path.GetFullPath(Path.Combine(LargeFileTempPath, $"Libation-{Environment.UserName}"));
+
+	/// <summary>
+	/// Temp root for files the size of an audiobook. On Linux, file-hierarchy(7) keeps /tmp for small files, because it
+	/// is usually in RAM and may have a per-user quota, and says to use /var/tmp for larger ones.
+	/// TMPDIR still wins, and a snap can't be assumed to have access to /var/tmp.
+	/// </summary>
+	private static string LargeFileTempPath
+		=> IsLinux && !IsRunningUnderSnap && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("TMPDIR")) && Directory.Exists("/var/tmp")
+		? "/var/tmp"
+		: Path.GetTempPath();
 	public static string UserProfile => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Libation"));
 	public static string LocalAppData => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Libation"));
 
