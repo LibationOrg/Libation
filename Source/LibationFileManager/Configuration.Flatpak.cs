@@ -12,8 +12,10 @@ public partial class Configuration
 	public const string FLATPAK_INFO_FILE = "/.flatpak-info";
 
 	/// <summary>
-	/// Flatpak runs every app inside a sandbox with its own <c>$HOME</c> (<c>~/.var/app/&lt;app-id&gt;</c>) and its own private
-	/// <c>/tmp</c> and <c>/var/tmp</c>. It announces this with the <c>FLATPAK_ID</c> environment variable and the
+	/// Flatpak runs every app inside a sandbox. It keeps <c>$HOME</c> at the user's real home path, but mounts a
+	/// private tmpfs over it that exposes only the directories the manifest shares (plus <c>~/.var/app/&lt;app-id&gt;</c>).
+	/// <c>/tmp</c> is a private tmpfs as well, while <c>/var/tmp</c> is <c>~/.var/app/&lt;app-id&gt;/cache/tmp</c>, which is on
+	/// disk and survives exit. Flatpak announces the sandbox with the <c>FLATPAK_ID</c> environment variable and the
 	/// <c>/.flatpak-info</c> file; check both so the detection also works when the app is started through a wrapper.
 	/// </summary>
 	internal static bool IsFlatpakSandbox(Func<string, string?>? getEnv = null, Func<string, bool>? fileExists = null)
@@ -50,4 +52,93 @@ public partial class Configuration
 
 	/// <summary>Libation's per-user cache directory on Linux.</summary>
 	public static string LocalCacheAppData => Path.GetFullPath(Path.Combine(GetXdgCacheHome(), "Libation"));
+
+	/// <summary>
+	/// The host directories the Flatpak manifest keeps for the sandbox: the user's music and documents folders
+	/// (the manifest maps xdg-music and xdg-documents, so they only exist when the host configured those XDG user
+	/// dirs), <c>~/Libation</c> and the app's own <c>~/.var/app/&lt;app-id&gt;</c> tree. Everything else under <c>$HOME</c>
+	/// is a tmpfs inside the sandbox and is thrown away when Libation exits.
+	/// </summary>
+	internal static IReadOnlyList<string> GetFlatpakSharedDirectories(Func<Environment.SpecialFolder, string>? getFolder = null, string? userHome = null, string? appId = null)
+	{
+		getFolder ??= Environment.GetFolderPath;
+		userHome ??= Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+		appId ??= Environment.GetEnvironmentVariable(FLATPAK_ID_ENV);
+
+		var directories = new List<string>();
+		void add(string? directory)
+		{
+			if (!string.IsNullOrWhiteSpace(directory) && Path.IsPathRooted(directory))
+				directories.Add(Path.GetFullPath(directory));
+		}
+
+		add(getFolder(Environment.SpecialFolder.MyMusic));
+		add(getFolder(Environment.SpecialFolder.MyDocuments));
+		if (!string.IsNullOrWhiteSpace(userHome))
+		{
+			add(Path.Combine(userHome, "Libation"));
+			add(string.IsNullOrWhiteSpace(appId)
+				? Path.Combine(userHome, ".var", "app")
+				: Path.Combine(userHome, ".var", "app", appId));
+		}
+		return directories;
+	}
+
+	/// <summary>True when <paramref name="path"/> is one of <paramref name="directories"/> or inside one of them.</summary>
+	internal static bool IsPathInDirectories(string? path, IEnumerable<string> directories)
+	{
+		if (string.IsNullOrWhiteSpace(path) || !Path.IsPathRooted(path))
+			return false;
+
+		string fullPath;
+		try
+		{
+			fullPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+		}
+		catch
+		{
+			return false;
+		}
+
+		foreach (var directory in directories)
+		{
+			var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
+			if (fullPath.Equals(root, StringComparison.Ordinal))
+				return true;
+
+			var prefix = Path.EndsInDirectorySeparator(root) ? root : root + Path.DirectorySeparatorChar;
+			if (fullPath.StartsWith(prefix, StringComparison.Ordinal))
+				return true;
+		}
+		return false;
+	}
+
+	/// <summary>
+	/// Whether files written to <paramref name="path"/> are kept after Libation exits. Outside Flatpak every path
+	/// is persistent; inside Flatpak anything outside the shared directories lives on the sandbox tmpfs.
+	/// </summary>
+	internal static bool IsPathPersistentInFlatpak(string? path, bool isFlatpak, Func<Environment.SpecialFolder, string>? getFolder = null, string? userHome = null)
+		=> !isFlatpak || IsPathInDirectories(path, GetFlatpakSharedDirectories(getFolder, userHome));
+
+	/// <summary>
+	/// Whether files written to <paramref name="path"/> are kept after Libation exits. Outside Flatpak every path
+	/// is persistent; inside Flatpak anything outside the shared directories lives on the sandbox tmpfs.
+	/// </summary>
+	public static bool IsPathPersistentUnderFlatpak(string? path)
+		=> IsPathPersistentInFlatpak(path, IsRunningUnderFlatpak);
+
+	/// <summary>
+	/// Whether a known-directory preset points somewhere Flatpak actually keeps. The music and documents presets
+	/// come from the host XDG user dirs, which the manifest only maps when the host has them configured.
+	/// </summary>
+	internal static bool IsFlatpakKnownDirectoryAvailable(KnownDirectories directory, Func<Environment.SpecialFolder, string>? getFolder = null)
+	{
+		getFolder ??= Environment.GetFolderPath;
+		return directory switch
+		{
+			KnownDirectories.MyMusic => !string.IsNullOrWhiteSpace(getFolder(Environment.SpecialFolder.MyMusic)),
+			KnownDirectories.MyDocs => !string.IsNullOrWhiteSpace(getFolder(Environment.SpecialFolder.MyDocuments)),
+			_ => true,
+		};
+	}
 }

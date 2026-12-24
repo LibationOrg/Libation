@@ -39,6 +39,16 @@ fi
 
 FILE_VERSION="${VERSION//\~/-}"
 
+# The Flatpak manifest installs the AppStream metadata from the tarball, so the tarball has to
+# carry it (the published bin dir only contains the desktop file and the icon).
+METAINFO_DIR=$(cd "$(dirname "$0")/.." && pwd)/Source/LoadByOS/LinuxConfigApp
+METAINFO=com.getlibation.Libation.metainfo.xml
+if [ ! -f "$METAINFO_DIR/$METAINFO" ]
+then
+  echo "Metainfo not found: $METAINFO_DIR/$METAINFO"
+  exit 1
+fi
+
 TAR_DIR=./tarball
 mkdir -p "$TAR_DIR"
 
@@ -48,7 +58,7 @@ echo "Creating $TARBALL"
 # Deterministic archive: same contents produce the same file, so the Flatpak manifest's
 # sha256 stays valid when the release is rebuilt from the same commit.
 tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner \
-  -C "$BIN_DIR" -cf - . | gzip -9 -n > "$TAR_DIR/$TARBALL"
+  -C "$BIN_DIR" -cf - . -C "$METAINFO_DIR" "$METAINFO" | gzip -9 -n > "$TAR_DIR/$TARBALL"
 
 if [ $? -ne 0 ]
 then

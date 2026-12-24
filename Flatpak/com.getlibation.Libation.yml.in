@@ -42,6 +42,9 @@ modules:
       # sandbox the entry point is /app/bin/libation and Program.cs sets the WebKit variables itself.
       - sed -i -e 's/^Exec=.*/Exec=libation/' -e 's/^Icon=.*/Icon=com.getlibation.Libation/' /app/share/applications/com.getlibation.Libation.desktop
       - install -Dm644 libation_glass.svg /app/share/icons/hicolor/scalable/apps/com.getlibation.Libation.svg
+      # Libation.desktop, libation_glass.svg and com.getlibation.Libation.metainfo.xml are packed
+      # into the tarball by Scripts/Bundle_Tarball.sh, so the generated manifest builds on its own
+      # from the two archives below (no source checkout needed).
       - install -Dm644 com.getlibation.Libation.metainfo.xml /app/share/metainfo/com.getlibation.Libation.metainfo.xml
       # Application files
       - mkdir -p /app/lib/libation /app/bin
@@ -67,5 +70,3 @@ modules:
         url: https://github.com/LibationOrg/Libation/releases/download/v@VERSION@/Libation.@VERSION@-linux-chardonnay-arm64.tar.gz
         sha256: @SHA256_ARM64@
         only-arches: [aarch64]
-      - type: file
-        path: ../Source/LoadByOS/LinuxConfigApp/com.getlibation.Libation.metainfo.xml

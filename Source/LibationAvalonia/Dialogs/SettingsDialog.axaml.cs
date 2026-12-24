@@ -5,6 +5,7 @@ using LibationFileManager;
 using LibationUiBase;
 using LibationUiBase.Forms;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace LibationAvalonia.Dialogs;
@@ -21,15 +22,43 @@ public partial class SettingsDialog : DialogWindow
 		DataContext = settingsDisp = new(config);
 	}
 
+	private async Task<bool> ValidateBooksLocationAsync()
+	{
+		if (string.IsNullOrWhiteSpace(settingsDisp.ImportantSettings.BooksDirectory))
+		{
+			await MessageBox.Show(this.GetParentWindow(), "Cannot set Books Location to blank", "Location is blank", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			return false;
+		}
+
+		// Inside Flatpak only a few folders are shared with the host; the rest of $HOME is a tmpfs that
+		// is wiped when Libation exits, so accepting a Books path there would silently lose books.
+		if (!Configuration.IsPathPersistentUnderFlatpak(settingsDisp.ImportantSettings.GetBooksDirectory()))
+		{
+			await MessageBox.Show(
+				this.GetParentWindow(),
+				$"""
+				Flatpak only lets Libation keep files in your Music folder, your Documents folder or ~/Libation.
+				Any other folder inside the sandbox is temporary, and books saved there are deleted when Libation closes.
+
+				Choose a Books location inside one of those folders:
+
+				{string.Join(Environment.NewLine, new[] { Configuration.MyMusic, Configuration.MyDocs, Configuration.UserProfile }.Distinct())}
+				""",
+				"Books location is not kept by Flatpak",
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Error);
+			return false;
+		}
+
+		return true;
+	}
+
 	protected override async Task SaveAndCloseAsync()
 	{
 		#region validation
 
-		if (string.IsNullOrWhiteSpace(settingsDisp.ImportantSettings.BooksDirectory))
-		{
-			await MessageBox.Show(this.GetParentWindow(), "Cannot set Books Location to blank", "Location is blank", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		if (!await ValidateBooksLocationAsync())
 			return;
-		}
 
 		#endregion
 
@@ -52,6 +81,9 @@ public partial class SettingsDialog : DialogWindow
 
 	public async void SaveButton_Clicked(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
+		if (!await ValidateBooksLocationAsync())
+			return;
+
 		LongPath lonNewBooks = settingsDisp.ImportantSettings.GetBooksDirectory();
 		if (!System.IO.Directory.Exists(lonNewBooks))
 		{

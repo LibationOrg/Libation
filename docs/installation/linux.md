@@ -26,10 +26,11 @@ flatpak build-bundle repo com.getlibation.Libation.flatpak com.getlibation.Libat
 What is different under Flatpak:
 
 - Settings, the library database, logs and large temporary download files live in Libation's own directories under `~/.var/app/com.getlibation.Libation/` (`data/Libation` and `cache/Libation`). They are separate from a `.deb`/`.rpm` install and survive Flatpak updates.
-- Books default to `~/Music/Libation/Books`. `~/Music`, `~/Documents` and `~/Libation` are shared with the sandbox at the same paths, so books remain visible to the rest of your desktop. Any other folder can be picked with **Browse**, which goes through the desktop portal.
+- Books default to `~/Music/Libation/Books` when the host has an XDG music folder, and to `~/Libation/Books` when it does not (Flatpak only maps `xdg-music` when the host configured it). `~/Music`, `~/Documents` and `~/Libation` are shared with the sandbox at the same paths, so books remain visible to the rest of your desktop.
+- Inside the sandbox the rest of `$HOME` is a temporary folder that is wiped when Libation exits. The settings dialog therefore refuses a Books location outside those shared folders (`~/Music`, `~/Documents`, `~/Libation`, or Libation's own `~/.var/app/com.getlibation.Libation` folder), and the **Music** and **Documents** presets are only shown when the host has them.
 - "The same folder that Libation is running from" is not offered: inside Flatpak that is the read-only application image.
 - The built-in browser for Audible sign-in is disabled (use external browser sign-in), the same as under Snap.
-- Libation does not self-upgrade under Flatpak. Updates come from the Flatpak bundle (or Flathub); the startup upgrade check can be turned off in Important settings.
+- Libation does not self-upgrade under Flatpak. When a newer release exists, the update notice explains that Flatpak manages updates (`flatpak update` or your software centre) and links to the GitHub release page instead of offering a `.deb`/`.rpm` package. The startup upgrade check can still be turned off in Important settings.
 
 ## Snap
 

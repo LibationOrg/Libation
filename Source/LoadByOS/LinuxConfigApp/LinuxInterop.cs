@@ -32,7 +32,8 @@ internal class LinuxInterop : IInteropFunctions
 
 	//only run the auto upgrader if the current app was installed from the
 	//.deb or .rpm package. Try to detect this by checking if the symlink exists.
-	public bool CanUpgrade => File.Exists("/usr/bin/libation") || File.Exists("/bin/libation");
+	//A Flatpak install is updated by Flatpak, never by the in-app upgrader.
+	public bool CanUpgrade => !Configuration.IsRunningUnderFlatpak && (File.Exists("/usr/bin/libation") || File.Exists("/bin/libation"));
 
 	public async Task InstallUpgradeAsync(string upgradeBundle, NuGetVersion targetVersion)
 	{
@@ -103,8 +104,13 @@ internal class LinuxInterop : IInteropFunctions
 	}
 
 	// RHEL/Fedora can have apt installed for .deb files; prefer native RPM managers when present.
+	// Inside a Flatpak sandbox there is no apt or dnf; name the format explicitly instead of letting
+	// the fallback claim _RPM (an .rpm cannot be installed inside the sandbox anyway).
 	internal static string LinuxPackageFormatSuffix()
-		=> UsesRpmPackageFormat() ? "_RPM" : UsesDebPackageFormat() ? "_DEB" : "_RPM";
+		=> Configuration.IsRunningUnderFlatpak ? "_FLATPAK"
+		: UsesRpmPackageFormat() ? "_RPM"
+		: UsesDebPackageFormat() ? "_DEB"
+		: "_RPM";
 
 	private static bool UsesRpmPackageFormat()
 		=> TryFirstExisting(out _, "/usr/bin/dnf5", "/bin/dnf5", "/usr/bin/dnf", "/bin/dnf", "/usr/bin/yum", "/bin/yum");
