@@ -71,7 +71,8 @@ public static class LibraryCommands
 				var totalCount = libraryItems.Count;
 				Log.Logger.Information($"GetAllLibraryItems: Total count {totalCount}");
 
-				var existing = existingLibrary?.ToList() ?? [];
+				using var persister = AudibleApiStorage.GetAccountsSettingsPersister();
+				var existing = GetBooksCoveredByScan(existingLibrary ?? [], accounts, persister.AccountsSettings.GetAll());
 
 				EnsureScanCanIdentifyInactiveBooks(totalCount, existing.Count, scan.FailedAccounts);
 
@@ -105,6 +106,25 @@ public static class LibraryCommands
 		{
 			ImportGate.Release();
 		}
+	}
+
+	/// <summary>
+	/// The books a scan of <paramref name="scannedAccounts"/> can say anything about. A book of an account or
+	/// marketplace that was not scanned is missing from the results whether the user still owns it or not.
+	/// Scanning every account covers every book, including those of accounts since deleted from Libation.
+	/// </summary>
+	internal static List<LibraryBook> GetBooksCoveredByScan(
+		IEnumerable<LibraryBook> books,
+		IReadOnlyCollection<Account> scannedAccounts,
+		IReadOnlyCollection<Account> allAccounts)
+	{
+		// The list is empty if the settings file could not be read
+		var everyAccountScanned = allAccounts.Count > 0 && allAccounts.All(a =>
+			scannedAccounts.Any(s => s.AccountId.EqualsInsensitive(a.AccountId) && s.Locale?.Name == a.Locale?.Name));
+
+		return everyAccountScanned
+			? books.ToList()
+			: books.Where(b => scannedAccounts.Any(s => s.AccountId.EqualsInsensitive(b.Account) && s.HasMarketplace(b.Book.Locale))).ToList();
 	}
 
 	/// <summary>

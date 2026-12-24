@@ -15,7 +15,8 @@ Three ways, depending on how many books you mean:
   [search](/docs/features/searching-and-filtering) for what you want gone and remove the result in one go.
 - **Import > Remove Library Books.** Scans your account first and pre-checks the books it did not find, which
   is how you clear out titles you no longer own. Nothing is removed until you click **Remove N Books from
-  Libation** and confirm, and the confirmation lists every title.
+  Libation** and confirm, and the confirmation lists every title. If you have several accounts, **Remove Books
+  from Some Accounts** only checks books from the accounts you pick.
 
 A removed book disappears from the grid, from search results, and from the counts in the status bar. That is
 the whole point, but it also means nothing about the main window will remind you the book exists.
