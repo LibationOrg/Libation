@@ -44,7 +44,7 @@ public class IncompleteCategoryImportTests
 	{
 		using (var context = OpenDatabase())
 		{
-			new LibraryBookImporter(context, new HashSet<string>()).Import([new ImportItem(item, "me@example.com", "us")]);
+			new LibraryBookImporter(context).Import([new ImportItem(item, "me@example.com", "us")]);
 			context.SaveChanges();
 		}
 
