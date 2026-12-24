@@ -2,8 +2,11 @@
 using DataLayer;
 using LibationFileManager;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace LibationCli;
@@ -25,8 +28,8 @@ public class CopyDbOptions : OptionsBase
 		}
 
 		Console.WriteLine("Copying database to Postgres...");
-		Console.WriteLine("Source: " + srcConnectionString);
-		Console.WriteLine("Destination: " + destConnectionString);
+		Console.WriteLine("Source: " + RedactConnectionString(srcConnectionString));
+		Console.WriteLine("Destination: " + RedactConnectionString(destConnectionString));
 		Console.WriteLine();
 
 		using var source = LibationContextFactory.CreateSqlite(srcConnectionString);
@@ -85,6 +88,12 @@ public class CopyDbOptions : OptionsBase
 			var bookCategories = await source.Set<BookCategory>().ToListAsync();
 			Console.WriteLine($"Loaded {bookCategories.Count} book-category links");
 
+			var categoryCategoryLadders = await ReadCategoryCategoryLaddersAsync(source);
+			Console.WriteLine($"Loaded {categoryCategoryLadders.Count} category-category links");
+
+			var downloadHistory = await source.DownloadHistory.ToListAsync();
+			Console.WriteLine($"Loaded {downloadHistory.Count} download history rows");
+
 			Console.WriteLine();
 			Console.WriteLine("Copying data to destination database...");
 
@@ -96,14 +105,21 @@ public class CopyDbOptions : OptionsBase
 			destination.CategoryLadders.AddRange(categoryLadders);
 			destination.Books.AddRange(books);
 			destination.LibraryBooks.AddRange(libraryBooks);
+			destination.DownloadHistory.AddRange(downloadHistory);
 
 			// Add junction tables
 			destination.Set<BookContributor>().AddRange(bookContributors);
 			destination.Set<SeriesBook>().AddRange(seriesBooks);
 			destination.Set<BookCategory>().AddRange(bookCategories);
 
-			// Save all changes
+			// Save all changes before inserting rows that reference the categories they point at
 			await destination.SaveChangesAsync();
+
+			foreach (var link in categoryCategoryLadders)
+				await destination.Database.ExecuteSqlAsync(
+					$"""INSERT INTO "CategoryCategoryLadder" ("_categoriesCategoryId", "_categoryLaddersCategoryLadderId") VALUES ({link.CategoryId}, {link.CategoryLadderId})""");
+
+			await ResetIdentitySequencesAsync(destination);
 
 			Console.WriteLine("All data copied successfully.");
 		}
@@ -116,5 +132,79 @@ public class CopyDbOptions : OptionsBase
 
 		Console.WriteLine();
 		Console.WriteLine("Database copy completed successfully.");
+	}
+
+	/// <summary>
+	/// The Category &lt;-&gt; CategoryLadder relationship is an implicit many-to-many join table, so it has no
+	/// DbSet and has to be read through SQL. Without these rows every copied ladder has no categories.
+	/// </summary>
+	internal static async Task<List<(int CategoryId, int CategoryLadderId)>> ReadCategoryCategoryLaddersAsync(LibationContext source)
+		=> (await source.Database
+			.SqlQueryRaw<CategoryCategoryLadderLink>(
+				"SELECT \"_categoriesCategoryId\" AS \"CategoryId\", \"_categoryLaddersCategoryLadderId\" AS \"CategoryLadderId\" FROM \"CategoryCategoryLadder\"")
+			.ToListAsync())
+			.Select(link => (link.CategoryId, link.CategoryLadderId))
+			.ToList();
+
+	/// <summary>
+	/// Connection strings can contain a password, and this command prints both ends to the console (and so
+	/// into logs and terminal scrollback). Mask any password-like keyword before displaying one.
+	/// </summary>
+	internal static string RedactConnectionString(string? connectionString)
+		=> string.IsNullOrEmpty(connectionString)
+		? string.Empty
+		// Keep the connection string as written apart from the value; quoted values may contain semicolons.
+		: Regex.Replace(connectionString, @"(?i)(^|;)(\s*(?:[^=;]*password[^=;]*|pwd)\s*=\s*)(?:""(?:[^""]|"""")*""|[^;]*)", "$1$2***");
+
+	/// <summary>
+	/// Rows added to a PostgreSQL identity column keep the explicit ids that SQLite assigned, which leaves
+	/// the identity sequence at 1: the first row Libation inserts after copydb then reuses an existing id.
+	/// Advance every generated single-column key sequence past the copied data.
+	/// </summary>
+	private static async Task ResetIdentitySequencesAsync(LibationContext destination)
+	{
+		foreach (var (schema, table, column) in GetIdentityColumns(destination))
+		{
+			var qualifiedTable = string.IsNullOrEmpty(schema) ? QuoteIdentifier(table!) : $"{QuoteIdentifier(schema)}.{QuoteIdentifier(table!)}";
+			var sequenceRelation = string.IsNullOrEmpty(schema) ? QuoteIdentifier(table!) : $"{QuoteIdentifier(schema)}.{QuoteIdentifier(table!)}";
+			var sql = $"""
+				SELECT setval(
+					pg_get_serial_sequence('{sequenceRelation.Replace("'", "''")}', '{column.Replace("'", "''")}'),
+					COALESCE(MAX({QuoteIdentifier(column)}), 1),
+					MAX({QuoteIdentifier(column)}) IS NOT NULL)
+				FROM {qualifiedTable}
+				""";
+			await destination.Database.ExecuteSqlRawAsync(sql);
+		}
+	}
+
+	/// <summary>The single-column generated keys that PostgreSQL fills from an identity sequence.</summary>
+	internal static IReadOnlyList<(string? Schema, string Table, string Column)> GetIdentityColumns(LibationContext destination)
+		=> destination.Model.GetEntityTypes()
+			.Select(entity =>
+			{
+				var table = entity.GetTableName();
+				var key = entity.FindPrimaryKey();
+				if (table is null || key is null || key.Properties.Count != 1)
+					return default;
+
+				var property = key.Properties[0];
+				var clrType = Nullable.GetUnderlyingType(property.ClrType) ?? property.ClrType;
+				if (property.ValueGenerated != ValueGenerated.OnAdd || (clrType != typeof(int) && clrType != typeof(long)))
+					return default;
+
+				return (Schema: entity.GetSchema(), Table: table, Column: property.GetColumnName());
+			})
+			.Where(column => column.Table is not null)
+			.Distinct()
+			.ToList();
+
+	private static string QuoteIdentifier(string identifier)
+		=> "\"" + identifier.Replace("\"", "\"\"") + "\"";
+
+	private sealed class CategoryCategoryLadderLink
+	{
+		public int CategoryId { get; set; }
+		public int CategoryLadderId { get; set; }
 	}
 }
