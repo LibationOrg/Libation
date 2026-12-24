@@ -403,14 +403,17 @@ public partial class ProductsDisplay : UserControl
 				.Select(lbe => lbe.LibraryBook)
 				.Where(lb => !lb.Book.HasLiberated());
 
-			var removedBooks = await LibraryCommands.FindInactiveBooks(lib, accounts);
+			var inactive = await LibraryCommands.FindInactiveBooks(lib, accounts);
 
-			var removable = allBooks.Where(lbe => removedBooks.Any(rb => rb.Book.AudibleProductId == lbe.AudibleProductId)).ToList();
+			var removable = allBooks.Where(lbe => inactive.Books.Any(rb => rb.Book.AudibleProductId == lbe.AudibleProductId)).ToList();
 
 			foreach (var r in removable)
 				r.Remove = true;
 
 			productsGrid_RemovableCountChanged(this, EventArgs.Empty);
+
+			if (inactive.Warning is not null)
+				MessageBox.Show(this, inactive.Warning, "Some books were left unchecked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 		catch (OperationCanceledException)
 		{

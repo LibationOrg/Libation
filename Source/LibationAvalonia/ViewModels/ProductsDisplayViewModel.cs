@@ -457,12 +457,15 @@ public class ProductsDisplayViewModel : ViewModelBase
 				.Select(lbe => lbe.LibraryBook)
 				.Where(lb => !lb.Book.HasLiberated());
 
-			var removedBooks = await LibraryCommands.FindInactiveBooks(lib, accounts);
+			var inactive = await LibraryCommands.FindInactiveBooks(lib, accounts);
 
-			var removable = allBooks.Where(lbe => removedBooks.Any(rb => rb.Book.AudibleProductId == lbe.AudibleProductId)).ToList();
+			var removable = allBooks.Where(lbe => inactive.Books.Any(rb => rb.Book.AudibleProductId == lbe.AudibleProductId)).ToList();
 
 			foreach (var r in removable)
 				r.Remove = true;
+
+			if (inactive.Warning is not null)
+				await MessageBox.Show(null, inactive.Warning, "Some books were left unchecked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 		catch (OperationCanceledException)
 		{

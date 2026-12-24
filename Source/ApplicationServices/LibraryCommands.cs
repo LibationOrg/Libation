@@ -39,12 +39,16 @@ public static class LibraryCommands
 		ScanEnd += (_, __) => Scanning = false;
 	}
 
-	public static async Task<List<LibraryBook>> FindInactiveBooks(IEnumerable<LibraryBook> existingLibrary, params Account[] accounts)
+	/// <param name="Books">The books the scan did not find, which the user may want to remove.</param>
+	/// <param name="Warning">Tells the user which books are missing from <paramref name="Books"/> and why, or null.</param>
+	public sealed record InactiveBooks(List<LibraryBook> Books, string? Warning);
+
+	public static async Task<InactiveBooks> FindInactiveBooks(IEnumerable<LibraryBook> existingLibrary, params Account[] accounts)
 	{
 		logRestart();
 
 		if (accounts is null || accounts.Length == 0)
-			return new List<LibraryBook>();
+			return new([], null);
 
 		await ImportGate.WaitAsync();
 		try
@@ -78,11 +82,13 @@ public static class LibraryCommands
 
 				var inactive = existing.Where(b => !libraryItems.Any(i => i.DtoItem.Asin == b.Book.AudibleProductId)).ToList();
 
+				var result = SetAsideEmptyMarketplaces(inactive, accounts, libraryItems);
+
 				Log.Logger.Information(
 					"Books absent from the library scan. {@DebugInfo}",
-					new { InactiveCount = inactive.Count, CandidateCount = existing.Count, ScannedCount = totalCount });
+					new { InactiveCount = result.Books.Count, SetAsideCount = inactive.Count - result.Books.Count, CandidateCount = existing.Count, ScannedCount = totalCount });
 
-				return inactive;
+				return result;
 			}
             catch (Exception lfEx) when (AuthenticationExceptionHelper.IsAuthenticationFailure(lfEx))
             {
@@ -125,6 +131,42 @@ public static class LibraryCommands
 		return everyAccountScanned
 			? books.ToList()
 			: books.Where(b => scannedAccounts.Any(s => s.AccountId.EqualsInsensitive(b.Account) && s.HasMarketplace(b.Book.Locale))).ToList();
+	}
+
+	/// <summary>
+	/// Leaves out the books of a scanned account's marketplace that returned nothing at all while others did. As in
+	/// <see cref="EnsureScanCanIdentifyInactiveBooks"/>, that looks like a broken scan and not an emptied library.
+	/// </summary>
+	internal static InactiveBooks SetAsideEmptyMarketplaces(
+		IReadOnlyCollection<LibraryBook> inactiveBooks,
+		IReadOnlyCollection<Account> scannedAccounts,
+		IEnumerable<ImportItem> scannedItems)
+	{
+		var readMarketplaces = scannedItems.Select(i => (i.AccountId.ToLowerInvariant(), i.LocaleName)).ToHashSet();
+
+		var setAside = inactiveBooks
+			.Where(b => !readMarketplaces.Contains((b.Account.ToLowerInvariant(), b.Book.Locale)))
+			.Select(b => (Book: b, Account: scannedAccounts.FirstOrDefault(a => a.AccountId.EqualsInsensitive(b.Account) && a.HasMarketplace(b.Book.Locale))))
+			// Without an account, no scan covers this marketplace, as for the books of accounts deleted from Libation
+			.Where(b => b.Account is not null)
+			.ToList();
+
+		if (setAside.Count == 0)
+			return new(inactiveBooks.ToList(), null);
+
+		var lines = setAside
+			.GroupBy(b => (b.Account, b.Book.Book.Locale))
+			.Select(g => $"{AccountCredentialStatus.FormatAccountLabel(g.Key.Account)}, {g.Key.Locale}: {"book".PluralizeWithCount(g.Count())}");
+
+		return new(
+			inactiveBooks.Except(setAside.Select(b => b.Book)).ToList(),
+			$"""
+			The scan found no books at all for:
+
+			{string.Join(Environment.NewLine, lines)}
+
+			Something may have gone wrong, so Libation left these books unchecked. If you no longer own them, check them yourself.
+			""");
 	}
 
 	/// <summary>
