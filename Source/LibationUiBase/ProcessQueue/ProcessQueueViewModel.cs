@@ -804,7 +804,7 @@ public class ProcessQueueViewModel : ReactiveObject
 						lock (resultLock) { show = !shownDiskFullMessage; shownDiskFullMessage = true; }
 						if (show)
 							await MessageBoxBase.Show(
-								DiskFullUserMessage.BuildQueueStoppedBody(),
+								DiskFullUserMessage.BuildQueueStoppedBody(DiskSpaceHelper.GetBackupDriveSpaces(book.Configuration, bookCount: 1)),
 								DiskFullUserMessage.DialogCaption,
 								MessageBoxButtons.OK,
 								MessageBoxIcon.Warning);
