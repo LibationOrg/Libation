@@ -11,6 +11,9 @@ public partial class Configuration
 	/// <summary>Marker file Flatpak mounts at the root of every sandbox.</summary>
 	public const string FLATPAK_INFO_FILE = "/.flatpak-info";
 
+	/// <summary>Per-user runtime directory on Linux; the desktop document portal mounts shared documents under its <c>doc</c> subfolder.</summary>
+	public const string XDG_RUNTIME_DIR_ENV = "XDG_RUNTIME_DIR";
+
 	/// <summary>
 	/// Flatpak runs every app inside a sandbox. It keeps <c>$HOME</c> at the user's real home path, but mounts a
 	/// private tmpfs over it that exposes only the directories the manifest shares (plus <c>~/.var/app/&lt;app-id&gt;</c>).
@@ -114,11 +117,38 @@ public partial class Configuration
 	}
 
 	/// <summary>
-	/// Whether files written to <paramref name="path"/> are kept after Libation exits. Outside Flatpak every path
-	/// is persistent; inside Flatpak anything outside the shared directories lives on the sandbox tmpfs.
+	/// Paths exposed to the sandbox by the desktop document portal: <c>$XDG_RUNTIME_DIR/doc/&lt;document-id&gt;/...</c>.
+	/// They point at real host files and stay valid across sandbox restarts, so they are just as persistent as the
+	/// shared directories even though they live outside them.
 	/// </summary>
-	internal static bool IsPathPersistentInFlatpak(string? path, bool isFlatpak, Func<Environment.SpecialFolder, string>? getFolder = null, string? userHome = null)
-		=> !isFlatpak || IsPathInDirectories(path, GetFlatpakSharedDirectories(getFolder, userHome));
+	internal static IReadOnlyList<string> GetFlatpakPortalDirectories(Func<string, string?>? getEnv = null)
+	{
+		getEnv ??= Environment.GetEnvironmentVariable;
+		var directories = new List<string>();
+		var runtimeDir = getEnv(XDG_RUNTIME_DIR_ENV);
+		if (!string.IsNullOrWhiteSpace(runtimeDir) && Path.IsPathRooted(runtimeDir))
+			directories.Add(Path.GetFullPath(Path.Combine(runtimeDir, "doc")));
+		return directories;
+	}
+
+	/// <summary>
+	/// Every directory under which files survive the Flatpak sandbox: the shared directories plus the desktop
+	/// document portal.
+	/// </summary>
+	internal static IReadOnlyList<string> GetFlatpakPersistentDirectories(Func<Environment.SpecialFolder, string>? getFolder = null, string? userHome = null, string? appId = null, Func<string, string?>? getEnv = null)
+	{
+		var directories = new List<string>(GetFlatpakSharedDirectories(getFolder, userHome, appId));
+		directories.AddRange(GetFlatpakPortalDirectories(getEnv));
+		return directories;
+	}
+
+	/// <summary>
+	/// Whether files written to <paramref name="path"/> are kept after Libation exits. Outside Flatpak every path
+	/// is persistent; inside Flatpak anything outside the shared directories and the desktop document portal lives
+	/// on the sandbox tmpfs.
+	/// </summary>
+	internal static bool IsPathPersistentInFlatpak(string? path, bool isFlatpak, Func<Environment.SpecialFolder, string>? getFolder = null, string? userHome = null, Func<string, string?>? getEnv = null)
+		=> !isFlatpak || IsPathInDirectories(path, GetFlatpakPersistentDirectories(getFolder, userHome, getEnv: getEnv));
 
 	/// <summary>
 	/// Whether files written to <paramref name="path"/> are kept after Libation exits. Outside Flatpak every path

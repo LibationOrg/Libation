@@ -159,6 +159,28 @@ public class FlatpakConfigurationTests
 			Configuration.GetUserFolderPath("Libation", Environment.SpecialFolder.MyMusic, isFlatpak: false, _ => "", FlatpakHome));
 
 	[TestMethod]
+	public void desktop_portal_documents_are_persistent_under_flatpak()
+	{
+		var runtimeDir = Path.Combine(Path.GetTempPath(), "run-user-1000");
+		string? GetEnv(string name) => name == Configuration.XDG_RUNTIME_DIR_ENV ? runtimeDir : null;
+
+		Assert.IsTrue(Configuration.IsPathPersistentInFlatpak(Path.Combine(runtimeDir, "doc", "abc123", "Audiobooks"), true, FlatpakFolder, FlatpakHome, GetEnv));
+		Assert.IsFalse(Configuration.IsPathPersistentInFlatpak(Path.Combine(runtimeDir, "docOther", "Audiobooks"), true, FlatpakFolder, FlatpakHome, GetEnv));
+		Assert.IsFalse(Configuration.IsPathPersistentInFlatpak(Path.Combine(runtimeDir, "documents", "Audiobooks"), true, FlatpakFolder, FlatpakHome, GetEnv));
+	}
+
+	[TestMethod]
+	[DataRow(null)]
+	[DataRow("")]
+	[DataRow("relative/runtime")]
+	public void desktop_portal_paths_are_not_assumed_without_an_absolute_xdg_runtime_dir(string? runtimeDir)
+	{
+		var portalDoc = Path.Combine(Path.GetTempPath(), "run-user-1000", "doc", "abc123", "Audiobooks");
+
+		Assert.IsFalse(Configuration.IsPathPersistentInFlatpak(portalDoc, true, FlatpakFolder, FlatpakHome, name => name == Configuration.XDG_RUNTIME_DIR_ENV ? runtimeDir : null));
+	}
+
+	[TestMethod]
 	public void music_and_documents_presets_are_hidden_under_flatpak_without_xdg_dirs()
 	{
 		var selectable = Configuration.SelectableKnownDirectories(
