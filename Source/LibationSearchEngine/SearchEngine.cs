@@ -291,18 +291,18 @@ public class SearchEngine
 	{
 		var doc = new Document();
 
-		// concat all common fields for the default 'all' field
-		var allConcat =
-			FieldIndexRules
-			.Select(rule => rule.GetValue(libraryBook))
-			.OfType<string>()
-		.Aggregate((a, b) => $"{a} {b}");
-		doc.AddAnalyzed(ALL, allConcat);
-
 		foreach (var rule in FieldIndexRules)
 			doc.AddIndexRule(rule, libraryBook);
 
+		setAllField(doc);
 		return doc;
+	}
+
+	/// <summary>Concatenates the other fields into the default 'all' field, replacing what it held before.</summary>
+	private static void setAllField(Document doc)
+	{
+		doc.RemoveField(ALL);
+		doc.AddAnalyzed(ALL, string.Join(" ", FieldIndexRules.Select(doc.GetStoredValue).OfType<string>()));
 	}
 
 	// update single document entry
@@ -371,6 +371,7 @@ public class SearchEngine
 
 		// perform update
 		action(document);
+		setAllField(document);
 
 		// update index
 		var createNewIndex = false;

@@ -25,6 +25,10 @@ internal static class LuceneExtensions
 			document.RemoveFields(name.ToLowerInvariant());
 	}
 
+	/// <summary>The value <see cref="AddIndexRule"/> stored, which is the same under each of the rule's names.</summary>
+	internal static string? GetStoredValue(this Document document, IndexRule rule)
+		=> document.Get(rule.FieldType is FieldType.Raw ? rule.FieldNames[0] : rule.FieldNames[0].ToLowerInvariant());
+
 	internal static void AddIndexRule(this Document document, IndexRule rule, LibraryBook libraryBook)
 	{
 		if (rule.GetValue(libraryBook) is not string value)
