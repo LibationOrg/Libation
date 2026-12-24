@@ -58,43 +58,44 @@ public class CopyDbOptions : OptionsBase
 			Console.WriteLine("Loading data from source database...");
 
 			var books = await source.Books
+				.AsNoTracking()
 				.Include(b => b.UserDefinedItem)
 				.Include(b => b.Supplements)
 				.ToListAsync();
 			Console.WriteLine($"Loaded {books.Count} books");
 
-			var libraryBooks = await source.LibraryBooks.ToListAsync();
+			var libraryBooks = await source.LibraryBooks.AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {libraryBooks.Count} library books");
 
-			var contributors = await source.Contributors.ToListAsync();
+			var contributors = await source.Contributors.AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {contributors.Count} contributors");
 
-			var series = await source.Series.ToListAsync();
+			var series = await source.Series.AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {series.Count} series");
 
-			var categories = await source.Categories.ToListAsync();
+			var categories = await source.Categories.AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {categories.Count} categories");
 
-			var categoryLadders = await source.CategoryLadders.ToListAsync();
+			var categoryLadders = await source.CategoryLadders.AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {categoryLadders.Count} category ladders");
 
 			// Load junction tables explicitly
-			var bookContributors = await source.Set<BookContributor>().ToListAsync();
+			var bookContributors = await source.Set<BookContributor>().AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {bookContributors.Count} book-contributor links");
 
-			var seriesBooks = await source.Set<SeriesBook>().ToListAsync();
+			var seriesBooks = await source.Set<SeriesBook>().AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {seriesBooks.Count} series-book links");
 
-			var bookCategories = await source.Set<BookCategory>().ToListAsync();
+			var bookCategories = await source.Set<BookCategory>().AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {bookCategories.Count} book-category links");
 
 			var categoryCategoryLadders = await ReadCategoryCategoryLaddersAsync(source);
 			Console.WriteLine($"Loaded {categoryCategoryLadders.Count} category-category links");
 
-			var downloadHistory = await source.DownloadHistory.ToListAsync();
+			var downloadHistory = await source.DownloadHistory.AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {downloadHistory.Count} download history rows");
 
-			var downloadAttemptFailures = await source.DownloadAttemptFailures.ToListAsync();
+			var downloadAttemptFailures = await source.DownloadAttemptFailures.AsNoTracking().ToListAsync();
 			Console.WriteLine($"Loaded {downloadAttemptFailures.Count} download attempt failures");
 
 			Console.WriteLine();
@@ -119,9 +120,26 @@ public class CopyDbOptions : OptionsBase
 			// Save all changes before inserting rows that reference the categories they point at
 			await destination.SaveChangesAsync();
 
-			foreach (var link in categoryCategoryLadders)
-				await destination.Database.ExecuteSqlAsync(
-					$"""INSERT INTO "CategoryCategoryLadder" ("_categoriesCategoryId", "_categoryLaddersCategoryLadderId") VALUES ({link.CategoryId}, {link.CategoryLadderId})""");
+			// Batch CategoryCategoryLadder inserts inside a transaction: 240k+ individual
+			// autocommitted INSERTs take over an hour due to per-statement round trips and fsyncs.
+			const int batchSize = 1000;
+			await using (var tx = await destination.Database.BeginTransactionAsync())
+			{
+				for (var offset = 0; offset < categoryCategoryLadders.Count; offset += batchSize)
+				{
+					var end = Math.Min(offset + batchSize, categoryCategoryLadders.Count);
+					var values = string.Join(", ",
+						categoryCategoryLadders
+							.Skip(offset)
+							.Take(end - offset)
+							.Select(link => $"({link.CategoryId}, {link.CategoryLadderId})"));
+#pragma warning disable EF1002 // values are strictly int literals (CategoryId, CategoryLadderId)
+					await destination.Database.ExecuteSqlRawAsync(
+						$"INSERT INTO \"CategoryCategoryLadder\" (\"_categoriesCategoryId\", \"_categoryLaddersCategoryLadderId\") VALUES {values}");
+#pragma warning restore EF1002
+				}
+				await tx.CommitAsync();
+			}
 
 			await ResetIdentitySequencesAsync(destination);
 
