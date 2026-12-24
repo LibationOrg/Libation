@@ -94,6 +94,9 @@ public class CopyDbOptions : OptionsBase
 			var downloadHistory = await source.DownloadHistory.ToListAsync();
 			Console.WriteLine($"Loaded {downloadHistory.Count} download history rows");
 
+			var downloadAttemptFailures = await source.DownloadAttemptFailures.ToListAsync();
+			Console.WriteLine($"Loaded {downloadAttemptFailures.Count} download attempt failures");
+
 			Console.WriteLine();
 			Console.WriteLine("Copying data to destination database...");
 
@@ -106,6 +109,7 @@ public class CopyDbOptions : OptionsBase
 			destination.Books.AddRange(books);
 			destination.LibraryBooks.AddRange(libraryBooks);
 			destination.DownloadHistory.AddRange(downloadHistory);
+			destination.DownloadAttemptFailures.AddRange(downloadAttemptFailures);
 
 			// Add junction tables
 			destination.Set<BookContributor>().AddRange(bookContributors);

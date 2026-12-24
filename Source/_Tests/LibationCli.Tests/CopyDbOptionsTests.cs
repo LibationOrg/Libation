@@ -54,13 +54,14 @@ public class CopyDbOptionsTests
 			("Categories", "CategoryId"),
 			("CategoryLadders", "CategoryLadderId"),
 			("DownloadHistory", "DownloadHistoryId"),
+			("DownloadAttemptFailures", "DownloadAttemptFailureId"),
 			("Supplement", "SupplementId"),
 		})
 			Assert.Contains(expected, columns, $"missing identity column for {expected.Item1}.{expected.Item2}");
 
 		// Junction tables have composite keys and no sequence.
 		Assert.IsFalse(columns.Any(c => c.Table is "BookCategory" or "CategoryCategoryLadder"));
-		Assert.AreEqual(7, columns.Count, string.Join(", ", columns.Select(c => $"{c.Table}.{c.Column}")));
+		Assert.AreEqual(8, columns.Count, string.Join(", ", columns.Select(c => $"{c.Table}.{c.Column}")));
 	}
 	[TestMethod]
 	public async Task copydb_reads_the_implicit_category_category_ladder_links()
