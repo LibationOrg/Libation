@@ -11,8 +11,9 @@ public partial class Configuration
 	public static string ProcessDirectory { get; } = Path.GetDirectoryName(Environment.ProcessPath)!;
 	public static string AppDir_Relative => $@".{Path.DirectorySeparatorChar}{LibationFiles.LIBATION_FILES_KEY}";
 	public static string AppDir_Absolute => Path.GetFullPath(Path.Combine(ProcessDirectory, LibationFiles.LIBATION_FILES_KEY));
-	public static string MyDocs => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Libation"));
-	public static string MyMusic => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic), "Libation"));
+	// Unless told not to, .NET checks that the folder exists, and on macOS that check can block forever (issue #2322).
+	public static string MyDocs => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments, Environment.SpecialFolderOption.DoNotVerify), "Libation"));
+	public static string MyMusic => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic, Environment.SpecialFolderOption.DoNotVerify), "Libation"));
 	// Use a per-user subdir so we don't collide with -- or get blocked by -- another local
 	// user's leftover dir on shared-/tmp systems (Linux). On Windows and macOS, GetTempPath
 	// already returns a per-user location, so this is just a harmless extra path segment.
