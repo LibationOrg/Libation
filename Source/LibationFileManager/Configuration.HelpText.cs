@@ -143,6 +143,17 @@ public partial class Configuration
 			Libation's database (through an Audible account
 			scan) for a matching audio file to be found.
 			""" },
+		{"VerifyLocalLibrary","""
+			Check that every book marked 'Downloaded' still
+			has its audio file in the Books folder. Books
+			whose audio file cannot be found are marked
+			'Download Pending' so they will be downloaded
+			again the next time you liberate your library.
+
+			Books in the trash, books with an Error status,
+			PDF-only downloads and books marked 'Downloaded'
+			manually are not changed.
+			""" },
 		{"FindBetterQualityBooks","""
 			For all liberated audiobooks in your library, scan
 			Audible's servers to see if a higher-quality audio

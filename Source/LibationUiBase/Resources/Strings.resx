@@ -1971,6 +1971,12 @@ Please move or delete the account settings file &apos;{0}&apos;
   <data name="MainWindow_LocateAudiobooks" xml:space="preserve">
     <value>L_ocate Audiobooks...</value>
   </data>
+  <data name="MainVM_VerifyLocalLibrary" xml:space="preserve">
+    <value>Verify Local Library...</value>
+  </data>
+  <data name="MainWindow_VerifyLocalLibrary" xml:space="preserve">
+    <value>_Verify Local Library...</value>
+  </data>
   <data name="MainWindow_NoAccountsYetAddAccount" xml:space="preserve">
     <value>No accounts yet. A_dd Account...</value>
   </data>

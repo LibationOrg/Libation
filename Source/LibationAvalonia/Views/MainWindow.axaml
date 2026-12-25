@@ -114,7 +114,8 @@
 					<MenuItem IsVisible="{Binding MultipleAccounts}" IsEnabled="{Binding RemoveMenuItemsEnabled}" Command="{Binding RemoveBooksSomeAsync}" Header="{x:Static res:Strings.MainWindow_RemoveBooksFromSomeAccounts}" />
 						
 					<Separator />
-					<MenuItem Command="{Binding LocateAudiobooksAsync}" Header="{x:Static res:Strings.MainWindow_LocateAudiobooks}" ToolTip.Tip="{Binding LocateAudiobooksTip}" />
+<MenuItem Command="{Binding LocateAudiobooksAsync}" Header="{x:Static res:Strings.MainWindow_LocateAudiobooks}" ToolTip.Tip="{Binding LocateAudiobooksTip}" />
+					<MenuItem Command="{Binding VerifyLocalLibraryAsync}" Header="{x:Static res:Strings.MainWindow_VerifyLocalLibrary}" ToolTip.Tip="{Binding VerifyLocalLibraryTip}" />
 
 				</MenuItem>
 					

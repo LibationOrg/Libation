@@ -19,6 +19,16 @@ Libation does **not** store rigid per-book paths inside its main library databas
 
 Because lookup relies on the ASIN in the path, keep `<id>` in your folder or file naming template if you want Libation to match files back up after moving or scanning them.
 
+## Verifying downloaded books are still on disk
+
+If a file was deleted or moved outside Libation and the book still shows as **Downloaded**, run **Import > Verify Local Library...**. Libation looks for each **Downloaded** book's audio file the same way it does everywhere else (the recorded file path, then an ASIN search of your **Books** folder).
+
+- Books whose audio file cannot be found are marked **Download Pending**, so the next **Liberate** downloads them again.
+- Nothing else is changed:
+  - Books in the Trash Bin, books with an **Error** status and PDF-only downloads stay as they are.
+  - Books marked **Downloaded** manually are left alone, because Libation has no record of downloading them (they may have been renamed without an ASIN or stored offline).
+  - If the Books folder is missing, offline or empty, or neither the folder nor the file template contains `<id>`, nothing is changed and Libation says why instead.
+
 ## Moving your Books folder (`C:\` → `E:\`)
 
 If you are moving your entire Books directory to a larger drive:
