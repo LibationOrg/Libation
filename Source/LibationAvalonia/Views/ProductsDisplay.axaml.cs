@@ -343,6 +343,23 @@ public partial class ProductsDisplay : UserControl
 		}
 
 		#endregion
+		#region Set bookmarks status, without touching the audiobook
+
+		args.ContextMenuItems.Add(new MenuItem()
+		{
+			Header = ctx.SetBookmarksDownloadedText,
+			IsEnabled = ctx.SetBookmarksDownloadedEnabled,
+			Command = ReactiveCommand.CreateFromTask(() => RunLibraryOperationAsync(ctx.SetBookmarksDownloaded, "Could not update download status."))
+		});
+
+		args.ContextMenuItems.Add(new MenuItem()
+		{
+			Header = ctx.SetBookmarksNotDownloadedText,
+			IsEnabled = ctx.SetBookmarksNotDownloadedEnabled,
+			Command = ReactiveCommand.CreateFromTask(() => RunLibraryOperationAsync(ctx.SetBookmarksNotDownloaded, "Could not update download status."))
+		});
+
+		#endregion
 		#region Locate file (Single book only)
 
 		if (entries.Length == 1 && entries[0] is LibraryBookEntry entry)

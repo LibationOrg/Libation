@@ -1,4 +1,4 @@
-using ApplicationServices;
+﻿using ApplicationServices;
 using DataLayer;
 using Dinah.Core;
 using System;
@@ -67,9 +67,11 @@ internal sealed class BackupRequest
 			// than as waiting on a record left over from when it did need something.
 			if (GetSkipReason(libraryBook) is SkipReason reason)
 				skipped[reason] = skipped.GetValueOrDefault(reason) + 1;
-			// Whatever the title needs is waited on. A PDF is fetched through the same license request as the
-			// audiobook, so a title needing only its PDF would be refused for that exactly as its audio was.
-			else if (deferrals.Find(libraryBook) is DeferredDownload waiting)
+			// Whatever the title needs from a license is waited on. A PDF is fetched through the same license
+			// request as the audiobook, so a title needing only its PDF would be refused for that exactly as its
+			// audio was. Bookmarks come from a records call that needs no license, so a title waiting only for
+			// its bookmarks is not held back by a refusal.
+			else if ((libraryBook.NeedsBookDownload || libraryBook.NeedsPdfDownload) && deferrals.Find(libraryBook) is DeferredDownload waiting)
 			{
 				deferred.Add(waiting);
 				skipped[SkipReason.WaitingToRetry] = skipped.GetValueOrDefault(SkipReason.WaitingToRetry) + 1;
@@ -83,7 +85,7 @@ internal sealed class BackupRequest
 
 	/// <summary>Null when the title can be queued. Absent outranks status: Downloadable is false either way.</summary>
 	private static SkipReason? GetSkipReason(LibraryBook libraryBook)
-		=> libraryBook.NeedsBookDownload || libraryBook.NeedsPdfDownload ? null
+		=> libraryBook.NeedsBookDownload || libraryBook.NeedsPdfDownload || libraryBook.NeedsBookmarksDownload ? null
 		: libraryBook.AbsentFromLastScan ? SkipReason.AbsentFromLastScan
 		: libraryBook.Book.UserDefinedItem.BookStatus is LiberatedStatus.Error ? SkipReason.PreviousError
 		: SkipReason.AlreadyDownloaded;

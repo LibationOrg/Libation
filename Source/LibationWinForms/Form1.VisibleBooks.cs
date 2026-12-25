@@ -169,6 +169,27 @@ public partial class Form1
 		await visibleLibraryBooks.UpdatePdfStatusAsync(dialog.BookLiberatedStatus);
 	}
 
+	private async void setBookmarksDownloadedManualToolStripMenuItem_Click(object sender, EventArgs e)
+	{
+		var dialog = new LiberatedStatusBatchManualDialog(isPdf: false, isBookmarks: true);
+		var result = dialog.ShowDialog();
+		if (result != DialogResult.OK)
+			return;
+
+		var visibleLibraryBooks = productsDisplay.GetVisible();
+
+		var confirmationResult = MessageBoxLib.ShowConfirmationDialog(
+			visibleLibraryBooks,
+			// do not use `$` string interpolation. See impl.
+			"Are you sure you want to replace bookmarks downloaded status in {0}?",
+			"Replace downloaded status?");
+
+		if (confirmationResult != DialogResult.Yes)
+			return;
+
+		await visibleLibraryBooks.UpdateBookmarksStatusAsync(dialog.BookLiberatedStatus);
+	}
+
 	private async void setDownloadedAutoToolStripMenuItem_Click(object sender, EventArgs e)
 	{
 		var dialog = new LiberatedStatusBatchAutoDialog();

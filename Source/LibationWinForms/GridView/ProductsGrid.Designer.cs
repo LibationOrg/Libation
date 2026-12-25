@@ -49,6 +49,7 @@ namespace LibationWinForms.GridView
 			purchaseDateGVColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			myRatingGVColumn = new MyRatingGridViewColumn();
 			isFinishedGVColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+			bookmarksStatusGVColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			miscGVColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			lastDownloadedGVColumn = new LastDownloadedGridViewColumn();
 			isSpatialGVColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
@@ -69,7 +70,7 @@ namespace LibationWinForms.GridView
 			gridEntryDataGridView.AllowUserToResizeRows = false;
 			gridEntryDataGridView.AutoGenerateColumns = false;
 			gridEntryDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			gridEntryDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { removeGVColumn, liberateGVColumn, coverGVColumn, titleGVColumn, authorsGVColumn, narratorsGVColumn, lengthGVColumn, seriesGVColumn, seriesOrderGVColumn, descriptionGVColumn, categoryGVColumn, productRatingGVColumn, purchaseDateGVColumn, myRatingGVColumn, miscGVColumn, lastDownloadedGVColumn, isSpatialGVColumn, tagAndDetailsGVColumn, includedUntilGVColumn, accountGVColumn, isFinishedGVColumn });
+			gridEntryDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { removeGVColumn, liberateGVColumn, coverGVColumn, titleGVColumn, authorsGVColumn, narratorsGVColumn, lengthGVColumn, seriesGVColumn, seriesOrderGVColumn, descriptionGVColumn, categoryGVColumn, productRatingGVColumn, purchaseDateGVColumn, myRatingGVColumn, miscGVColumn, lastDownloadedGVColumn, isSpatialGVColumn, tagAndDetailsGVColumn, includedUntilGVColumn, accountGVColumn, isFinishedGVColumn, bookmarksStatusGVColumn });
 			gridEntryDataGridView.ContextMenuStrip = showHideColumnsContextMenuStrip;
 			gridEntryDataGridView.DataSource = syncBindingSource;
 			dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -238,6 +239,17 @@ namespace LibationWinForms.GridView
 			isFinishedGVColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
 			isFinishedGVColumn.ToolTipText = "Finished listening";
 			isFinishedGVColumn.Width = 80;
+			//
+			// bookmarksStatusGVColumn
+			//
+			bookmarksStatusGVColumn.DataPropertyName = "BookmarksStatus";
+			bookmarksStatusGVColumn.HeaderText = "Bookmarks";
+			bookmarksStatusGVColumn.MinimumWidth = 10;
+			bookmarksStatusGVColumn.Name = "bookmarksStatusGVColumn";
+			bookmarksStatusGVColumn.ReadOnly = true;
+			bookmarksStatusGVColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+			bookmarksStatusGVColumn.ToolTipText = "Bookmarks download status";
+			bookmarksStatusGVColumn.Width = 110;
 			// 
 			// miscGVColumn
 			// 
@@ -342,6 +354,7 @@ namespace LibationWinForms.GridView
 		private System.Windows.Forms.DataGridViewTextBoxColumn purchaseDateGVColumn;
 		private MyRatingGridViewColumn myRatingGVColumn;
 		private System.Windows.Forms.DataGridViewCheckBoxColumn isFinishedGVColumn;
+		private System.Windows.Forms.DataGridViewTextBoxColumn bookmarksStatusGVColumn;
 		private System.Windows.Forms.DataGridViewTextBoxColumn miscGVColumn;
 		private LastDownloadedGridViewColumn lastDownloadedGVColumn;
 		private System.Windows.Forms.DataGridViewCheckBoxColumn isSpatialGVColumn;

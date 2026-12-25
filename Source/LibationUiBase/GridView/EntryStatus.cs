@@ -14,6 +14,7 @@ namespace LibationUiBase.GridView;
 public class EntryStatus : ReactiveObject, IComparable
 {
 	public LiberatedStatus? PdfStatus => LibraryCommands.Pdf_Status(Book);
+	public LiberatedStatus? BookmarksStatus => IsSeries ? null : LibraryCommands.Bookmarks_Status(Book);
 	public LiberatedStatus BookStatus
 	{
 		get
@@ -53,6 +54,7 @@ public class EntryStatus : ReactiveObject, IComparable
 		&& (
 			BookStatus is not LiberatedStatus.Liberated
 			|| PdfStatus is not null and not LiberatedStatus.Liberated
+			|| BookmarksStatus is LiberatedStatus.NotLiberated
 		);
 	public double Opacity => !IsSeries && Book.UserDefinedItem.Tags.ContainsInsensitive("hidden") ? 0.4 : 1;
 	public object? ButtonImage => GetAndCacheIcon(GetLiberateIconDescriptor());
@@ -97,10 +99,19 @@ public class EntryStatus : ReactiveObject, IComparable
 
 		var statusCompare = BookStatus.CompareTo(second.BookStatus);
 		if (statusCompare != 0) return statusCompare;
-		else if (PdfStatus is null && second.PdfStatus is null) return 0;
-		else if (PdfStatus is null) return 1;
-		else if (second.PdfStatus is null) return -1;
-		else return PdfStatus.Value.CompareTo(second.PdfStatus.Value);
+
+		var pdfCompare = compareStatus(PdfStatus, second.PdfStatus);
+		if (pdfCompare != 0) return pdfCompare;
+
+		return compareStatus(BookmarksStatus, second.BookmarksStatus);
+
+		static int compareStatus(LiberatedStatus? first, LiberatedStatus? second)
+		{
+			if (first is null && second is null) return 0;
+			else if (first is null) return 1;
+			else if (second is null) return -1;
+			else return first.Value.CompareTo(second.Value);
+		}
 	}
 
 	private LiberateIconDescriptor GetLiberateIconDescriptor()
@@ -163,13 +174,22 @@ public class EntryStatus : ReactiveObject, IComparable
 			_ => throw new Exception("Unexpected PDF state")
 		};
 
+		var bookmarksState = BookmarksStatus switch
+		{
+			LiberatedStatus.Liberated => "\r\nBookmarks downloaded",
+			LiberatedStatus.NotLiberated => "\r\nBookmarks download pending",
+			null => "",
+			_ => throw new Exception("Unexpected bookmarks state")
+		};
+
 		var plusState = isAudiblePlus ? "\r\nAudible Plus title" : "";
 
-		var mouseoverText = libState + pdfState + plusState;
+		var mouseoverText = libState + pdfState + bookmarksState + plusState;
 
 		if (BookStatus == LiberatedStatus.NotLiberated ||
 			BookStatus == LiberatedStatus.PartialDownload ||
-			PdfStatus == LiberatedStatus.NotLiberated)
+			PdfStatus == LiberatedStatus.NotLiberated ||
+			BookmarksStatus == LiberatedStatus.NotLiberated)
 			mouseoverText += "\r\nClick to download";
 
 		return mouseoverText;

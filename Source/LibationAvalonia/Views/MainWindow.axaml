@@ -56,6 +56,7 @@
 					<NativeMenuItem Command="{Binding ReplaceTagsAsync}" Header="Replace Tags..." />
 					<NativeMenuItem Command="{Binding SetBookDownloadedAsync}" Header="Set book 'Downloaded' status manually..." />
 					<NativeMenuItem Command="{Binding SetPdfDownloadedAsync}" Header="Set PDF 'Downloaded' status manually..." />
+					<NativeMenuItem Command="{Binding SetBookmarksDownloadedAsync}" Header="Set bookmarks 'Downloaded' status manually..." />
 					<NativeMenuItem Command="{Binding SetDownloadedAutoAsync}" Header="Set 'Downloaded' status automatically..." />
 					<NativeMenuItem Command="{Binding RemoveVisibleAsync}" Header="Remove from library..." />
 				</NativeMenu>
@@ -145,6 +146,7 @@
 					<MenuItem Command="{Binding ReplaceTagsAsync}" Header="Replace _Tags..." />
 					<MenuItem Command="{Binding SetBookDownloadedAsync}" Header="Set book '_Downloaded' status manually..." />
 					<MenuItem Command="{Binding SetPdfDownloadedAsync}" Header="Set _PDF 'Downloaded' status manually..." />
+					<MenuItem Command="{Binding SetBookmarksDownloadedAsync}" Header="Set _bookmarks 'Downloaded' status manually..." />
 					<MenuItem Command="{Binding SetDownloadedAutoAsync}" Header="Set '_Downloaded' status automatically..." />
 					<MenuItem Command="{Binding RemoveVisibleAsync}" Header="_Remove from library..." />
 				</MenuItem>

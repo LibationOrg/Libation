@@ -58,6 +58,12 @@ public class MockLibraryBook : LibraryBook
 		return this;
 	}
 
+	public MockLibraryBook WithBookmarksStatus(LiberatedStatus? liberatedStatus)
+	{
+		Book.UserDefinedItem.BookmarksStatus = liberatedStatus;
+		return this;
+	}
+
 	public MockLibraryBook WithLastDownloaded(NuGetVersion? lastVersion = null, AudioFormat? format = null, string audioVersion = "1")
 	{
 		lastVersion ??= new NuGetVersion(10, 0, 0, 0);
@@ -93,6 +99,7 @@ public class MockLibraryBook : LibraryBook
 		string? copyright = null,
 		LiberatedStatus bookStatus = LiberatedStatus.Liberated,
 		LiberatedStatus? pdfStatus = null,
+		LiberatedStatus? bookmarksStatus = null,
 		AudioFormat? lastDlFormat = null,
 		NuGetVersion? lastDlVersion = null)
 	{
@@ -113,6 +120,7 @@ public class MockLibraryBook : LibraryBook
 		lastDlVersion ??= new NuGetVersion(13, 0, 0);
 		book.UserDefinedItem.SetLastDownloaded(lastDlVersion, lastDlFormat, "1");
 		book.UserDefinedItem.PdfStatus = pdfStatus;
+		book.UserDefinedItem.BookmarksStatus = bookmarksStatus;
 		book.UserDefinedItem.BookStatus = bookStatus;
 
 		book.UpdateBookDetails(isAbridged, isSpatial, datePublished ?? DateTime.Now, language, copyright);

@@ -15,10 +15,16 @@ public partial class LiberatedStatusBatchManualDialog : Form
 		public override string? ToString() => Text;
 	}
 
-	public LiberatedStatusBatchManualDialog(bool isPdf) : this()
+	public LiberatedStatusBatchManualDialog(bool isPdf, bool isBookmarks = false) : this()
 	{
 		if (isPdf)
 			this.Text = this.Text.Replace("book", "PDF");
+		else if (isBookmarks)
+		{
+			this.Text = "Liberated status: Whether the bookmarks have been downloaded";
+			this.bookLiberatedLbl.Text = "Bookmarks";
+			this.bookLiberatedCb.Left = this.bookLiberatedLbl.Right + 6;
+		}
 	}
 
 	public LiberatedStatusBatchManualDialog()

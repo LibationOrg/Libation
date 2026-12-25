@@ -389,6 +389,19 @@
 					</controls:DataGridTemplateColumnExt.ClipboardContentBinding>
 				</controls:DataGridTemplateColumnExt>
 
+				<controls:DataGridTemplateColumnExt Header="Bookmarks" MinWidth="10" Width="{Binding BookmarksStatusWidth, Mode=TwoWay}" CanUserSort="True" SortMemberPath="BookmarksStatus">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="uibase:GridEntry">
+							<Panel Opacity="{Binding Liberate.Opacity}" ToolTip.Tip="Bookmarks download status. Right-click to change it.">
+								<TextBlock Text="{Binding BookmarksStatus}" TextWrapping="WrapWithOverflow" HorizontalAlignment="Center" VerticalAlignment="Center" />
+							</Panel>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+					<controls:DataGridTemplateColumnExt.ClipboardContentBinding>
+						<Binding x:DataType="uibase:GridEntry" Path="BookmarksStatus" />
+					</controls:DataGridTemplateColumnExt.ClipboardContentBinding>
+				</controls:DataGridTemplateColumnExt>
+
 			</DataGrid.Columns>
 		</DataGrid>
 	</Grid>

@@ -395,11 +395,11 @@ public class ProcessQueueViewModel : ReactiveObject
 				AddDownloadDecrypt([item], config);
 				return true;
 			}
-			if (item.NeedsPdfDownload)
+			if (item.NeedsPdfDownload || item.NeedsBookmarksDownload)
 			{
 				RemoveCompleted(item);
-				Serilog.Log.Logger.Information("Begin single pdf backup of {libraryBook}", item);
-				AddDownloadPdf([item], config);
+				Serilog.Log.Logger.Information("Begin single pdf/bookmarks backup of {libraryBook}", item);
+				AddDownloadExtras([item], config);
 				return true;
 			}
 
@@ -560,6 +560,30 @@ public class ProcessQueueViewModel : ReactiveObject
 			=> new ProcessBookViewModel(entry, config, _badBookSession).AddDownloadPdf();
 	}
 
+	/// <summary>
+	/// Queues the pieces of a single title that are left to fetch once its audio is already downloaded: its PDF,
+	/// its bookmarks, or both.
+	/// </summary>
+	private void AddDownloadExtras(IList<LibraryBook> entries, Configuration config)
+		=> RunOnQueueUiThread(() => addDownloadExtrasCore(entries, config));
+
+	private void addDownloadExtrasCore(IList<LibraryBook> entries, Configuration config)
+	{
+		var procs = entries.Where(e => !IsBookInQueue(e)).Select(Create).ToArray();
+		Serilog.Log.Logger.Information("Queueing {count} books for pdf/bookmarks download", procs.Length);
+		AddToQueue(procs);
+
+		ProcessBookViewModel Create(LibraryBook entry)
+		{
+			var book = new ProcessBookViewModel(entry, config, _badBookSession);
+			if (entry.NeedsPdfDownload)
+				book.AddDownloadPdf();
+			if (entry.NeedsBookmarksDownload)
+				book.AddDownloadRecords();
+			return book;
+		}
+	}
+
 	private void AddDownloadDecrypt(IList<LibraryBook> entries, Configuration config)
 		=> RunOnQueueUiThread(() => addDownloadDecryptCore(entries, config));
 
@@ -572,7 +596,7 @@ public class ProcessQueueViewModel : ReactiveObject
 		AddToQueue(procs);
 
 		ProcessBookViewModel Create(LibraryBook entry)
-			=> new ProcessBookViewModel(entry, config, _badBookSession).AddDownloadDecryptBook().AddDownloadPdf().AddUploadToAudiobookshelf();
+			=> new ProcessBookViewModel(entry, config, _badBookSession).AddDownloadDecryptBook().AddDownloadPdf().AddDownloadRecords().AddUploadToAudiobookshelf();
 	}
 
 	private void AddConvertMp3(IList<LibraryBook> entries, Configuration config)
