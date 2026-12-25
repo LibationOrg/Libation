@@ -3,12 +3,14 @@
 Removing a book from Libation does not throw it away. The book moves to a trash bin, where it stays until you
 restore it or delete it for good.
 
-Removing a book never touches your audio files. Everything on this page is about Libation's own record of a
-book, not the files it has downloaded.
+Removing a book in the GUI never touches your audio files. The one exception is the CLI's
+[`remove --delete-files`](/docs/advanced/command-line-interface#remove-books-from-the-library-remove) option,
+which you have to ask for. Everything on this page is about Libation's own record of a book, not the files it
+has downloaded.
 
 ## Removing books
 
-Three ways, depending on how many books you mean:
+A few ways, depending on how many books you mean:
 
 - **Right-click one or more rows > Remove from library.** The usual way to remove a specific book.
 - **Visible Books > Remove from library...** Removes everything the current filter is showing, so you can
@@ -18,6 +20,8 @@ Three ways, depending on how many books you mean:
   Libation** and confirm, and the confirmation lists every title. If you have several accounts, **Remove Books
   from Some Accounts** only checks books from the accounts you pick. If the scan finds nothing at all in one
   account or marketplace but does in others, Libation tells you and leaves the books from there unchecked.
+- **CLI: `libationcli remove <ASIN>...`.** For Docker and headless installs, which have no grid to right-click.
+  See [Command Line Interface](/docs/advanced/command-line-interface#remove-books-from-the-library-remove).
 
 A removed book disappears from the grid, from search results, and from the counts in the status bar. That is
 the whole point, but it also means nothing about the main window will remind you the book exists.
