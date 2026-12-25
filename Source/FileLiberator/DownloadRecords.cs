@@ -1,8 +1,10 @@
-using AudibleApi;
+﻿using AudibleApi;
+using AudibleApi.Common;
 using DataLayer;
 using Dinah.Core.ErrorHandling;
 using LibationFileManager;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -30,6 +32,14 @@ public class DownloadRecords : Processable, IProcessable<DownloadRecords>
 	public override bool Validate(LibraryBook libraryBook)
 		=> libraryBook.NeedsBookmarksDownload;
 
+	/// <summary>
+	/// Test seam: fetches the book's clips and bookmarks. Replaced in tests so a download can run without an
+	/// Audible account. An empty list stands for "Audible has no bookmarks for this title", which is also what
+	/// AudibleApi returns for a failed request today, so the download leaves the earlier file and the status
+	/// alone.
+	/// </summary>
+	internal Func<LibraryBook, Task<IReadOnlyList<IRecord>>>? RecordsProvider { get; set; }
+
 	public override async Task<StatusHandler> ProcessAsync(LibraryBook libraryBook)
 	{
 		OnBegin(libraryBook);
@@ -47,8 +57,9 @@ public class DownloadRecords : Processable, IProcessable<DownloadRecords>
 
 			recordsPath = BookmarksFile.GetFilePath(libraryBook, destinationDir, Configuration);
 
-			var api = await libraryBook.GetApiAsync();
-			var records = await api.GetRecordsAsync(libraryBook.Book.AudibleProductId);
+			var records = RecordsProvider is not null
+				? await RecordsProvider(libraryBook)
+				: await fetchRecordsAsync(libraryBook);
 
 			var written = await BookmarksFile.SaveAsync(libraryBook, recordsPath, Configuration, records);
 
@@ -62,7 +73,7 @@ public class DownloadRecords : Processable, IProcessable<DownloadRecords>
 			else
 			{
 				Serilog.Log.Logger.Information(
-					"Audible has no clips or bookmarks for {@Book}, so no bookmarks file was written. Its bookmarks are still recorded as downloaded.",
+					"Audible returned no clips or bookmarks for {@Book}, so no bookmarks file was written and any earlier export was left alone. Its bookmarks stay marked Download Pending; a failed Audible request looks the same as an empty bookmarks list.",
 					libraryBook.LogFriendly());
 			}
 
@@ -84,6 +95,12 @@ public class DownloadRecords : Processable, IProcessable<DownloadRecords>
 			removeIfLeftEmpty(createdDirectory);
 			OnCompleted(libraryBook);
 		}
+	}
+
+	private async Task<IReadOnlyList<IRecord>> fetchRecordsAsync(LibraryBook libraryBook)
+	{
+		var api = await libraryBook.GetApiAsync();
+		return await api.GetRecordsAsync(libraryBook.Book.AudibleProductId);
 	}
 
 	/// <summary>

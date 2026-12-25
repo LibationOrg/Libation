@@ -194,12 +194,12 @@ public abstract class GridEntry : ReactiveObject
 		{
 			case nameof(udi.BookStatus) when Liberate is not null:
 			case nameof(udi.PdfStatus) when Liberate is not null:
-				Liberate.Invalidate(nameof(Liberate.BookStatus), nameof(Liberate.PdfStatus), nameof(Liberate.IsUnavailable), nameof(Liberate.ButtonImage), nameof(Liberate.ToolTip));
+				Liberate.Invalidate(nameof(Liberate.BookStatus), nameof(Liberate.PdfStatus), nameof(Liberate.IsUnavailable), nameof(Liberate.IsLiberateEnabled), nameof(Liberate.ButtonImage), nameof(Liberate.ToolTip));
 				RaisePropertyChanged(nameof(Liberate));
 				break;
 			case nameof(udi.BookmarksStatus) when Liberate is not null:
 				BookmarksStatus = GetBookmarksStatusDisplay(udi.BookmarksStatus);
-				Liberate.Invalidate(nameof(Liberate.BookmarksStatus), nameof(Liberate.IsUnavailable), nameof(Liberate.ToolTip));
+				Liberate.Invalidate(nameof(Liberate.BookmarksStatus), nameof(Liberate.IsUnavailable), nameof(Liberate.IsLiberateEnabled), nameof(Liberate.ToolTip));
 				RaisePropertyChanged(nameof(Liberate));
 				break;
 			case nameof(udi.Tags) when Liberate is not null:

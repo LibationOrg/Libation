@@ -1,4 +1,4 @@
-using ApplicationServices;
+﻿using ApplicationServices;
 using AudibleUtilities;
 using DataLayer;
 using FileLiberator;
@@ -516,8 +516,7 @@ public partial class ProductsDisplay : UserControl
 
 	private void productsGrid_LiberateClicked(LibraryBookEntry liveGridEntry)
 	{
-		if (liveGridEntry.LibraryBook.Book.UserDefinedItem.BookStatus is not LiberatedStatus.Error
-			&& liveGridEntry.Liberate?.IsUnavailable is false)
+		if (liveGridEntry.Liberate?.IsLiberateEnabled is true)
 			LiberateClicked?.Invoke(this, [liveGridEntry.LibraryBook], Configuration.Instance);
 	}
 

@@ -56,6 +56,17 @@ public class EntryStatus : ReactiveObject, IComparable
 			|| PdfStatus is not null and not LiberatedStatus.Liberated
 			|| BookmarksStatus is LiberatedStatus.NotLiberated
 		);
+	/// <summary>
+	/// Whether clicking the liberate button can do anything for this title. Error means "do not try again".
+	/// A title missing from the last scan cannot fetch its audio, but its PDF or bookmarks can still be fetched
+	/// when its audio is downloaded, so its button stays usable. Both UIs ask here so they agree.
+	/// </summary>
+	public bool IsLiberateEnabled => IsLiberateButtonEnabled(BookStatus, PdfStatus, IsUnavailable);
+
+	public static bool IsLiberateButtonEnabled(LiberatedStatus bookStatus, LiberatedStatus? pdfStatus, bool isUnavailable)
+		=> bookStatus is not LiberatedStatus.Error
+		&& (!isUnavailable || (bookStatus is LiberatedStatus.Liberated && pdfStatus is null or LiberatedStatus.Liberated));
+
 	public double Opacity => !IsSeries && Book.UserDefinedItem.Tags.ContainsInsensitive("hidden") ? 0.4 : 1;
 	public object? ButtonImage => GetAndCacheIcon(GetLiberateIconDescriptor());
 	public string ToolTip => GetTooltip();
