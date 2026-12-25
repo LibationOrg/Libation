@@ -1,9 +1,10 @@
-using ApplicationServices;
+﻿using ApplicationServices;
 using AudibleApi.Common;
 using DataLayer;
 using LibationFileManager;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -190,20 +191,99 @@ public class BookmarksDownloadTests
 	}
 
 	[TestMethod]
-	public async Task a_book_with_no_bookmarks_is_recorded_as_saved_without_writing_a_file()
+	public async Task an_empty_bookmarks_list_leaves_the_old_export_and_status_alone()
 	{
 		var libraryBook = SeededBook(LiberatedStatus.NotLiberated);
 		var config = Configuration.Instance;
 		var directory = Directory.CreateDirectory(Path.Combine(booksDir, "Empty")).FullName;
 		var path = BookmarksFile.GetFilePath(libraryBook, directory, config);
-		// An export from before every bookmark was deleted on Audible.
+		// An export from an earlier refresh.
 		File.WriteAllText(path, "old export");
 
 		var written = await BookmarksFile.SaveAsync(libraryBook, path, config, []);
 
+		// AudibleApi returns an empty list for failed requests too, so an empty list cannot be told from a
+		// failure: the earlier file and the pending status both stay.
 		Assert.IsFalse(written);
-		Assert.IsFalse(File.Exists(path), "an export with no records left behind the old file");
-		Assert.AreEqual(LiberatedStatus.Liberated, Load(libraryBook.Book.AudibleProductId).Book.UserDefinedItem.BookmarksStatus);
+		Assert.IsTrue(File.Exists(path), "an empty list deleted the earlier export");
+		Assert.AreEqual("old export", File.ReadAllText(path));
+		Assert.AreEqual(LiberatedStatus.NotLiberated, Load(libraryBook.Book.AudibleProductId).Book.UserDefinedItem.BookmarksStatus);
+	}
+
+	private static DownloadRecords RecordsStep(params IRecord[] records)
+	{
+		var step = DownloadRecords.Create(Configuration.Instance);
+		step.RecordsProvider = _ => Task.FromResult<IReadOnlyList<IRecord>>(records);
+		return step;
+	}
+
+	[TestMethod]
+	public async Task a_bookmarks_download_writes_the_file_and_marks_the_bookmarks_downloaded()
+	{
+		var seeded = SeededBook(LiberatedStatus.NotLiberated);
+		var asin = seeded.Book.AudibleProductId;
+		var libraryBook = Load(asin);
+		var config = Configuration.Instance;
+		config.ClipsBookmarksFileFormat = Configuration.ClipBookmarkFormat.CSV;
+
+		var status = await RecordsStep(NewClip("fresh clip")).ProcessAsync(libraryBook);
+
+		Assert.IsTrue(status.IsSuccess);
+		var directory = BookmarksFile.GetDestinationDirectory(libraryBook, config);
+		var path = BookmarksFile.GetFilePath(libraryBook, directory, config);
+		Assert.IsTrue(File.Exists(path), $"no bookmarks file at {path}");
+		StringAssert.Contains(File.ReadAllText(path), "note: fresh clip");
+		Assert.AreEqual(LiberatedStatus.Liberated, Load(asin).Book.UserDefinedItem.BookmarksStatus);
+	}
+
+	[TestMethod]
+	public async Task a_failed_audible_response_that_returns_no_records_keeps_the_old_file_and_stays_pending()
+	{
+		// AudibleApi returns an empty list for every failed response, not only 404. A 503 must not delete the
+		// earlier export or record the bookmarks as downloaded.
+		var seeded = SeededBook(LiberatedStatus.NotLiberated);
+		var asin = seeded.Book.AudibleProductId;
+		var libraryBook = Load(asin);
+		var config = Configuration.Instance;
+		config.ClipsBookmarksFileFormat = Configuration.ClipBookmarkFormat.CSV;
+		var directory = BookmarksFile.GetDestinationDirectory(libraryBook, config);
+		Directory.CreateDirectory(directory);
+		var path = BookmarksFile.GetFilePath(libraryBook, directory, config);
+		File.WriteAllText(path, "old export");
+
+		var status = await RecordsStep().ProcessAsync(libraryBook);
+
+		Assert.IsTrue(status.IsSuccess);
+		Assert.AreEqual(1, Directory.GetFiles(directory).Length);
+		Assert.AreEqual("old export", File.ReadAllText(path));
+		Assert.AreEqual(LiberatedStatus.NotLiberated, Load(asin).Book.UserDefinedItem.BookmarksStatus);
+	}
+
+	[TestMethod]
+	public async Task a_second_refresh_replaces_the_earlier_export_instead_of_adding_a_numbered_copy()
+	{
+		var seeded = SeededBook(LiberatedStatus.NotLiberated);
+		var asin = seeded.Book.AudibleProductId;
+		var config = Configuration.Instance;
+		config.ClipsBookmarksFileFormat = Configuration.ClipBookmarkFormat.CSV;
+
+		var first = await RecordsStep(NewClip("first clip")).ProcessAsync(Load(asin));
+		Assert.IsTrue(first.IsSuccess);
+
+		await Load(asin).UpdateBookmarksStatusAsync(LiberatedStatus.NotLiberated);
+		var second = await RecordsStep(NewClip("second clip")).ProcessAsync(Load(asin));
+
+		Assert.IsTrue(second.IsSuccess);
+		var libraryBook = Load(asin);
+		var directory = BookmarksFile.GetDestinationDirectory(libraryBook, config);
+		var path = BookmarksFile.GetFilePath(libraryBook, directory, config);
+		var files = Directory.GetFiles(directory);
+		Assert.AreEqual(1, files.Length, "the refresh left extra copies: " + string.Join(", ", files.Select(Path.GetFileName)));
+		Assert.AreEqual(Path.GetFileName(path), Path.GetFileName(files[0]));
+		var csv = File.ReadAllText(files[0]);
+		StringAssert.Contains(csv, "note: second clip");
+		Assert.IsFalse(csv.Contains("first clip"));
+		Assert.AreEqual(LiberatedStatus.Liberated, libraryBook.Book.UserDefinedItem.BookmarksStatus);
 	}
 
 	[TestMethod]

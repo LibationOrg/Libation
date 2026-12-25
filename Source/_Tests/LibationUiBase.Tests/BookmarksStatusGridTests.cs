@@ -1,10 +1,13 @@
-using ApplicationServices;
+﻿using ApplicationServices;
 using DataLayer;
 using LibationFileManager;
 using LibationUiBase.GridView;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace LibationUiBase.Tests;
@@ -63,13 +66,28 @@ public class BookmarksStatusGridTests
 		Assert.IsTrue(unknown.MemberValueIsDefault(nameof(GridEntry.BookmarksStatus)));
 	}
 
+	private sealed class AscendingRowComparer : RowComparerBase
+	{
+		public override string? PropertyName { get; set; }
+		protected override ListSortDirection GetSortOrder() => ListSortDirection.Ascending;
+	}
+
 	[TestMethod]
 	public void the_column_value_sorts_as_a_string()
 	{
 		var pending = new LibraryBookEntry(LibraryBook("PENDING", LiberatedStatus.NotLiberated));
+		var saved = new LibraryBookEntry(LibraryBook("SAVED", LiberatedStatus.Liberated));
+		var unknown = new LibraryBookEntry(LibraryBook("UNKNOWN", bookmarksStatus: null));
 
 		Assert.AreEqual("Download Pending", pending.GetMemberValue(nameof(GridEntry.BookmarksStatus)));
-		Assert.IsNotNull(pending.GetMemberComparer(typeof(string)));
+
+		var rows = new List<GridEntry> { unknown, saved, pending };
+		rows.Sort(new AscendingRowComparer { PropertyName = nameof(GridEntry.BookmarksStatus) });
+
+		CollectionAssert.AreEqual(
+			new[] { "PENDING", "SAVED", "UNKNOWN" },
+			rows.Select(row => row.AudibleProductId.ToString()).ToArray(),
+			"rows did not sort by the bookmarks column as strings, with an unset status last");
 	}
 
 	[TestMethod]
@@ -105,12 +123,30 @@ public class BookmarksStatusGridTests
 	}
 
 	[TestMethod]
-	public void a_title_needing_only_its_bookmarks_can_be_queued_from_the_grid()
+	public void the_grid_menu_enables_download_for_a_title_needing_only_its_bookmarks()
 	{
-		var entry = new LibraryBookEntry(LibraryBook("PENDING", LiberatedStatus.NotLiberated));
-		var ctx = new GridContextMenu([entry], ' ');
+		var pending = new GridContextMenu([new LibraryBookEntry(LibraryBook("PENDING", LiberatedStatus.NotLiberated))], ' ');
+		Assert.IsTrue(pending.DownloadBookEnabled);
 
-		Assert.IsTrue(ctx.DownloadBookEnabled);
+		var saved = new GridContextMenu([new LibraryBookEntry(LibraryBook("SAVED", LiberatedStatus.Liberated))], ' ');
+		Assert.IsFalse(saved.DownloadBookEnabled);
+	}
+
+	[TestMethod]
+	public void a_downloaded_book_missing_from_the_last_scan_can_still_fetch_bookmarks_from_the_stoplight()
+	{
+		// Classic used to hide and disable the button whenever IsUnavailable, while Chardonnay kept it usable.
+		var pending = new LibraryBookEntry(LibraryBook("GONE", LiberatedStatus.NotLiberated, absent: true));
+		Assert.IsTrue(pending.Liberate!.IsUnavailable);
+		Assert.IsTrue(pending.Liberate.IsLiberateEnabled);
+
+		var missingAudio = LibraryBook("NOAUDIO", LiberatedStatus.Liberated, absent: true);
+		missingAudio.Book.UserDefinedItem.BookStatus = LiberatedStatus.NotLiberated;
+		Assert.IsFalse(new LibraryBookEntry(missingAudio).Liberate!.IsLiberateEnabled);
+
+		var errored = LibraryBook("ERR", LiberatedStatus.NotLiberated);
+		errored.Book.UserDefinedItem.BookStatus = LiberatedStatus.Error;
+		Assert.IsFalse(new LibraryBookEntry(errored).Liberate!.IsLiberateEnabled);
 	}
 
 	[TestMethod]
