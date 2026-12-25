@@ -11,32 +11,41 @@ namespace LibationCli.Tests;
 public class CopyDbOptionsTests
 {
 	[TestMethod]
-	public void copydb_masks_the_password_before_printing_the_connection_string()
-	{
-		var shown = CopyDbOptions.RedactConnectionString(
-			"Host=db.local;Port=5432;Database=libation;Username=libation;Password=s3cr3t");
-
-		StringAssert.Contains(shown, "Host=db.local");
-		StringAssert.Contains(shown, "Database=libation");
-		StringAssert.Contains(shown, "***");
-		Assert.IsFalse(shown.Contains("s3cr3t"), shown);
-	}
+	[DataRow("Host=db.local;Port=5433;Database=libation;Username=me;Password=s3cr3t")]
+	[DataRow("host=db.local;port=5433;database=libation;username=me;PWD=s3cr3t")]
+	[DataRow("Host=db.local;Port=5433;Database=libation;Username=me;PSW=s3cr3t")]
+	[DataRow("Host=db.local;Port=5433;Database=libation;Username=me;Password='x;s3cr3t'")]
+	[DataRow("Host=db.local;Port=5433;Database=libation;Username=me;Password=\"x;s3cr3t\"")]
+	public void copydb_shows_the_destination_without_its_password(string connectionString)
+		=> Assert.AreEqual("Host=db.local;Port=5433;Database=libation;Username=me", CopyDbOptions.DescribeDestination(connectionString));
 
 	[TestMethod]
-	[DataRow("Host=localhost;Pwd=hunter2;Database=libation")]
-	[DataRow("host=localhost;PASSWORD=hunter2;database=libation")]
-	[DataRow("Host=localhost;Password=\"hunter;2\";Database=libation")]
-	public void copydb_masks_every_spelling_of_the_password_keyword(string connectionString)
-	{
-		var shown = CopyDbOptions.RedactConnectionString(connectionString);
-
-		Assert.IsFalse(shown.Contains("hunter"), shown);
-		StringAssert.Contains(shown, "***");
-	}
+	[DataRow("postgresql://me:s3cr3t@db.local/libation")]
+	[DataRow("postgresql://me:s3cr3t@db.local/libation?sslmode=require")]
+	[DataRow("host=db.local port=5433 password=s3cr3t")]
+	[DataRow("Host=db.local;Port=s3cr3t")]
+	public void copydb_does_not_show_a_connection_string_it_cannot_read(string connectionString)
+		=> Assert.IsNull(CopyDbOptions.DescribeDestination(connectionString));
 
 	[TestMethod]
-	public void copydb_prints_an_empty_connection_string_as_empty()
-		=> Assert.AreEqual(string.Empty, CopyDbOptions.RedactConnectionString(null));
+	public async Task copydb_skips_links_to_a_permanently_deleted_book()
+	{
+		using var source = LibationContextFactory.CreateSqlite("Data Source=:memory:;Foreign Keys=False");
+		await source.Database.OpenConnectionAsync();
+		await source.Database.EnsureCreatedAsync();
+		await source.Database.ExecuteSqlRawAsync("""INSERT INTO "Contributors" ("ContributorId", "Name") VALUES (7, 'Author')""");
+		await source.Database.ExecuteSqlRawAsync("""INSERT INTO "BookContributor" ("BookId", "ContributorId", "Role", "Order") VALUES (1, 7, 1, 0), (2, 7, 1, 0)""");
+		await source.Set<BookContributor>().LoadAsync();
+		var author = await source.Contributors.SingleAsync(c => c.Name == "Author");
+
+		// Adding the author also adds both links. Book 1 still exists, book 2 was deleted.
+		using var destination = LibationContextFactory.CreateSqlite("Data Source=:memory:");
+		destination.Contributors.Add(author);
+		var skipped = CopyDbOptions.DetachOrphans<BookContributor>(destination, ("BookId", [1]), ("ContributorId", [7]));
+
+		Assert.AreEqual(1, skipped);
+		Assert.AreEqual(1, destination.ChangeTracker.Entries<BookContributor>().Single().Property<int>("BookId").CurrentValue);
+	}
 
 	[TestMethod]
 	public void copydb_advances_the_identity_sequence_of_every_copied_table_with_a_generated_key()

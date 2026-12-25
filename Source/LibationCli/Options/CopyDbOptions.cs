@@ -3,10 +3,10 @@ using DataLayer;
 using LibationFileManager;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace LibationCli;
@@ -27,9 +27,16 @@ public class CopyDbOptions : OptionsBase
 			return;
 		}
 
+		if (DescribeDestination(destConnectionString) is not string shownDestination)
+		{
+			Console.Error.WriteLine("The Postgres connection string could not be read. Expected a form like: Host=localhost;Port=5432;Database=libation;Username=libation;Password=...");
+			Environment.ExitCode = (int)ExitCode.RunTimeError;
+			return;
+		}
+
 		Console.WriteLine("Copying database to Postgres...");
-		Console.WriteLine("Source: " + RedactConnectionString(srcConnectionString));
-		Console.WriteLine("Destination: " + RedactConnectionString(destConnectionString));
+		Console.WriteLine("Source: " + srcConnectionString);
+		Console.WriteLine("Destination: " + shownDestination);
 		Console.WriteLine();
 
 		using var source = LibationContextFactory.CreateSqlite(srcConnectionString);
@@ -117,6 +124,18 @@ public class CopyDbOptions : OptionsBase
 			destination.Set<SeriesBook>().AddRange(seriesBooks);
 			destination.Set<BookCategory>().AddRange(bookCategories);
 
+			// SQLite doesn't enforce foreign keys here, so permanently deleting a book leaves its links behind.
+			// Postgres rejects those rows.
+			var bookIds = KeyValues(source, books, "BookId");
+			var categoryIds = KeyValues(source, categories, "CategoryId");
+			var ladderIds = KeyValues(source, categoryLadders, "CategoryLadderId");
+			var orphans = DetachOrphans<BookContributor>(destination, ("BookId", bookIds), ("ContributorId", KeyValues(source, contributors, "ContributorId")))
+				+ DetachOrphans<SeriesBook>(destination, ("BookId", bookIds), ("SeriesId", KeyValues(source, series, "SeriesId")))
+				+ DetachOrphans<BookCategory>(destination, ("BookId", bookIds), ("CategoryLadderId", ladderIds))
+				+ categoryCategoryLadders.RemoveAll(link => !categoryIds.Contains(link.CategoryId) || !ladderIds.Contains(link.CategoryLadderId));
+			if (orphans > 0)
+				Console.WriteLine($"Skipped {orphans} link(s) to books or other rows that no longer exist");
+
 			// Save all changes before inserting rows that reference the categories they point at
 			await destination.SaveChangesAsync();
 
@@ -168,20 +187,51 @@ public class CopyDbOptions : OptionsBase
 			.Select(link => (link.CategoryId, link.CategoryLadderId))
 			.ToList();
 
+	/// <summary>Key properties are internal to DataLayer, so read them through the model.</summary>
+	private static HashSet<int> KeyValues<T>(LibationContext source, IEnumerable<T> rows, string key) where T : class
+		=> rows.Select(row => source.Entry(row).Property<int>(key).CurrentValue).ToHashSet();
+
 	/// <summary>
-	/// Connection strings can contain a password, and this command prints both ends to the console (and so
-	/// into logs and terminal scrollback). Mask any password-like keyword before displaying one.
+	/// Stop the context from saving links that point at a row that was not loaded. Returns how many there were.
+	/// Leaving them out of AddRange is not enough: EF also adds them through the navigation properties of the row they still point at.
 	/// </summary>
-	internal static string RedactConnectionString(string? connectionString)
-		=> string.IsNullOrEmpty(connectionString)
-		? string.Empty
-		// Keep the connection string as written apart from the value; quoted values may contain semicolons.
-		: Regex.Replace(connectionString, @"(?i)(^|;)(\s*(?:[^=;]*password[^=;]*|pwd)\s*=\s*)(?:""(?:[^""]|"""")*""|[^;]*)", "$1$2***");
+	internal static int DetachOrphans<TLink>(LibationContext destination, params (string ForeignKey, HashSet<int> LoadedIds)[] parents) where TLink : class
+	{
+		var orphans = destination.ChangeTracker.Entries<TLink>()
+			.Where(link => parents.Any(parent => !parent.LoadedIds.Contains(link.Property<int>(parent.ForeignKey).CurrentValue)))
+			.ToList();
+		foreach (var orphan in orphans)
+			orphan.State = EntityState.Detached;
+		return orphans.Count;
+	}
+
+	/// <summary>
+	/// The parts of a connection string that are safe to print. The console output also goes to the log file, so
+	/// nothing but known fields is shown. Returns null when the string can't be read.
+	/// </summary>
+	internal static string? DescribeDestination(string connectionString)
+	{
+		try
+		{
+			var parsed = new NpgsqlConnectionStringBuilder(connectionString);
+			string?[] shown = [parsed.Host, parsed.Database, parsed.Username];
+
+			// "host=x password=y", separated by spaces, is read as one host name that contains the password.
+			return shown.Any(value => value?.Contains('=') is true)
+				? null
+				: $"Host={parsed.Host};Port={parsed.Port};Database={parsed.Database};Username={parsed.Username}";
+		}
+		catch (Exception ex) when (ex is ArgumentException or FormatException or InvalidCastException)
+		{
+			return null;
+		}
+	}
 
 	/// <summary>
 	/// Rows added to a PostgreSQL identity column keep the explicit ids that SQLite assigned, which leaves
 	/// the identity sequence at 1: the first row Libation inserts after copydb then reuses an existing id.
-	/// Advance every generated single-column key sequence past the copied data.
+	/// Advance every generated single-column key sequence past the copied data. A table with no ids above 0 (the
+	/// seeded empty contributor is -1) keeps its sequence at the start.
 	/// </summary>
 	private static async Task ResetIdentitySequencesAsync(LibationContext destination)
 	{
@@ -192,8 +242,8 @@ public class CopyDbOptions : OptionsBase
 			var sql = $"""
 				SELECT setval(
 					pg_get_serial_sequence('{sequenceRelation.Replace("'", "''")}', '{column.Replace("'", "''")}'),
-					COALESCE(MAX({QuoteIdentifier(column)}), 1),
-					MAX({QuoteIdentifier(column)}) IS NOT NULL)
+					GREATEST(MAX({QuoteIdentifier(column)}), 1),
+					COALESCE(MAX({QuoteIdentifier(column)}) >= 1, FALSE))
 				FROM {qualifiedTable}
 				""";
 			await destination.Database.ExecuteSqlRawAsync(sql);
