@@ -189,20 +189,26 @@ public partial class MainVM
 
 	public async Task VerifyLocalLibraryAsync()
 	{
-		var result = await MessageBox.Show(
-			MainWindow,
-			LocalLibraryVerificationUi.Confirmation,
-			LocalLibraryVerificationUi.Caption,
-			MessageBoxButtons.OKCancel,
-			MessageBoxIcon.Information,
-			MessageBoxDefaultButton.Button1);
-
-		if (result is not DialogResult.OK)
-			return;
-
 		try
 		{
-			var verification = await Task.Run(() => LocalLibraryVerification.VerifyLocalLibraryAsync());
+			var verification = await Task.Run(LocalLibraryVerification.FindMissing);
+
+			if (verification.HasMissingFiles)
+			{
+				var confirmation = await MessageBox.Show(
+					MainWindow,
+					LocalLibraryVerificationUi.GetConfirmation(verification),
+					LocalLibraryVerificationUi.Caption,
+					MessageBoxButtons.YesNo,
+					MessageBoxIcon.Question,
+					MessageBoxDefaultButton.Button1);
+
+				if (confirmation is not DialogResult.Yes)
+					return;
+
+				await LocalLibraryVerification.ApplyAsync(verification);
+			}
+
 			await MessageBox.Show(MainWindow, LocalLibraryVerificationUi.GetSummary(verification), LocalLibraryVerificationUi.Caption);
 		}
 		catch (Exception ex)

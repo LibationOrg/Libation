@@ -1,5 +1,7 @@
 using ApplicationServices;
 using Dinah.Core;
+using System.Collections.Generic;
+using System.Text;
 
 namespace LibationUiBase;
 
@@ -8,22 +10,40 @@ public static class LocalLibraryVerificationUi
 {
 	public const string Caption = "Verify Local Library";
 
-	public const string Confirmation = """
-		Libation will check that each book marked 'Downloaded' still has its audio file in your Books folder.
+	/// <summary>
+	/// Question shown before anything is changed, the way BulkSetDownloadStatus asks. Tells the user how many
+	/// books are missing out of how many are marked Downloaded.
+	/// </summary>
+	public static string GetConfirmation(LocalLibraryVerificationResult result)
+	{
+		var lines = new List<string>();
+		if (result.MissingAudioCount > 0)
+			lines.Add($"{result.MissingAudioCount} of {result.DownloadedCount} books marked 'Downloaded' {(result.MissingAudioCount == 1 ? "has" : "have")} no audio file in the Books folder.");
+		if (result.MissingPdfCount > 0)
+			lines.Add($"{result.MissingPdfCount} of {result.DownloadedCount} books marked 'Downloaded' {(result.MissingPdfCount == 1 ? "has" : "have")} a PDF marked 'Downloaded' but no PDF file.");
 
-		Books whose audio file is missing will be marked 'Download Pending' so they can be downloaded again.
+		string question = (result.MissingAudioCount > 0, result.MissingPdfCount > 0) switch
+		{
+			(true, true) => "Mark these books and PDFs 'Download Pending'?",
+			(true, false) => "Mark them 'Download Pending'?",
+			_ => "Mark their PDFs 'Download Pending'?"
+		};
 
-		Books in the trash, books with an Error status, PDF-only downloads and books with no record of being downloaded by Libation (such as books marked 'Downloaded' manually) are not changed. This may take a while for a large library.
-		""";
+		return string.Join("\r\n", lines)
+			+ $"\r\n\r\n{question} Books marked 'Downloaded' manually are included when Libation can't find their file.";
+	}
 
+	/// <summary>Shown when the check could not run, found nothing missing, or after the missing files were reset.</summary>
 	public static string GetSummary(LocalLibraryVerificationResult result)
 	{
 		switch (result.Outcome)
 		{
 			case LocalLibraryVerificationOutcome.BooksFolderEmpty:
-				return "Libation can't check your downloaded books because the Books folder is missing, offline, or empty.\r\n\r\nCheck the Books location in Settings and try again. No books were changed.";
+				return "Libation can't check your downloaded books because the Books folder is missing, offline, or has no audio files.\r\n\r\nCheck the Books location in Settings and try again. No books were changed.";
 			case LocalLibraryVerificationOutcome.TemplateMissingId:
-				return "Libation can't check your downloaded books because your naming template doesn't include <id> (the ASIN), so files can't be matched to books.\r\n\r\nAdd <id> to the folder or file template in Settings and try again. No books were changed.";
+				return "Libation can't check your downloaded books because your naming template doesn't include <id> (the ASIN), so files can't be matched to books.\r\n\r\n"
+					+ "Add <id> to the folder template, or to the file template (and to the chapter file template if you split books into files by chapter), in Settings and try again. "
+					+ "Adding <id> only affects new downloads: it does not rename the files you already have. Import > Locate Audiobooks can find your existing files again. No books were changed.";
 			default:
 				return getCompletedSummary(result);
 		}
@@ -34,27 +54,19 @@ public static class LocalLibraryVerificationUi
 		if (result.DownloadedCount == 0)
 			return "No books are marked 'Downloaded', so there is nothing to check.";
 
-		if (result.CheckedCount == 0)
-			return $"None of the {result.DownloadedCount} books marked 'Downloaded' have a record of being downloaded by Libation, so nothing was checked. Books marked 'Downloaded' manually (no download record) are left alone.";
+		string summary = $"Checked {"book".PluralizeWithCount(result.DownloadedCount)} marked 'Downloaded'.";
 
-		string summary;
-		if (result.ResetCount == 0)
-		{
-			summary = $"Checked {"book".PluralizeWithCount(result.CheckedCount)} marked 'Downloaded'. Every audio file was found.";
-		}
-		else
-		{
-			string itThey = result.ResetCount == 1 ? "It" : "They";
-			string wasWere = result.ResetCount == 1 ? "was" : "were";
-			summary = $"Checked {"book".PluralizeWithCount(result.CheckedCount)} marked 'Downloaded'.\r\n\r\n{result.ResetCount} had no audio file in the Books folder and {wasWere} marked 'Download Pending'. {itThey} will be downloaded again the next time you liberate your library.";
-		}
+		if (!result.HasMissingFiles)
+			return $"{summary}\r\n\r\nEvery audio file was found.";
 
-		if (result.SkippedCount > 0)
-		{
-			bool one = result.SkippedCount == 1;
-			summary += $"\r\n\r\n{result.SkippedCount} more {(one ? "was" : "were")} left alone because Libation has no record of downloading {(one ? "it" : "them")} (they may have been marked 'Downloaded' manually).";
-		}
+		var missing = new StringBuilder();
+		if (result.MissingAudioCount > 0)
+			missing.Append($"{result.MissingAudioCount} had no audio file in the Books folder");
+		if (result.MissingAudioCount > 0 && result.MissingPdfCount > 0)
+			missing.Append(" and ");
+		if (result.MissingPdfCount > 0)
+			missing.Append($"{result.MissingPdfCount} had a PDF marked 'Downloaded' but no PDF file");
 
-		return summary;
+		return $"{summary}\r\n\r\n{missing}. They were marked 'Download Pending' so Libation downloads them again the next time you liberate your library.";
 	}
 }

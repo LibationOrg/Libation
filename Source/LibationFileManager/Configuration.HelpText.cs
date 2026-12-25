@@ -145,14 +145,18 @@ public partial class Configuration
 			""" },
 		{"VerifyLocalLibrary","""
 			Check that every book marked 'Downloaded' still
-			has its audio file in the Books folder. Books
-			whose audio file cannot be found are marked
-			'Download Pending' so they will be downloaded
-			again the next time you liberate your library.
+			has its audio file in the Books folder, and its
+			PDF if that is marked 'Downloaded'. Libation
+			first says how many files are missing and only
+			marks those books 'Download Pending' after you
+			confirm, so they will be downloaded again the
+			next time you liberate your library.
 
-			Books in the trash, books with an Error status,
-			PDF-only downloads and books marked 'Downloaded'
-			manually are not changed.
+			Books in the trash and books with an Error
+			status are not changed. If the Books folder is
+			missing, offline or has no audio files, or the
+			naming template lacks <id> (ASIN), nothing is
+			changed and Libation says why instead.
 			""" },
 		{"FindBetterQualityBooks","""
 			For all liberated audiobooks in your library, scan

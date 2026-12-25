@@ -144,20 +144,26 @@ public partial class Form1
 
 	private async void verifyLocalLibraryToolStripMenuItem_Click(object sender, EventArgs e)
 	{
-		var result = MessageBox.Show(
-			this,
-			LocalLibraryVerificationUi.Confirmation,
-			LocalLibraryVerificationUi.Caption,
-			MessageBoxButtons.OKCancel,
-			MessageBoxIcon.Information,
-			MessageBoxDefaultButton.Button1);
-
-		if (result is not DialogResult.OK)
-			return;
-
 		try
 		{
-			var verification = await Task.Run(() => LocalLibraryVerification.VerifyLocalLibraryAsync());
+			var verification = await Task.Run(LocalLibraryVerification.FindMissing);
+
+			if (verification.HasMissingFiles)
+			{
+				var confirmation = MessageBox.Show(
+					this,
+					LocalLibraryVerificationUi.GetConfirmation(verification),
+					LocalLibraryVerificationUi.Caption,
+					MessageBoxButtons.YesNo,
+					MessageBoxIcon.Question,
+					MessageBoxDefaultButton.Button1);
+
+				if (confirmation is not DialogResult.Yes)
+					return;
+
+				await LocalLibraryVerification.ApplyAsync(verification);
+			}
+
 			MessageBox.Show(this, LocalLibraryVerificationUi.GetSummary(verification), LocalLibraryVerificationUi.Caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 		catch (Exception ex)

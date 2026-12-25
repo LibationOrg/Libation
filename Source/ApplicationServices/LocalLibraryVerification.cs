@@ -2,122 +2,161 @@ using DataLayer;
 using FileManager;
 using LibationFileManager;
 using LibationFileManager.Templates;
-using Templates = LibationFileManager.Templates.Templates;
 using Serilog;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
+using Templates = LibationFileManager.Templates.Templates;
 
 namespace ApplicationServices;
 
 public enum LocalLibraryVerificationOutcome
 {
-	/// <summary>Downloaded books were checked. Any whose audio file is missing were reset to Download Pending.</summary>
+	/// <summary>Downloaded books were checked. See <see cref="LocalLibraryVerificationResult"/> for the missing files.</summary>
 	Completed,
-	/// <summary>The Books folder is missing, offline, or empty, so no missing file could be proven.</summary>
+	/// <summary>The Books folder is missing, offline, or holds no audio files, so no missing file can be proven.</summary>
 	BooksFolderEmpty,
-	/// <summary>Neither the folder nor the file naming template contains &lt;id&gt; (ASIN), so files cannot be matched to books.</summary>
+	/// <summary>The naming template lacks &lt;id&gt; (ASIN), so files cannot be matched to books.</summary>
 	TemplateMissingId
 }
 
+/// <summary>Result of <see cref="LocalLibraryVerification.FindMissing"/>.</summary>
 public sealed record LocalLibraryVerificationResult(
 	LocalLibraryVerificationOutcome Outcome,
 	int DownloadedCount,
-	int CheckedCount,
-	int ResetCount,
-	int SkippedCount);
+	IReadOnlyList<LibraryBook> MissingAudioBooks,
+	IReadOnlyList<LibraryBook> MissingPdfBooks)
+{
+	public int MissingAudioCount => MissingAudioBooks.Count;
+	public int MissingPdfCount => MissingPdfBooks.Count;
+	public bool HasMissingFiles => MissingAudioCount > 0 || MissingPdfCount > 0;
+}
 
 /// <summary>
-/// Checks that books marked Downloaded still have an audio file in the Books folder, and marks the ones whose
-/// file is missing as Download Pending so the next liberate downloads them again (issue #1257).
+/// Checks that books marked Downloaded still have their audio file, and their PDF if it is marked Downloaded, in
+/// the Books folder (issue #1257). <see cref="FindMissing"/> changes nothing so the user can first be told how many
+/// books are missing; <see cref="ApplyAsync"/> then marks the missing ones Download Pending so the next liberate
+/// downloads them again.
 /// </summary>
 public static class LocalLibraryVerification
 {
 	/// <summary>
-	/// Conservative on purpose. Only books marked <see cref="LiberatedStatus.Liberated"/> that Libation has a
-	/// record of downloading are checked, and a book is only reset when its audio file cannot be found by the same
-	/// lookup Libation uses everywhere else (<see cref="AudibleFileStorage.Audio"/>): the path cache and an ASIN
-	/// search of the Books folder. Books in the trash, books with an Error status, PDF-only downloads and books
-	/// marked Downloaded by hand (no download record) are left alone. When the Books folder or the naming
-	/// template cannot locate files, nothing is changed.
+	/// Finds books marked <see cref="LiberatedStatus.Liberated"/> whose audio file, or whose downloaded PDF, is no
+	/// longer on disk. Files are looked up the same way Libation does everywhere else
+	/// (<see cref="AudibleFileStorage.Audio"/>, <see cref="AudibleFileStorage.Supplement"/>): the recorded file
+	/// paths, then an ASIN search of the Books folder.
+	/// <para>
+	/// The Books folder listing is rebuilt from disk first. It is built in the background at startup and kept
+	/// current by a file watcher, so it misses a drive that is mounted after startup, and on Windows deleting any
+	/// file in the folder empties it (<c>BackgroundFileSystem.RemovePath</c>). Looking books up against such a
+	/// stale listing would mark every book without a recorded path as missing.
+	/// </para>
+	/// Nothing is changed by this method. Books in the trash and books with an Error status are never considered.
 	/// </summary>
-	public static async Task<LocalLibraryVerificationResult> VerifyLocalLibraryAsync(CancellationToken cancellationToken = default)
+	public static LocalLibraryVerificationResult FindMissing()
 	{
 		var downloaded = DbContexts.GetLibrary_Flat_NoTracking()
 			.Where(lb => lb.Book.UserDefinedItem.BookStatus is LiberatedStatus.Liberated)
 			.ToList();
 
 		if (downloaded.Count == 0)
-			return new(LocalLibraryVerificationOutcome.Completed, 0, 0, 0, 0);
-
-		if (!BooksFolderHasFiles())
-			return new(LocalLibraryVerificationOutcome.BooksFolderEmpty, downloaded.Count, 0, 0, downloaded.Count);
+			return new(LocalLibraryVerificationOutcome.Completed, 0, [], []);
 
 		if (!TemplatesIncludeId())
-			return new(LocalLibraryVerificationOutcome.TemplateMissingId, downloaded.Count, 0, 0, downloaded.Count);
+			return new(LocalLibraryVerificationOutcome.TemplateMissingId, downloaded.Count, [], []);
 
-		var missing = new List<LibraryBook>();
-		var checkedCount = 0;
+		if (AudibleFileStorage.BooksDirectory is null)
+			return new(LocalLibraryVerificationOutcome.BooksFolderEmpty, downloaded.Count, [], []);
+
+		AudibleFileStorage.Audio.Refresh();
+
+		var missingAudio = new List<LibraryBook>();
+		var missingPdf = new List<LibraryBook>();
+
 		foreach (var libraryBook in downloaded)
 		{
-			cancellationToken.ThrowIfCancellationRequested();
+			var productId = libraryBook.Book.AudibleProductId;
 
-			if (!HasDownloadRecord(libraryBook))
-				continue;
+			if (AudibleFileStorage.Audio.GetPath(productId) is null)
+				missingAudio.Add(libraryBook);
 
-			checkedCount++;
-			if (AudibleFileStorage.Audio.GetPath(libraryBook.Book.AudibleProductId) is null)
-				missing.Add(libraryBook);
+			// The same rule as BulkSetDownloadStatus: only a PDF marked Downloaded is set back. Error records that
+			// Audible has no PDF to give, which a missing file does nothing to contradict (issue #1973).
+			if (libraryBook.Book.UserDefinedItem.PdfStatus is LiberatedStatus.Liberated
+				&& AudibleFileStorage.Supplement.GetPath(productId) is null)
+				missingPdf.Add(libraryBook);
 		}
 
-		if (missing.Count > 0)
-			await missing.UpdateBookStatusAsync(LiberatedStatus.NotLiberated);
+		// A missing or unmounted Books folder is recreated as an empty folder, and an unmounted drive can leave
+		// only stray files such as .DS_Store behind. When not one book was found, a folder without a single audio
+		// file means the location is unavailable, not that every book is gone. Files kept outside the Books folder
+		// are still found through the path cache, so this cannot hide a missing book that was only moved.
+		if (missingAudio.Count == downloaded.Count && !BooksFolderHasAudioFiles())
+			return new(LocalLibraryVerificationOutcome.BooksFolderEmpty, downloaded.Count, [], []);
 
-		Log.Information("Local library verification checked {CheckedCount} of {DownloadedCount} books marked Downloaded; {ResetCount} missing audio files were marked Download Pending",
-			checkedCount, downloaded.Count, missing.Count);
+		return new(LocalLibraryVerificationOutcome.Completed, downloaded.Count, missingAudio, missingPdf);
+	}
 
-		return new(LocalLibraryVerificationOutcome.Completed, downloaded.Count, checkedCount, missing.Count, downloaded.Count - checkedCount);
+	/// <summary>Marks the missing books, and the PDFs whose file is missing, Download Pending.</summary>
+	public static async Task ApplyAsync(LocalLibraryVerificationResult result)
+	{
+		if (!result.HasMissingFiles)
+			return;
+
+		if (result.MissingAudioBooks.Count > 0)
+			await result.MissingAudioBooks.UpdateBookStatusAsync(LiberatedStatus.NotLiberated);
+
+		if (result.MissingPdfBooks.Count > 0)
+			await result.MissingPdfBooks.UpdatePdfStatusAsync(LiberatedStatus.NotLiberated);
+
+		Log.Information("Local library verification marked {AudioCount} of {DownloadedCount} books marked Downloaded and {PdfCount} PDFs Download Pending",
+			result.MissingAudioCount, result.DownloadedCount, result.MissingPdfCount);
 	}
 
 	/// <summary>
-	/// A book marked Downloaded by hand (Visible Books > Set book 'Downloaded' status manually, or a CLI status
-	/// override) has neither record. It may have no file by design, for example a book renamed without an ASIN
-	/// or stored offline, so it is not checked.
+	/// Without &lt;id&gt; in the folder name, each file needs &lt;id&gt; in its own name to be found. Audio files
+	/// are named by the chapter file template when splitting by chapter and by the file template otherwise; PDFs
+	/// always use the file template.
 	/// </summary>
-	private static bool HasDownloadRecord(LibraryBook libraryBook)
-		=> libraryBook.Book.UserDefinedItem.LastDownloaded is not null
-		|| FilePathCache.HasEntry(libraryBook.Book.AudibleProductId, FileType.Audio);
+	private static bool TemplatesIncludeId()
+	{
+		static bool UsesId<T>(string templateText) where T : Templates, ITemplate, new()
+			=> Templates.GetTemplate<T>(templateText).TagsInUse.Any(tag => tag.TagName == TemplateTags.Id.TagName);
+
+		var config = Configuration.Instance;
+		if (UsesId<Templates.FolderTemplate>(config.FolderTemplate))
+			return true;
+
+		if (!UsesId<Templates.FileTemplate>(config.FileTemplate))
+			return false;
+
+		return !config.SplitFilesByChapter || UsesId<Templates.ChapterFileTemplate>(config.ChapterFileTemplate);
+	}
 
 	/// <summary>
 	/// A missing or unmounted Books folder is recreated as an empty folder, so an empty folder is treated like an
 	/// unavailable one instead of resetting every book in the library.
 	/// </summary>
-	private static bool BooksFolderHasFiles()
+	private static bool BooksFolderHasAudioFiles()
 	{
 		if (AudibleFileStorage.BooksDirectory is not LongPath books)
 			return false;
 
 		try
 		{
-			return Directory.EnumerateFileSystemEntries(books).Any();
+			var audioExtensions = FileTypes.GetExtensions(FileType.Audio)
+				.Select(ext => "." + ext)
+				.ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+			return FileUtility.SaferEnumerateFiles(books, "*", SearchOption.AllDirectories)
+				.Any(file => audioExtensions.Contains(Path.GetExtension((string)file)));
 		}
 		catch (Exception ex)
 		{
 			Log.Warning(ex, "Could not read the Books folder {@BooksDirectory}", (string)books);
 			return false;
 		}
-	}
-
-	private static bool TemplatesIncludeId()
-	{
-		static bool UsesId(Templates template)
-			=> template.TagsInUse.Any(tag => tag.TagName == TemplateTags.Id.TagName);
-
-		var folder = Templates.GetTemplate<Templates.FolderTemplate>(Configuration.Instance.FolderTemplate);
-		var file = Templates.GetTemplate<Templates.FileTemplate>(Configuration.Instance.FileTemplate);
-		return UsesId(folder) || UsesId(file);
 	}
 }
