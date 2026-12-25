@@ -114,6 +114,7 @@
 						
 					<Separator />
 					<MenuItem Command="{Binding LocateAudiobooksAsync}" Header="L_ocate Audiobooks..." ToolTip.Tip="{Binding LocateAudiobooksTip}" />
+					<MenuItem Command="{Binding VerifyLocalLibraryAsync}" Header="_Verify Local Library..." ToolTip.Tip="{Binding VerifyLocalLibraryTip}" />
 
 				</MenuItem>
 					

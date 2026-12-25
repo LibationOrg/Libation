@@ -65,6 +65,13 @@ public static class FilePathCache
 
 	public static bool Exists(string id, FileType type) => GetFirstPath(id, type) is not null;
 
+	/// <summary>Whether a path of this type was recorded for the id, whether or not the file is still on disk.</summary>
+	public static bool HasEntry(string id, FileType type)
+	{
+		lock (locker)
+			return Cache.GetIdEntries(id).Any(entry => entry.FileType == type);
+	}
+
 	public static List<(FileType fileType, LongPath path)> GetFiles(string id)
 	{
 		List<CacheEntry> matchingFiles;
