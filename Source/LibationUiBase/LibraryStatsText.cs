@@ -19,6 +19,8 @@ public static class LibraryStatsText
 			return string.Format(Strings.LibraryStatsText_AllBooksBackedUp, Counted.Books(s.booksFullyBackedUp));
 
 		var sb = new StringBuilder(string.Format(Strings.LibraryStatsText_Backups, s.booksNoProgress, s.booksDownloadedOnly, s.booksFullyBackedUp));
+		if (s.bookmarksPending > 0)
+			sb.Append(string.Format(Strings.LibraryStatsText_BookmarksPending, s.bookmarksPending));
 		if (s.booksError > 0)
 			sb.Append(string.Format(Strings.LibraryStatsText_Errors, s.booksError));
 		if (s.booksUnavailable > 0)

@@ -53,10 +53,11 @@
 			<NativeMenuItem Header="{x:Static res:Strings.MainWindow_VisibleBooks}">
 				<NativeMenu>
 					<NativeMenuItem Command="{Binding LiberateVisible}" Header="{Binding LiberateVisibleToolStripText_2}" IsEnabled="{Binding AnyVisibleNotLiberated}" Gesture="{OnPlatform macOS='alt+⌘+V'}" />
-					<NativeMenuItem Command="{Binding UploadVisibleToAudiobookshelfAsync}" Header="{x:Static res:Strings.MainWindow_UploadVisibleBooksToAudiobookshelf}" />
+<NativeMenuItem Command="{Binding UploadVisibleToAudiobookshelfAsync}" Header="{x:Static res:Strings.MainWindow_UploadVisibleBooksToAudiobookshelf}" />
 					<NativeMenuItem Command="{Binding ReplaceTagsAsync}" Header="{x:Static res:Strings.MainWindow_ReplaceTags}" />
 					<NativeMenuItem Command="{Binding SetBookDownloadedAsync}" Header="{x:Static res:Strings.MainWindow_SetBookDownloadedStatusManually}" />
 					<NativeMenuItem Command="{Binding SetPdfDownloadedAsync}" Header="{x:Static res:Strings.MainWindow_SetPDFDownloadedStatusManually}" />
+					<NativeMenuItem Command="{Binding SetBookmarksDownloadedAsync}" Header="{x:Static res:Strings.MainWindow_SetBookmarksDownloadedStatusManually}" />
 					<NativeMenuItem Command="{Binding SetDownloadedAutoAsync}" Header="{x:Static res:Strings.MainWindow_SetDownloadedStatusAutomatically}" />
 					<NativeMenuItem Command="{Binding RemoveVisibleAsync}" Header="{x:Static res:Strings.MainWindow_RemoveFromLibrary}" />
 				</NativeMenu>
@@ -142,10 +143,11 @@
 
 				<MenuItem Header="{Binding VisibleCountMenuItemText}" >
 					<MenuItem Command="{Binding LiberateVisible}" Header="{Binding LiberateVisibleToolStripText_2}" IsEnabled="{Binding AnyVisibleNotLiberated}" />
-					<MenuItem Command="{Binding UploadVisibleToAudiobookshelfAsync}" Header="{x:Static res:Strings.MainWindow_UploadVisibleBooksToAudiobookshelf2}" />
+<MenuItem Command="{Binding UploadVisibleToAudiobookshelfAsync}" Header="{x:Static res:Strings.MainWindow_UploadVisibleBooksToAudiobookshelf2}" />
 					<MenuItem Command="{Binding ReplaceTagsAsync}" Header="{x:Static res:Strings.MainWindow_ReplaceTags2}" />
 					<MenuItem Command="{Binding SetBookDownloadedAsync}" Header="{x:Static res:Strings.MainWindow_SetBookDownloadedStatusManually2}" />
 					<MenuItem Command="{Binding SetPdfDownloadedAsync}" Header="{x:Static res:Strings.MainWindow_SetPDFDownloadedStatusManually2}" />
+					<MenuItem Command="{Binding SetBookmarksDownloadedAsync}" Header="{x:Static res:Strings.MainWindow_SetBookmarksDownloadedStatusManually2}" />
 					<MenuItem Command="{Binding SetDownloadedAutoAsync}" Header="{x:Static res:Strings.MainWindow_SetDownloadedStatusAutomatically2}" />
 					<MenuItem Command="{Binding RemoveVisibleAsync}" Header="{x:Static res:Strings.MainWindow_RemoveFromLibrary2}" />
 				</MenuItem>

@@ -599,40 +599,20 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 		if (!options.Config.DownloadClipsBookmarks) return;
 
 		var recordsPath = "[null]";
-		var format = options.Config.ClipsBookmarksFileFormat;
-		var formatExtension = FileUtility.GetStandardizedExtension(format.ToString().ToLowerInvariant());
 
 		try
 		{
-			recordsPath
-				= AudibleFileStorage.Audio.GetCustomDirFilename(
-					options.LibraryBook,
-					destinationDir,
-					extension: formatExtension,
-					returnFirstExisting: Configuration.OverwriteExisting);
-
-			if (File.Exists(recordsPath))
-				FileUtility.SaferDelete(recordsPath);
+			recordsPath = BookmarksFile.GetFilePath(options.LibraryBook, destinationDir, options.Config);
 
 			var records = await api.GetRecordsAsync(options.AudibleProductId);
 
-			switch (format)
-			{
-				case Configuration.ClipBookmarkFormat.CSV:
-					RecordExporter.ToCsv(recordsPath, records);
-					break;
-				case Configuration.ClipBookmarkFormat.Xlsx:
-					RecordExporter.ToXlsx(recordsPath, records);
-					break;
-				case Configuration.ClipBookmarkFormat.Json:
-					RecordExporter.ToJson(recordsPath, options.LibraryBook, records);
-					break;
-				default:
-					throw new NotSupportedException($"Unsupported record export format: {format}");
-			}
+			var written = await BookmarksFile.SaveAsync(options.LibraryBook, recordsPath, options.Config, records);
 
-			SetFileTime(options.LibraryBook, recordsPath);
-			OnFileCreated(options.LibraryBook, recordsPath);
+			if (written)
+			{
+				SetFileTime(options.LibraryBook, recordsPath);
+				OnFileCreated(options.LibraryBook, recordsPath);
+			}
 		}
 		catch (Exception ex)
 		{

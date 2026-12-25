@@ -70,7 +70,7 @@ public class LibraryCountsTests
 		Assert.AreEqual(fromBooks with { CountedBooks = null }, fromDatabase);
 		Assert.AreEqual(new LibraryCommands.LibraryStats(
 			booksFullyBackedUp: 2, booksDownloadedOnly: 0, booksNoProgress: 2, booksError: 1, booksUnavailable: 1,
-			pdfsDownloaded: 1, pdfsNotDownloaded: 1, pdfsUnavailable: 2, CountedBooks: null), fromDatabase);
+			pdfsDownloaded: 1, pdfsNotDownloaded: 1, pdfsUnavailable: 2, bookmarksPending: 0, CountedBooks: null), fromDatabase);
 		Assert.AreEqual(6, fromDatabase.GetLibraryBooks().Count());
 	}
 }

@@ -7,8 +7,8 @@ namespace LibationUiBase.Tests;
 [TestClass]
 public class LibraryStatsTextTests
 {
-	private static string Status(int backedUp = 0, int downloadedOnly = 0, int noProgress = 0, int error = 0, int unavailable = 0, int pdfs = 0, int pdfsMissing = 0, int pdfsUnavailable = 0)
-		=> LibraryStatsText.Of(new LibraryCommands.LibraryStats(backedUp, downloadedOnly, noProgress, error, unavailable, pdfs, pdfsMissing, pdfsUnavailable, System.Array.Empty<LibraryBook>()));
+	private static string Status(int backedUp = 0, int downloadedOnly = 0, int noProgress = 0, int error = 0, int unavailable = 0, int pdfs = 0, int pdfsMissing = 0, int pdfsUnavailable = 0, int bookmarksPending = 0)
+		=> LibraryStatsText.Of(new LibraryCommands.LibraryStats(backedUp, downloadedOnly, noProgress, error, unavailable, pdfs, pdfsMissing, pdfsUnavailable, bookmarksPending, System.Array.Empty<LibraryBook>()));
 
 	[TestMethod]
 	public void An_empty_library_says_to_import()
@@ -25,7 +25,7 @@ public class LibraryStatsTextTests
 	public void Pending_books_list_every_count_and_only_the_problems_there_are()
 	{
 		Assert.AreEqual("BACKUPS: No progress: 2  In process: 1  Fully backed up: 5", Status(backedUp: 5, downloadedOnly: 1, noProgress: 2));
-		Assert.AreEqual("BACKUPS: No progress: 2  In process: 1  Fully backed up: 5  Errors: 1  Unavailable: 4", Status(backedUp: 5, downloadedOnly: 1, noProgress: 2, error: 1, unavailable: 4));
+		Assert.AreEqual("BACKUPS: No progress: 2  In process: 1  Fully backed up: 5  Bookmarks pending: 3  Errors: 1  Unavailable: 4", Status(backedUp: 5, downloadedOnly: 1, noProgress: 2, error: 1, unavailable: 4, bookmarksPending: 3));
 	}
 
 	[TestMethod]

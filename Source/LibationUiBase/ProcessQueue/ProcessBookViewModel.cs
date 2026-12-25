@@ -399,6 +399,7 @@ public class ProcessBookViewModel : ReactiveObject
 	}
 
 	public ProcessBookViewModel AddDownloadPdf() => AddProcessable<DownloadPdf>();
+	public ProcessBookViewModel AddDownloadRecords() => AddProcessable<DownloadRecords>();
 	public ProcessBookViewModel AddDownloadDecryptBook()
 	{
 		IncludesBookDownload = true;

@@ -12,14 +12,14 @@ namespace DataLayer;
 public static class LibraryBookQueries
 {
 	/// <summary>The few columns it takes to count a book as backed up or not.</summary>
-	public readonly record struct BackupState(string AudibleProductId, bool AbsentFromLastScan, LiberatedStatus BookStatus, LiberatedStatus? PdfStatus, bool HasPdf);
+	public readonly record struct BackupState(string AudibleProductId, bool AbsentFromLastScan, LiberatedStatus BookStatus, LiberatedStatus? PdfStatus, bool HasPdf, LiberatedStatus? BookmarksStatus);
 
 	private static Expression<Func<LibraryBook, bool>> IsUnLiberatedExpression { get; }
 		= lb =>
 		!lb.IsDeleted &&
 		!lb.AbsentFromLastScan &&
 		(lb.Book.ContentType == ContentType.Product || lb.Book.ContentType == ContentType.Episode) &&
-		(lb.Book.UserDefinedItem.PdfStatus == LiberatedStatus.NotLiberated || lb.Book.UserDefinedItem.BookStatus == LiberatedStatus.NotLiberated || lb.Book.UserDefinedItem.BookStatus == LiberatedStatus.PartialDownload);
+		(lb.Book.UserDefinedItem.PdfStatus == LiberatedStatus.NotLiberated || lb.Book.UserDefinedItem.BookStatus == LiberatedStatus.NotLiberated || lb.Book.UserDefinedItem.BookStatus == LiberatedStatus.PartialDownload || lb.Book.UserDefinedItem.BookmarksStatus == LiberatedStatus.NotLiberated);
 
 	extension(LibationContext context)
 	{
@@ -137,7 +137,8 @@ public static class LibraryBookQueries
 				lb.AbsentFromLastScan,
 				lb.Book.UserDefinedItem.BookStatus,
 				lb.Book.UserDefinedItem.PdfStatus,
-				lb.Book.Supplements.Any()))
+				lb.Book.Supplements.Any(),
+				lb.Book.UserDefinedItem.BookmarksStatus))
 			.ToList();
 
 		/// <summary>The books of a detached selection as they are in the database. Books in the trash are left out.</summary>
@@ -211,7 +212,7 @@ public static class LibraryBookQueries
 	extension(IEnumerable<LibraryBook> libraryBooks)
 	{
 		public IEnumerable<LibraryBook> UnLiberated()
-			=> libraryBooks.Where(lb => lb.NeedsPdfDownload || lb.NeedsBookDownload);
+			=> libraryBooks.Where(lb => lb.NeedsPdfDownload || lb.NeedsBookDownload || lb.NeedsBookmarksDownload);
 
 		public IEnumerable<LibraryBook> ParentedEpisodes()
 				=> libraryBooks.Where(lb => lb.Book.IsEpisodeParent()).SelectMany(libraryBooks.FindChildren);
@@ -265,5 +266,6 @@ public static class LibraryBookQueries
 		public bool Downloadable => !libraryBook.AbsentFromLastScan && libraryBook.Book.ContentType is ContentType.Product or ContentType.Episode;
 		public bool NeedsPdfDownload => libraryBook.Downloadable && libraryBook.Book.UserDefinedItem.PdfStatus is LiberatedStatus.NotLiberated;
 		public bool NeedsBookDownload => libraryBook.Downloadable && libraryBook.Book.UserDefinedItem.BookStatus is LiberatedStatus.NotLiberated or LiberatedStatus.PartialDownload;
+		public bool NeedsBookmarksDownload => libraryBook.Downloadable && libraryBook.Book.UserDefinedItem.BookmarksStatus is LiberatedStatus.NotLiberated;
 	}
 }

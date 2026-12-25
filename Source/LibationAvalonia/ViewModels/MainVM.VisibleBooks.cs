@@ -170,6 +170,28 @@ partial class MainVM
 		await visibleLibraryBooks.UpdatePdfStatusAsync(dialog.BookLiberatedStatus);
 	}
 
+	public async Task SetBookmarksDownloadedAsync()
+	{
+		var dialog = new LiberatedStatusBatchManualDialog(isPdf: false, isBookmarks: true);
+		var result = await dialog.ShowDialog<DialogResult>(MainWindow);
+		if (result != DialogResult.OK)
+			return;
+
+		var visibleLibraryBooks = ProductsDisplay.GetVisibleBookEntries();
+
+		var confirmationResult = await MessageBox.ShowConfirmationDialog(
+			MainWindow,
+			visibleLibraryBooks,
+			// do not use `$` string interpolation. See impl.
+			Strings.MainVM_AreYouSureYouWantTo5,
+			Strings.MainVM_ReplaceDownloadedStatus);
+
+		if (confirmationResult != DialogResult.Yes)
+			return;
+
+		await visibleLibraryBooks.UpdateBookmarksStatusAsync(dialog.BookLiberatedStatus);
+	}
+
 	public async Task SetDownloadedAutoAsync()
 	{
 		var dialog = new LiberatedStatusBatchAutoDialog();

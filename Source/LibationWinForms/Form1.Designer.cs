@@ -60,6 +60,7 @@
             this.replaceTagsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.setBookDownloadedManualToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.setPdfDownloadedManualToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.setBookmarksDownloadedManualToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.setDownloadedAutoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
 			this.removeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -342,6 +343,7 @@
             this.replaceTagsToolStripMenuItem,
             this.setBookDownloadedManualToolStripMenuItem,
             this.setPdfDownloadedManualToolStripMenuItem,
+            this.setBookmarksDownloadedManualToolStripMenuItem,
             this.setDownloadedAutoToolStripMenuItem,
             this.removeToolStripMenuItem});
             this.visibleBooksToolStripMenuItem.FormatText = "&Visible Books: {0}";
@@ -384,6 +386,13 @@
             this.setPdfDownloadedManualToolStripMenuItem.Size = new System.Drawing.Size(314, 22);
             this.setPdfDownloadedManualToolStripMenuItem.Text = "Set &PDF \'Downloaded\' status manually...";
             this.setPdfDownloadedManualToolStripMenuItem.Click += new System.EventHandler(this.setPdfDownloadedManualToolStripMenuItem_Click);
+            //
+            // setBookmarksDownloadedManualToolStripMenuItem
+            //
+            this.setBookmarksDownloadedManualToolStripMenuItem.Name = "setBookmarksDownloadedManualToolStripMenuItem";
+            this.setBookmarksDownloadedManualToolStripMenuItem.Size = new System.Drawing.Size(314, 22);
+            this.setBookmarksDownloadedManualToolStripMenuItem.Text = "Set &bookmarks \'Downloaded\' status manually...";
+            this.setBookmarksDownloadedManualToolStripMenuItem.Click += new System.EventHandler(this.setBookmarksDownloadedManualToolStripMenuItem_Click);
             // 
             // setDownloadedAutoToolStripMenuItem
             // 
@@ -825,6 +834,7 @@
 		private System.Windows.Forms.Button removeBooksBtn;
 		private System.Windows.Forms.Button doneRemovingBtn;
         private System.Windows.Forms.ToolStripMenuItem setPdfDownloadedManualToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem setBookmarksDownloadedManualToolStripMenuItem;
 		public System.Windows.Forms.ToolStripProgressBar upgradePb;
 		public System.Windows.Forms.ToolStripStatusLabel upgradeLbl;
 	}

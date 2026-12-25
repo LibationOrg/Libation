@@ -28,6 +28,7 @@
 
 			<TextBlock
 				Grid.Column="0"
+				x:Name="StatusLabel"
 				Margin="0,0,10,0"
 				VerticalAlignment="Center"
 				Text="{x:Static res:Strings.LiberatedStatusBatchManualDialog_Book}" />
