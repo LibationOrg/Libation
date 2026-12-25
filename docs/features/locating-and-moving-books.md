@@ -21,13 +21,12 @@ Because lookup relies on the ASIN in the path, keep `<id>` in your folder or fil
 
 ## Verifying downloaded books are still on disk
 
-If a file was deleted or moved outside Libation and the book still shows as **Downloaded**, run **Import > Verify Local Library...**. Libation looks for each **Downloaded** book's audio file the same way it does everywhere else (the recorded file path, then an ASIN search of your **Books** folder).
+If a file was deleted or moved outside Libation and the book still shows as **Downloaded**, run **Import > Verify Local Library...**. Libation looks for each **Downloaded** book's audio file, and its PDF if that is marked **Downloaded**, the same way it does everywhere else (the recorded file path, then an ASIN search of your **Books** folder).
 
-- Books whose audio file cannot be found are marked **Download Pending**, so the next **Liberate** downloads them again.
-- Nothing else is changed:
-  - Books in the Trash Bin, books with an **Error** status and PDF-only downloads stay as they are.
-  - Books marked **Downloaded** manually are left alone, because Libation has no record of downloading them (they may have been renamed without an ASIN or stored offline).
-  - If the Books folder is missing, offline or empty, or neither the folder nor the file template contains `<id>`, nothing is changed and Libation says why instead.
+- Libation finds the missing files first and tells you how many books are missing out of how many are marked **Downloaded**. Only after you confirm does it mark those books, and the missing PDFs, **Download Pending**, so the next **Liberate** downloads them again.
+- Books in the Trash Bin and books with an **Error** status are never changed.
+- Books marked **Downloaded** manually are included if Libation can't find their file; nothing is changed until you confirm.
+- If the Books folder is missing, offline or holds no audio files, or the naming template doesn't give Libation a way to match files to books (no `<id>` in the folder template, or in the file template and chapter file template when splitting by chapter), nothing is changed and Libation says why instead. Adding `<id>` to a template only names new downloads: it does not rename files you already have. **Import > Locate Audiobooks...** can find existing files again.
 
 ## Moving your Books folder (`C:\` → `E:\`)
 
