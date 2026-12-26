@@ -533,7 +533,20 @@ public partial class Configuration
 	#region templates: custom file naming
 
 	[Description("Edit how filename characters are replaced")]
-	public ReplacementCharacters ReplacementCharacters { get => GetNonString(defaultValue: ReplacementCharacters.Default(IsWindows)); set => SetNonString(value); }
+	public ReplacementCharacters ReplacementCharacters
+	{
+		get
+		{
+			var replacements = GetNonString(defaultValue: ReplacementCharacters.Default(IsWindows));
+			return replacements.ReplaceAccentedCharacters == ReplaceAccentedCharacters
+				? replacements
+				: new ReplacementCharacters { Replacements = replacements.Replacements, ReplaceAccentedCharacters = ReplaceAccentedCharacters };
+		}
+		set => SetNonString(value);
+	}
+
+	[Description("Replace accented characters with ASCII (ä→ae, ö→oe, ü→ue, ß→ss, é→e)")]
+	public bool ReplaceAccentedCharacters { get => GetNonString(defaultValue: false); set => SetNonString(value); }
 
 	[Description("How to format the folders in which files will be saved")]
 	public string FolderTemplate

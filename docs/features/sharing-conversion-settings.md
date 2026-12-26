@@ -13,7 +13,7 @@ Export writes `libation-conversion-settings.json` by default; you can pick any f
 Only settings that affect how audiobook files are named and produced:
 
 - Naming templates: folder template, file template, chapter file template, chapter title template
-- Replacement characters
+- Replacement characters, including the optional `ReplaceAccentedCharacters` transliteration of accented Latin letters (off by default)
 - Audio download quality and codec/quality options: download quality, xHE-AAC request, Widevine audio, maximum sample rate, LAME bitrate/quality/encoder settings
 - Conversion and fix-up options: decrypt to lossy, split by chapter, minimum and maximum file duration, merge opening/end credits, strip unabridged/branding audio, use the full book description as the Comment tag, move the MP4 moov atom, cue sheets, metadata sidecar files, cover art, combined nested chapter titles, clip/bookmark downloads and format
 - File timestamps (created/modified) and cover-as-folder-icon

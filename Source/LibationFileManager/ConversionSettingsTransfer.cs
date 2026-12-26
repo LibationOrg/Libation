@@ -170,6 +170,8 @@ public static class ConversionSettingsTransfer
 		DefineTemplate<Templates.Templates.ChapterTitleTemplate>(nameof(Configuration.ChapterTitleTemplate),
 			config => config.ChapterTitleTemplate, (config, value) => config.ChapterTitleTemplate = value),
 		DefineReplacementCharacters(),
+		DefineBool(nameof(Configuration.ReplaceAccentedCharacters),
+			config => config.ReplaceAccentedCharacters, (config, value) => config.ReplaceAccentedCharacters = value),
 		DefineEnum<Configuration.DownloadQuality>(nameof(Configuration.FileDownloadQuality),
 			config => config.FileDownloadQuality, (config, value) => config.FileDownloadQuality = value),
 		DefineBool(nameof(Configuration.AllowLibationFixup),
