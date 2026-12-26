@@ -110,7 +110,8 @@ public abstract class Templates
 	{
 		ArgumentValidator.EnsureNotNull(libraryBookDto, nameof(libraryBookDto));
 		ArgumentValidator.EnsureNotNull(multiChapProps, nameof(multiChapProps));
-		return string.Concat(NamingTemplate.Evaluate(culture, libraryBookDto, multiChapProps, new CombinedDto(libraryBookDto, multiChapProps)).Select(p => p.Value));
+		var chProps = WithBookLanguage(multiChapProps, libraryBookDto);
+		return string.Concat(NamingTemplate.Evaluate(culture, libraryBookDto, chProps, new CombinedDto(libraryBookDto, chProps)).Select(p => p.Value));
 	}
 
 	public LongPath GetFilename(LibraryBookDto libraryBookDto, string baseDir, string fileExtension, ReplacementCharacters? replacements = null, bool returnFirstExisting = false)
@@ -148,6 +149,8 @@ public abstract class Templates
 		MultiConvertFileProperties? multiDto = null)
 	{
 		fileExtension = FileUtility.GetStandardizedExtension(fileExtension);
+
+		multiDto = multiDto is null ? null : WithBookLanguage(multiDto, lbDto);
 
 		var parts = NamingTemplate.Evaluate(culture, lbDto, multiDto, new CombinedDto(lbDto, multiDto)).ToList();
 		var pathParts = GetPathParts(GetTemplatePartsStrings(parts, replacements));
@@ -268,16 +271,16 @@ public abstract class Templates
 	{
 		//Don't allow formatting of Id
 		{ TemplateTags.Id, lb => lb.AudibleProductId, v => v },
-		{ TemplateTags.Title, lb => lb.TitleWithSubtitle },
-		{ TemplateTags.TitleShort, lb => GetTitleShort(lb.Title) },
-		{ TemplateTags.AudibleTitle, lb => lb.Title },
-		{ TemplateTags.AudibleSubtitle, lb => lb.Subtitle },
+		{ TemplateTags.Title, lb => ToBookText(lb.TitleWithSubtitle, lb), CommonFormatters.FormattableFormatter },
+		{ TemplateTags.TitleShort, lb => ToBookText(GetTitleShort(lb.Title), lb), CommonFormatters.FormattableFormatter },
+		{ TemplateTags.AudibleTitle, lb => ToBookText(lb.Title, lb), CommonFormatters.FormattableFormatter },
+		{ TemplateTags.AudibleSubtitle, lb => ToBookText(lb.Subtitle, lb), CommonFormatters.FormattableFormatter },
 		{ TemplateTags.Author, lb => lb.Authors, NameListFormat.Formatter, NameListFormat.Finalizer },
 		{ TemplateTags.FirstAuthor, lb => lb.FirstAuthor, CommonFormatters.FormattableFormatter },
 		{ TemplateTags.Narrator, lb => lb.Narrators, NameListFormat.Formatter, NameListFormat.Finalizer },
 		{ TemplateTags.FirstNarrator, lb => lb.FirstNarrator, CommonFormatters.FormattableFormatter },
-		{ TemplateTags.Series, lb => lb.Series, SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
-		{ TemplateTags.FirstSeries, lb => lb.FirstSeries, CommonFormatters.FormattableFormatter },
+		{ TemplateTags.Series, lb => WithBookLanguage(lb.Series, lb.Language), SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
+		{ TemplateTags.FirstSeries, lb => WithBookLanguage(lb.FirstSeries, lb.Language), CommonFormatters.FormattableFormatter },
 		{ TemplateTags.SeriesNumber, lb => lb.FirstSeries?.Order, CommonFormatters.FormattableFormatter },
 		{ TemplateTags.Language, lb => lb.Language, CommonFormatters.FormattableFormatter },
 		//Don't allow formatting of LanguageShort
@@ -291,8 +294,8 @@ public abstract class Templates
 		{ TemplateTags.DatePublished, lb => lb.DatePublished },
 		{ TemplateTags.DateAdded, lb => lb.DateAdded },
 		{ TemplateTags.FileDate, lb => lb.FileDate },
-		{ TemplateTags.Tag, lb => lb.Tags, StringListFormat.Formatter, StringListFormat.Finalizer },
-		{ TemplateTags.FirstTag, lb => lb.FirstTag },
+		{ TemplateTags.Tag, lb => WithBookLanguage(lb.Tags, lb.Language), StringListFormat.Formatter, StringListFormat.Finalizer },
+		{ TemplateTags.FirstTag, lb => ToBookText(lb.FirstTag, lb), CommonFormatters.FormattableFormatter },
 	};
 
 	private static readonly PropertyTagCollection<LibraryBookDto> audioFilePropertyTags =
@@ -311,19 +314,19 @@ public abstract class Templates
 	[
 		new PropertyTagCollection<LibraryBookDto>(caseSensitive: true, CommonFormatters.StringFormatter)
 		{
-			{ TemplateTags.Title, lb => lb.TitleWithSubtitle },
-			{ TemplateTags.TitleShort, lb => GetTitleShort(lb.Title) },
-			{ TemplateTags.AudibleTitle, lb => lb.Title },
-			{ TemplateTags.AudibleSubtitle, lb => lb.Subtitle },
-			{ TemplateTags.Series, lb => lb.Series, SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
-			{ TemplateTags.FirstSeries, lb => lb.FirstSeries, CommonFormatters.FormattableFormatter },
+			{ TemplateTags.Title, lb => ToBookText(lb.TitleWithSubtitle, lb), CommonFormatters.FormattableFormatter },
+			{ TemplateTags.TitleShort, lb => ToBookText(GetTitleShort(lb.Title), lb), CommonFormatters.FormattableFormatter },
+			{ TemplateTags.AudibleTitle, lb => ToBookText(lb.Title, lb), CommonFormatters.FormattableFormatter },
+			{ TemplateTags.AudibleSubtitle, lb => ToBookText(lb.Subtitle, lb), CommonFormatters.FormattableFormatter },
+			{ TemplateTags.Series, lb => WithBookLanguage(lb.Series, lb.Language), SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
+			{ TemplateTags.FirstSeries, lb => WithBookLanguage(lb.FirstSeries, lb.Language), CommonFormatters.FormattableFormatter },
 		},
 		new PropertyTagCollection<MultiConvertFileProperties>(caseSensitive: true, CommonFormatters.StringFormatter, CommonFormatters.IntegerFormatter, CommonFormatters.DateTimeFormatter)
 		{
 			{ TemplateTags.ChCount, m => m.PartsTotal },
 			{ TemplateTags.ChNumber, m => m.PartsPosition },
 			{ TemplateTags.ChNumber0, m => m.PartsPosition.ToString("D" + ((int)Math.Log10(m.PartsTotal) + 1)) },
-			{ TemplateTags.ChTitle, m => m.Title },
+			{ TemplateTags.ChTitle, m => new BookText(m.Title, m.LanguageCode), CommonFormatters.FormattableFormatter },
 			{ TemplateTags.FileDate, m => m.FileDate }
 		}
 	];
@@ -363,7 +366,7 @@ public abstract class Templates
 		foreach (var c in allPropertyTags.OfType<PropertyTagCollection<LibraryBookDto>>())
 		{
 			if (c.TryGetObject(property, dtos.LibraryBook, culture, out var value))
-				return value;
+				return value is BookText bookText ? bookText.Value : value;
 		}
 
 		if (dtos.MultiConvert is null)
@@ -398,6 +401,32 @@ public abstract class Templates
 		=> title != null && title.IndexOf(':') is var i && i >= 0
 			? title[..i]
 			: title;
+
+	/// <summary>Attaches the book's language to its text (title, subtitle), so the <c>A</c> modifier can strip that language's leading article.</summary>
+	private static BookText ToBookText(string? text, LibraryBookDto lb) => new(text, lb.Language?.LanguageCode);
+
+	/// <summary>Attaches the book's language to its series, so series names can be formatted the same way as the book's text.</summary>
+	private static IEnumerable<SeriesDto>? WithBookLanguage(IEnumerable<SeriesDto>? series, CultureInfoDto? language)
+		=> series is null || language?.LanguageCode is not { } languageCode
+			? series
+			: series.Select(s => s.LanguageCode is null ? s with { LanguageCode = languageCode } : s).ToList();
+
+	private static SeriesDto? WithBookLanguage(SeriesDto? series, CultureInfoDto? language)
+		=> series is null || series.LanguageCode is not null || language?.LanguageCode is not { } languageCode
+			? series
+			: series with { LanguageCode = languageCode };
+
+	/// <summary>Attaches the book's language to its tags, so tag text can be formatted the same way as the book's text.</summary>
+	private static IEnumerable<StringDto>? WithBookLanguage(IEnumerable<StringDto>? tags, CultureInfoDto? language)
+		=> tags is null || language?.LanguageCode is not { } languageCode
+			? tags
+			: tags.Select(t => t.LanguageCode is null ? t with { LanguageCode = languageCode } : t).ToList();
+
+	/// <summary>Attaches the book's language to the properties of the book's chapters, so <c>&lt;ch title&gt;</c> uses the language of the book.</summary>
+	private static MultiConvertFileProperties WithBookLanguage(MultiConvertFileProperties props, LibraryBookDto lb)
+		=> props.LanguageCode is null && lb.Language?.LanguageCode is { } languageCode
+			? props with { LanguageCode = languageCode }
+			: props;
 
 	#endregion
 

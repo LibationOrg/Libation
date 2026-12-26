@@ -36,34 +36,81 @@ public static partial class CommonFormatters
 	public static string StringFormatter(ITemplateTag _, string? value, string? formatString, CultureInfo? culture)
 		=> _StringFormatter(value, formatString, culture);
 
-	public static string _StringFormatter(string? value, string? formatString, IFormatProvider? provider)
-		=> _StringFormatter(value, formatString, GetCultureInfo(provider));
+	public static string _StringFormatter(string? value, string? formatString, IFormatProvider? provider, string? languageCode = null)
+		=> _StringFormatter(value, formatString, GetCultureInfo(provider), languageCode);
 
-	private static string _StringFormatter(string? value, string? formatString, CultureInfo? culture)
+	private static string _StringFormatter(string? value, string? formatString, CultureInfo? culture, string? languageCode = null)
 	{
 		if (string.IsNullOrEmpty(value)) return string.Empty;
-		if (string.IsNullOrWhiteSpace(formatString) || !StringFormatRegex().TryMatch(formatString, out var match)) return value;
+		if (!TryParseStringFormat(formatString, out var length, out var stripArticle, out var caseModifier)) return value;
 
-		// first shorten the string if a number is specified in the format string
-		if (match.TryParseInt("left", out var length) && length < value.Length)
-			value = value[..length];
+		// strip the article first so a length limit doesn't chop the article off an empty string, eg <title[10A]>
+		if (stripArticle)
+			value = LeadingArticles.StripLeadingArticle(value, languageCode);
+
+		// then shorten the string if a number is specified in the format string
+		if (length is { } maxLength && maxLength < value.Length)
+			value = value[..maxLength];
 
 		culture ??= CultureInfo.CurrentCulture;
 
-		return match.Groups["case"].ValueSpan switch
+		return caseModifier switch
 		{
-			"u" or "U" => value.ToUpper(culture),
-			"l" or "L" => value.ToLower(culture),
-			"T" => culture.TextInfo.ToTitleCase(value),
-			"t" => culture.TextInfo.ToTitleCase(value.ToLower(culture)),
+			'u' or 'U' => value.ToUpper(culture),
+			'l' or 'L' => value.ToLower(culture),
+			'T' => culture.TextInfo.ToTitleCase(value),
+			't' => culture.TextInfo.ToTitleCase(value.ToLower(culture)),
 			_ => value,
 		};
 	}
 
-	[GeneratedRegex(@"^\s*(?<left>\d+)?\s*(?<case>[uUlLtT])?\s*$")]
-	private static partial Regex StringFormatRegex();
+	/// <summary>
+	/// Parses a text format like <c>10A</c> or <c>A10U</c>: an optional length number, an optional <c>A</c>
+	/// (strip leading article) and an optional single case modifier, in any order and optionally separated by whitespace.
+	/// Anything else is not a text format and leaves the text unchanged.
+	/// </summary>
+	private static bool TryParseStringFormat(string? formatString, out int? length, out bool stripArticle, out char caseModifier)
+	{
+		length = null;
+		stripArticle = false;
+		caseModifier = '\0';
 
-	public static string TemplateStringFormatter<T>(T toFormat, string? templateString, IFormatProvider? provider, Dictionary<string, Func<T, object?>> replacements)
+		if (formatString is null) return false;
+
+		for (var i = 0; i < formatString.Length; i++)
+		{
+			var c = formatString[i];
+
+			if (char.IsWhiteSpace(c)) continue;
+
+			if (char.IsAsciiDigit(c))
+			{
+				// a number is only allowed once, and its digits must be contiguous
+				if (length is not null) return false;
+
+				var start = i;
+				while (i + 1 < formatString.Length && char.IsAsciiDigit(formatString[i + 1])) i++;
+				if (!int.TryParse(formatString.AsSpan(start, i - start + 1), out var parsed)) return false;
+				length = parsed;
+			}
+			else if (c is 'a' or 'A')
+			{
+				if (stripArticle) return false;
+				stripArticle = true;
+			}
+			else if (c is 'u' or 'U' or 'l' or 'L' or 't' or 'T')
+			{
+				// only one case modifier is allowed, eg <title[UL]> is not a format
+				if (caseModifier != '\0') return false;
+				caseModifier = c;
+			}
+			else return false;
+		}
+
+		return true;
+	}
+
+	public static string TemplateStringFormatter<T>(T toFormat, string? templateString, IFormatProvider? provider, Dictionary<string, Func<T, object?>> replacements, string? languageCode = null)
 	{
 		if (string.IsNullOrWhiteSpace(templateString)) return "";
 
@@ -89,7 +136,7 @@ public static partial class CommonFormatters
 			var formatted = value switch
 			{
 				IFormattable formattable => formattable.ToString(format, cultureToUse),
-				_ => _StringFormatter(value?.ToString(), format, cultureToUse),
+				_ => _StringFormatter(value?.ToString(), format, cultureToUse, languageCode),
 			};
 			return formatted.IsNullOrEmpty() ? string.Empty : m.UnescapeValue("pre") + formatted + m.UnescapeValue("post");
 		}
