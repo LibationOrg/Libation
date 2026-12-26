@@ -218,6 +218,18 @@
 						ToolTip.Tip="{Binding UseBookDescriptionAsCommentTip}">
 						<TextBlock Text="{Binding UseBookDescriptionAsCommentText}" />
 					</CheckBox>
+
+					<CheckBox
+						IsChecked="{Binding UseSeriesNameForPodcastAlbum, Mode=TwoWay}"
+						ToolTip.Tip="{Binding UseSeriesNameForPodcastAlbumTip}">
+						<TextBlock Text="{Binding UseSeriesNameForPodcastAlbumText}" />
+					</CheckBox>
+
+					<CheckBox
+						IsChecked="{Binding UseSeriesNumberForPodcastTrack, Mode=TwoWay}"
+						ToolTip.Tip="{Binding UseSeriesNumberForPodcastTrackTip}">
+						<TextBlock Text="{Binding UseSeriesNumberForPodcastTrackText}" />
+					</CheckBox>
 				</StackPanel>
 			</controls:GroupBox>
 

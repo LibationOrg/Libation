@@ -56,9 +56,35 @@ public class UnencryptedDownloadTests
 		Assert.AreEqual(FileSize, new FileInfo(output).Length);
 	}
 
-	private async Task<(bool success, UnencryptedAudiobookDownloader downloader, List<string> outputs)> DownloadAsync(string url)
+	[TestMethod]
+	public async Task a_downloaded_native_mp3_gets_the_podcast_id3_tag_overrides()
 	{
-		var downloader = new UnencryptedAudiobookDownloader(Path.Combine(root, "out"), Path.Combine(root, "cache"), new Options(url));
+		// Issue #1275: episodes Audible delivers as native MP3 files keep Audible's tags unless we rewrite them.
+		byte[] tag = TestMp3.Build(3,
+		[
+			TestMp3.Text("TIT2", "Family"),
+			TestMp3.Text("TALB", "Family"),
+			TestMp3.Text("TRCK", "1/1"),
+		]);
+		using var server = new RangeServer(firstResponseBytes: FileSize, prefix: tag);
+
+		var (success, _, outputs) = await DownloadAsync(server.Url, new PodcastId3Tags("The Sesame Street Podcast", "3"));
+
+		Assert.IsTrue(success);
+		var output = outputs.Single(f => f.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase));
+		using var stream = File.OpenRead(output);
+		var id3 = Mpeg4Lib.ID3.Id3Tag.Create(stream);
+		Assert.IsNotNull(id3);
+		var text = id3.Children.OfType<Mpeg4Lib.ID3.TEXTFrame>()
+			.ToDictionary(f => f.Header.Identifier, f => f.Text);
+		Assert.AreEqual("The Sesame Street Podcast", text["TALB"]);
+		Assert.AreEqual("3", text["TRCK"]);
+		Assert.AreEqual("Family", text["TIT2"]);
+	}
+
+	private async Task<(bool success, UnencryptedAudiobookDownloader downloader, List<string> outputs)> DownloadAsync(string url, PodcastId3Tags? podcastId3Tags = null)
+	{
+		var downloader = new UnencryptedAudiobookDownloader(Path.Combine(root, "out"), Path.Combine(root, "cache"), new Options(url, podcastId3Tags));
 		var outputs = new List<string>();
 		downloader.TempFileCreated += (_, f) => outputs.Add(f.FilePath);
 		var success = await downloader.RunAsync();
@@ -75,14 +101,17 @@ public class UnencryptedDownloadTests
 		private readonly CancellationTokenSource stop = new();
 		private readonly byte[] payload = new byte[FileSize];
 		private readonly int firstResponseBytes;
+		private readonly byte[]? prefix;
 		private int requests;
 
 		public string Url => $"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}/book.mp3";
 
-		public RangeServer(int firstResponseBytes)
+		public RangeServer(int firstResponseBytes, byte[]? prefix = null)
 		{
 			this.firstResponseBytes = firstResponseBytes;
+			this.prefix = prefix;
 			new Random(1).NextBytes(payload);
+			prefix?.CopyTo(payload, 0);
 			listener.Start();
 			_ = Task.Run(ServeAsync);
 		}
@@ -116,7 +145,7 @@ public class UnencryptedDownloadTests
 		}
 	}
 
-	internal sealed class Options(string url) : IDownloadOptions
+	internal sealed class Options(string url, PodcastId3Tags? podcastId3Tags = null) : IDownloadOptions
 	{
 		public const string ProductId = "B0TEST2105";
 
@@ -142,6 +171,7 @@ public class UnencryptedDownloadTests
 		public bool Downsample => false;
 		public bool MatchSourceBitrate => false;
 		public bool MoveMoovToBeginning => false;
+		public PodcastId3Tags? PodcastId3Tags => podcastId3Tags;
 		public string GetMultipartTitle(MultiConvertFileProperties props) => throw new NotSupportedException();
 		public FileType? InputType => null;
 	}

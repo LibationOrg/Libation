@@ -81,6 +81,38 @@ public partial class Configuration
 			metadata" to be enabled, and only affects files
 			downloaded after the setting is changed.
 			""" },
+		{nameof(UseSeriesNameForPodcastAlbum), """
+			Audible writes every podcast episode with the
+			episode title as its Album tag. Enabling this option
+			writes the podcast's series name as the Album tag
+			instead, so podcast players group the episodes by
+			show.
+
+			Only affects MP3 files (ID3 tags): episodes which
+			Audible delivers as native MP3s and episodes
+			downloaded or converted to MP3. Episodes without a
+			series are left unchanged.
+
+			This requires "Allow Libation to fix up audiobook
+			metadata" to be enabled, and only affects files
+			downloaded or converted after the setting is changed.
+			""" },
+		{nameof(UseSeriesNumberForPodcastTrack), """
+			Audible writes every podcast episode with track
+			number 1. Enabling this option writes the episode's
+			number in its series as the Track tag instead.
+
+			Only affects MP3 files (ID3 tags). If the series
+			number isn't a positive whole number, the Track tag
+			is left unchanged. When "Split my books into multiple
+			files by chapter" splits an episode into several
+			files, each file keeps its part number as the Track
+			tag.
+
+			This requires "Allow Libation to fix up audiobook
+			metadata" to be enabled, and only affects files
+			downloaded or converted after the setting is changed.
+			""" },
 		{nameof(StripAudibleBrandAudio), """
 			All audiobooks begin and end with a few seconds of
 			Audible branding audio. In English it's "This is

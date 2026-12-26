@@ -14,7 +14,8 @@ public static class MpegUtil
 		LameConfig lameConfig,
 		bool downsample,
 		bool matchSourceBitrate,
-		ChapterInfo? chapters)
+		ChapterInfo? chapters,
+		PodcastId3Tags? podcastId3Tags = null)
 	{
 		double bitrateMultiple = 1;
 
@@ -47,6 +48,7 @@ public static class MpegUtil
 
 		//Setup metadata tags
 		lameConfig.ID3 = mp4File.MetadataItems.ToIDTags();
+		ApplyPodcastId3Tags(lameConfig.ID3, podcastId3Tags);
 
 		if (mp4File.MetadataItems.AppleListBox.GetFreeformTagString(TagDomain, "SUBTITLE") is string subtitle)
 			lameConfig.ID3.Subtitle = subtitle;
@@ -67,5 +69,16 @@ public static class MpegUtil
 				!string.IsNullOrWhiteSpace(tagStr))
 				lameConfig.ID3.UserDefinedText.Add(name, tagStr);
 		}
+	}
+
+	/// <summary>
+	/// Replaces the ID3 Album and/or Track tag with the values chosen for podcast episodes (issue #1275).
+	/// </summary>
+	internal static void ApplyPodcastId3Tags(ID3TagData id3, PodcastId3Tags? podcastId3Tags)
+	{
+		if (podcastId3Tags?.Album is string album)
+			id3.Album = album;
+		if (podcastId3Tags?.Track is string track)
+			id3.Track = track;
 	}
 }

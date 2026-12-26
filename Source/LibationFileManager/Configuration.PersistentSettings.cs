@@ -210,6 +210,12 @@ public partial class Configuration
 	[Description("Use full book description as the Comment tag")]
 	public bool UseBookDescriptionAsComment { get => GetNonString(defaultValue: false); set => SetNonString(value); }
 
+	[Description("Use series name as the Album tag for podcast episodes")]
+	public bool UseSeriesNameForPodcastAlbum { get => GetNonString(defaultValue: false); set => SetNonString(value); }
+
+	[Description("Use series number as the Track tag for podcast episodes")]
+	public bool UseSeriesNumberForPodcastTrack { get => GetNonString(defaultValue: false); set => SetNonString(value); }
+
 	[Description("Strip audible branding from the start and end of audiobooks.\r\n(e.g. \"This is Audible\")")]
 	public bool StripAudibleBrandAudio { get => GetNonString(defaultValue: false); set => SetNonString(value); }
 
