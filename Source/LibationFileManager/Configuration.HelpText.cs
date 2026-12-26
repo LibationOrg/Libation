@@ -143,6 +143,26 @@ public partial class Configuration
 			Libation's database (through an Audible account
 			scan) for a matching audio file to be found.
 			""" },
+		{"VerifyLocalLibrary","""
+			Check that every book marked 'Downloaded' still
+			has its audio file in the Books folder, and its
+			PDF if that is marked 'Downloaded'. Libation
+			first says how many files are missing and only
+			marks those books 'Download Pending' after you
+			confirm, so they will be downloaded again the
+			next time you liberate your library.
+
+			If you moved files to another folder, run
+			Import > Locate Audiobooks on that folder first:
+			a book whose recorded file path exists counts as
+			found.
+
+			Books in the trash and books with an Error
+			status are not changed. If the Books folder is
+			missing, offline or has no audio files, or the
+			naming template lacks <id> (ASIN), nothing is
+			changed and Libation says why instead.
+			""" },
 		{"FindBetterQualityBooks","""
 			For all liberated audiobooks in your library, scan
 			Audible's servers to see if a higher-quality audio

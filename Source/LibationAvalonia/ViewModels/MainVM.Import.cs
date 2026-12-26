@@ -17,6 +17,7 @@ public partial class MainVM
 {
 	private int _numAccountsScanning = 2;
 	public string LocateAudiobooksTip => Configuration.GetHelpText("LocateAudiobooks");
+	public string VerifyLocalLibraryTip => Configuration.GetHelpText("VerifyLocalLibrary");
 
 	/// <summary> Auto scanning accounts is enables </summary>
 	public bool AutoScanChecked { get => field; set => Configuration.Instance.AutoScan = this.RaiseAndSetIfChanged(ref field, value); } = Configuration.Instance.AutoScan;
@@ -186,6 +187,36 @@ public partial class MainVM
 		}
 	}
 
+	public async Task VerifyLocalLibraryAsync()
+	{
+		try
+		{
+			var verification = await Task.Run(LocalLibraryVerification.FindMissing);
+
+			if (verification.HasMissingFiles)
+			{
+				var confirmation = await MessageBox.Show(
+					MainWindow,
+					LocalLibraryVerificationUi.GetConfirmation(verification),
+					LocalLibraryVerificationUi.Caption,
+					MessageBoxButtons.YesNo,
+					MessageBoxIcon.Question,
+					MessageBoxDefaultButton.Button1);
+
+				if (confirmation is not DialogResult.Yes)
+					return;
+
+				await LocalLibraryVerification.ApplyAsync(verification);
+			}
+
+			await MessageBox.Show(MainWindow, LocalLibraryVerificationUi.GetSummary(verification), LocalLibraryVerificationUi.Caption);
+		}
+		catch (Exception ex)
+		{
+			await MessageBox.ShowAdminAlert(MainWindow, "Error verifying your local library.", "Error verifying local library", ex);
+		}
+	}
+
 	private void setyNumScanningAccounts(int numScanning)
 	{
 		_numAccountsScanning = numScanning;
@@ -300,5 +331,6 @@ public partial class MainVM
 
 		importMenuItem.Items.Add(new NativeMenuItemSeparator());
 		importMenuItem.Items.Add(new NativeMenuItem { Header = "Locate Audiobooks...", Command = ReactiveCommand.Create(LocateAudiobooksAsync) });
+		importMenuItem.Items.Add(new NativeMenuItem { Header = "Verify Local Library...", Command = ReactiveCommand.Create(VerifyLocalLibraryAsync) });
 	}
 }
