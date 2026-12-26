@@ -56,6 +56,8 @@ public class ConversionSettingsTransferTests
 		config.MergeOpeningAndEndCredits = true;
 		config.StripUnabridged = true;
 		config.UseBookDescriptionAsComment = true;
+		config.UseSeriesNameForPodcastAlbum = true;
+		config.UseSeriesNumberForPodcastTrack = true;
 		config.StripAudibleBrandAudio = true;
 		config.UseWidevine = true;
 		config.Request_xHE_AAC = true;
@@ -117,6 +119,8 @@ public class ConversionSettingsTransferTests
 		Assert.AreEqual(expected.MergeOpeningAndEndCredits, actual.MergeOpeningAndEndCredits);
 		Assert.AreEqual(expected.StripUnabridged, actual.StripUnabridged);
 		Assert.AreEqual(expected.UseBookDescriptionAsComment, actual.UseBookDescriptionAsComment);
+		Assert.AreEqual(expected.UseSeriesNameForPodcastAlbum, actual.UseSeriesNameForPodcastAlbum);
+		Assert.AreEqual(expected.UseSeriesNumberForPodcastTrack, actual.UseSeriesNumberForPodcastTrack);
 		Assert.AreEqual(expected.StripAudibleBrandAudio, actual.StripAudibleBrandAudio);
 		Assert.AreEqual(expected.UseWidevine, actual.UseWidevine);
 		Assert.AreEqual(expected.Request_xHE_AAC, actual.Request_xHE_AAC);

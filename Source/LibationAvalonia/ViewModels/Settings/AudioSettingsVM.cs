@@ -46,6 +46,8 @@ public class AudioSettingsVM : ViewModelBase
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
 		UseBookDescriptionAsComment = config.UseBookDescriptionAsComment;
+		UseSeriesNameForPodcastAlbum = config.UseSeriesNameForPodcastAlbum;
+		UseSeriesNumberForPodcastTrack = config.UseSeriesNumberForPodcastTrack;
 		_chapterTitleTemplate = config.ChapterTitleTemplate;
 		MoveMoovToBeginning = config.MoveMoovToBeginning;
 		LameTargetBitrate = config.LameTargetBitrate;
@@ -82,6 +84,8 @@ public class AudioSettingsVM : ViewModelBase
 		config.StripAudibleBrandAudio = StripAudibleBrandAudio;
 		config.StripUnabridged = StripUnabridged;
 		config.UseBookDescriptionAsComment = UseBookDescriptionAsComment;
+		config.UseSeriesNameForPodcastAlbum = UseSeriesNameForPodcastAlbum;
+		config.UseSeriesNumberForPodcastTrack = UseSeriesNumberForPodcastTrack;
 		config.ChapterTitleTemplate = ChapterTitleTemplate;
 		config.DecryptToLossy = DecryptToLossy;
 		config.MoveMoovToBeginning = MoveMoovToBeginning;
@@ -122,6 +126,8 @@ public class AudioSettingsVM : ViewModelBase
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
 		UseBookDescriptionAsComment = config.UseBookDescriptionAsComment;
+		UseSeriesNameForPodcastAlbum = config.UseSeriesNameForPodcastAlbum;
+		UseSeriesNumberForPodcastTrack = config.UseSeriesNumberForPodcastTrack;
 		ChapterTitleTemplate = config.ChapterTitleTemplate;
 		DecryptToLossy = config.DecryptToLossy;
 		MoveMoovToBeginning = config.MoveMoovToBeginning;
@@ -170,6 +176,8 @@ public class AudioSettingsVM : ViewModelBase
 	public string StripAudibleBrandingText { get; } = Configuration.GetDescription(nameof(Configuration.StripAudibleBrandAudio));
 	public string StripUnabridgedText { get; } = Configuration.GetDescription(nameof(Configuration.StripUnabridged));
 	public string UseBookDescriptionAsCommentText { get; } = Configuration.GetDescription(nameof(Configuration.UseBookDescriptionAsComment));
+	public string UseSeriesNameForPodcastAlbumText { get; } = Configuration.GetDescription(nameof(Configuration.UseSeriesNameForPodcastAlbum));
+	public string UseSeriesNumberForPodcastTrackText { get; } = Configuration.GetDescription(nameof(Configuration.UseSeriesNumberForPodcastTrack));
 	public string ChapterTitleTemplateText { get; } = Configuration.GetDescription(nameof(Configuration.ChapterTitleTemplate));
 	public string MoveMoovToBeginningText { get; } = Configuration.GetDescription(nameof(Configuration.MoveMoovToBeginning));
 	public string MoveMoovToBeginningTip => Configuration.GetHelpText(nameof(MoveMoovToBeginning));
@@ -196,6 +204,10 @@ public class AudioSettingsVM : ViewModelBase
 	public string StripUnabridgedTip => Configuration.GetHelpText(nameof(StripUnabridged));
 	public bool UseBookDescriptionAsComment { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 	public string UseBookDescriptionAsCommentTip => Configuration.GetHelpText(nameof(UseBookDescriptionAsComment));
+	public bool UseSeriesNameForPodcastAlbum { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+	public string UseSeriesNameForPodcastAlbumTip => Configuration.GetHelpText(nameof(UseSeriesNameForPodcastAlbum));
+	public bool UseSeriesNumberForPodcastTrack { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+	public string UseSeriesNumberForPodcastTrackTip => Configuration.GetHelpText(nameof(UseSeriesNumberForPodcastTrack));
 	public bool DecryptToLossy { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 	public string DecryptToLossyTip => Configuration.GetHelpText(nameof(DecryptToLossy));
 	public string MinimumFileDurationTip => Configuration.GetHelpText(nameof(MinimumFileDuration));
@@ -227,11 +239,15 @@ public class AudioSettingsVM : ViewModelBase
 				StripAudibleBrandAudio = false;
 				StripUnabridged = false;
 				UseBookDescriptionAsComment = false;
+				UseSeriesNameForPodcastAlbum = false;
+				UseSeriesNumberForPodcastTrack = false;
 				DecryptToLossy = false;
 				this.RaisePropertyChanged(nameof(SplitFilesByChapter));
 				this.RaisePropertyChanged(nameof(StripAudibleBrandAudio));
 				this.RaisePropertyChanged(nameof(StripUnabridged));
 				this.RaisePropertyChanged(nameof(UseBookDescriptionAsComment));
+				this.RaisePropertyChanged(nameof(UseSeriesNameForPodcastAlbum));
+				this.RaisePropertyChanged(nameof(UseSeriesNumberForPodcastTrack));
 				this.RaisePropertyChanged(nameof(DecryptToLossy));
 			}
 		}

@@ -49,6 +49,7 @@ public interface IDownloadOptions
 	bool Downsample { get; }
 	bool MatchSourceBitrate { get; }
 	bool MoveMoovToBeginning { get; }
+	PodcastId3Tags? PodcastId3Tags { get; }
 	string GetMultipartTitle(MultiConvertFileProperties props);
 	public FileType? InputType { get; }
 }

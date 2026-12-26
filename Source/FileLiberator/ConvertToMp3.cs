@@ -75,15 +75,17 @@ public class ConvertToMp3 : AudioDecodable, IProcessable<ConvertToMp3>
 
 				var lameConfig = DownloadOptions.GetLameOptions(Configuration);
 				var chapters = m4bBook.GetChaptersFromMetadata();
+				var podcastId3Tags = libraryBook.Book.GetPodcastId3Tags(Configuration);
 				//Finishing configuring lame encoder.
 				AaxDecrypter.MpegUtil.ConfigureLameOptions(
 					m4bBook,
 					lameConfig,
 					Configuration.LameDownsampleMono,
 					Configuration.LameMatchSourceBR,
-					chapters);
+					chapters,
+					podcastId3Tags);
 
-				if (m4bBook.MetadataItems.TrackNumber is { } trackNum && lameConfig.ID3 is not null)
+				if (podcastId3Tags?.Track is null && m4bBook.MetadataItems.TrackNumber is { } trackNum && lameConfig.ID3 is not null)
 				{
 					lameConfig.ID3.Track = trackNum.TotalTracks > 0 ? $"{trackNum.Track}/{trackNum.TotalTracks}" : trackNum.Track.ToString();
 				}
