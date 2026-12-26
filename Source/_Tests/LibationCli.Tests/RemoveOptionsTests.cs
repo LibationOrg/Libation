@@ -274,6 +274,57 @@ public class RemoveOptionsTests
 	}
 
 	[TestMethod]
+	public async Task Delete_files_exits_3_and_changes_nothing_when_a_downloaded_book_has_no_files_on_disk()
+	{
+		Seed("B0MISSINGDL", "Missing Downloaded", LiberatedStatus.Liberated, withPdf: true);
+
+		await new TestableRemoveOptions { Asins = ["B0MISSINGDL"], DeleteFiles = true }.RunAsync();
+
+		Assert.AreEqual((int)ExitCode.RunTimeError, Environment.ExitCode);
+		StringAssert.Contains(ErrorOutput, "marked Downloaded");
+		StringAssert.Contains(ErrorOutput, "without --delete-files");
+		Assert.IsFalse(IsInTrash("B0MISSINGDL"), "A downloaded book whose files cannot be found must stay in the library");
+		Assert.IsTrue(DbContexts.GetLibrary_Flat_NoTracking().Any(lb => lb.Book.AudibleProductId == "B0MISSINGDL"));
+		var state = GetState("B0MISSINGDL");
+		Assert.AreEqual(LiberatedStatus.Liberated, state.BookStatus);
+		Assert.AreEqual<LiberatedStatus?>(LiberatedStatus.Liberated, state.PdfStatus);
+		Assert.AreEqual(string.Empty, Output);
+	}
+
+	[TestMethod]
+	public async Task Delete_files_exits_3_and_changes_nothing_when_a_downloaded_books_folder_cannot_be_read()
+	{
+		if (OperatingSystem.IsWindows())
+		{
+			Assert.Inconclusive("POSIX directory permissions are needed to make a folder unreadable");
+			return;
+		}
+		if (IsPrivilegedUnixUser())
+			Assert.Inconclusive("A privileged user can read a folder with no read permission");
+
+		Seed("B0UNREADBK", "Unreadable Book Folder", LiberatedStatus.Liberated);
+		var authorFolder = Path.Combine(tempBooks, "Author");
+		var audio = Touch(Path.Combine(authorFolder, "Unreadable Book [B0UNREADBK]", "Unreadable Book [B0UNREADBK].m4b"));
+
+		File.SetUnixFileMode(authorFolder, UnixFileMode.UserExecute);
+		try
+		{
+			await new TestableRemoveOptions { Asins = ["B0UNREADBK"], DeleteFiles = true }.RunAsync();
+
+			Assert.AreEqual((int)ExitCode.RunTimeError, Environment.ExitCode);
+			Assert.IsFalse(string.IsNullOrWhiteSpace(ErrorOutput));
+			Assert.IsFalse(IsInTrash("B0UNREADBK"));
+			Assert.IsTrue(File.Exists(audio));
+			Assert.AreEqual(LiberatedStatus.Liberated, GetState("B0UNREADBK").BookStatus);
+			Assert.AreEqual(string.Empty, Output);
+		}
+		finally
+		{
+			File.SetUnixFileMode(authorFolder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+		}
+	}
+
+	[TestMethod]
 	public async Task Delete_files_with_a_podcast_series_asin_removes_its_episodes_and_their_files()
 	{
 		SeedPodcast("B0PODCAST1", "Test Podcast", LiberatedStatus.Liberated, ("B0EPISODE1", "Episode One"), ("B0EPISODE2", "Episode Two"));

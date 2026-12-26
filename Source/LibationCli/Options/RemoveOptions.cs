@@ -157,6 +157,40 @@ public class RemoveOptions : OptionsBase
 			? null
 			: BuildFileState(activeLibrary, booksToRemove, booksToRetry, fileSnapshot);
 
+		var bookFiles = new List<(LibraryBook Book, BookFileMatches Matches)>();
+		if (fileState is not null)
+		{
+			var handledPaths = new HashSet<string>(PathComparer);
+			var reportedSkipped = new HashSet<string>(PathComparer);
+			foreach (var book in booksToRemove.Concat(booksToRetry))
+			{
+				var matches = FindBookFiles(book.Book.AudibleProductId, fileState, handledPaths, reportedSkipped);
+				bookFiles.Add((book, matches));
+			}
+
+			// A book marked Downloaded must have at least one file in the Books folder. An empty mount point,
+			// an unmounted drive or an unreadable book folder all enumerate without an error; without this
+			// check the book would still be moved to the Trash Bin and marked Download Pending.
+			var missingFileErrors = new List<string>();
+			var alreadyTrashed = new HashSet<LibraryBook>(booksToRetry);
+			foreach (var (book, matches) in bookFiles)
+			{
+				if (IsMarkedDownloaded(book) && !matches.MatchedAnyCandidate)
+					missingFileErrors.Add(DescribeMissingDownloadedFiles(book, alreadyTrashed.Contains(book)));
+			}
+
+			if (missingFileErrors.Count > 0)
+			{
+				foreach (var error in missingFileErrors)
+				{
+					Console.Error.WriteLine(error);
+					Serilog.Log.Logger.Error("Refusing remove --delete-files: {Reason}", error);
+				}
+				Environment.ExitCode = (int)ExitCode.RunTimeError;
+				return;
+			}
+		}
+
 		if (DryRun)
 		{
 			foreach (var book in booksToRemove)
@@ -164,20 +198,14 @@ public class RemoveOptions : OptionsBase
 			foreach (var book in booksToRetry)
 				Console.WriteLine($"\"{book.Book.TitleWithSubtitle}\" ({book.Book.AudibleProductId}) is already in the Trash Bin; checking its local files.");
 
-			if (fileState is not null)
+			foreach (var (book, matches) in bookFiles)
 			{
-				var handledPaths = new HashSet<string>(PathComparer);
-				var reportedSkipped = new HashSet<string>(PathComparer);
-				foreach (var book in booksToRemove.Concat(booksToRetry))
-				{
-					var matches = FindBookFiles(book.Book.AudibleProductId, fileState, handledPaths, reportedSkipped);
-					foreach (var skipped in matches.NewlySkipped)
-						Console.WriteLine($"Skipped file (also belongs to a book still in your library): {skipped}");
-					if (matches.Files.Count == 0 && !matches.HadSkipped && !matches.MatchedAnyCandidate)
-						Console.WriteLine($"No local files found for {book.Book.AudibleProductId}.");
-					foreach (var file in matches.Files)
-						Console.WriteLine($"Would delete file: {file.PathWithoutPrefix}");
-				}
+				foreach (var skipped in matches.NewlySkipped)
+					Console.WriteLine($"Skipped file (also belongs to a book still in your library): {skipped}");
+				if (matches.Files.Count == 0 && !matches.HadSkipped && !matches.MatchedAnyCandidate)
+					Console.WriteLine($"No local files found for {book.Book.AudibleProductId}.");
+				foreach (var file in matches.Files)
+					Console.WriteLine($"Would delete file: {file.PathWithoutPrefix}");
 			}
 			return;
 		}
@@ -194,14 +222,11 @@ public class RemoveOptions : OptionsBase
 			foreach (var book in booksToRetry)
 				Console.WriteLine($"\"{book.Book.TitleWithSubtitle}\" ({book.Book.AudibleProductId}) is already in the Trash Bin; checking its local files.");
 
-			var handledPaths = new HashSet<string>(PathComparer);
-			var reportedSkipped = new HashSet<string>(PathComparer);
 			var booksToReset = new List<LibraryBook>();
 
-			foreach (var book in booksToRemove.Concat(booksToRetry))
+			foreach (var (book, matches) in bookFiles)
 			{
 				var asin = book.Book.AudibleProductId;
-				var matches = FindBookFiles(asin, fileState, handledPaths, reportedSkipped);
 				foreach (var skipped in matches.NewlySkipped)
 					Console.WriteLine($"Skipped file (also belongs to a book still in your library): {skipped}");
 
@@ -231,6 +256,18 @@ public class RemoveOptions : OptionsBase
 			if (booksToReset.Count > 0)
 				await booksToReset.UpdateUserDefinedItemAsync(bookStatus: LiberatedStatus.NotLiberated, pdfStatus: LiberatedStatus.NotLiberated);
 		}
+	}
+
+	private static bool IsMarkedDownloaded(LibraryBook book)
+		=> book.Book.UserDefinedItem.BookStatus == LiberatedStatus.Liberated
+		|| book.Book.UserDefinedItem.PdfStatus == LiberatedStatus.Liberated;
+
+	private static string DescribeMissingDownloadedFiles(LibraryBook book, bool alreadyInTrash)
+	{
+		var message = $"Book \"{book.Book.TitleWithSubtitle}\" ({book.Book.AudibleProductId}) is marked Downloaded, but none of its files were found in the Books folder. The files may have been moved or deleted, or the drive or folder may not be mounted, so nothing was changed.";
+		return alreadyInTrash
+			? message
+			: message + " Check that the Books folder is mounted and correct, or run remove without --delete-files to only move the book to the Trash Bin.";
 	}
 
 	private static void AddBooks(IEnumerable<LibraryBook> books, List<LibraryBook> target, HashSet<LibraryBook> seen)

@@ -62,14 +62,8 @@ The trash bin has its own search box, which is worth knowing if you have removed
 
 Podcast episodes are listed under their series, even when the series itself is not in the trash.
 
-There is no restore command in `libationcli` and the Trash Bin is a GUI window, so a headless install (LibationCli,
-Docker) has to restore a book through the database instead. Stop Libation, back up `LibationContext.db`, and set the
-row back to active in the `LibraryBooks` table, for example with `sqlite3`:
-
-```sql
-UPDATE LibraryBooks SET IsDeleted = 0
-WHERE BookId IN (SELECT BookId FROM Books WHERE AudibleProductId = 'B017V4IM1G');
-```
+There is no `restore` command in `libationcli` yet and the Trash Bin is a GUI window, so a headless install
+(LibationCli, Docker) currently has to restore a book from the GUI. A `restore` command may be added later.
 
 If you removed the book with [`remove --delete-files`](/docs/advanced/command-line-interface#remove-books-from-the-library-remove),
 its files are gone and it is marked **Download Pending** again, so the next `liberate` run downloads it once more.
@@ -87,8 +81,9 @@ This is worth understanding before you use it, because it does *less* to keep a 
 | **Permanently deleted** | No, until the next scan | Yes, if it is still in your Audible account | Untouched |
 
 `remove --delete-files` deletes the files Libation finds for the removed books, except files shared with a book
-that stays in your library, and sets the books and PDFs back to **Download Pending**. Without `--delete-files`, a
-removal only changes Libation's own record.
+that stays in your library, and sets the books and PDFs back to **Download Pending**. If a book is marked
+**Downloaded** but none of its files can be found (for example because the drive is not mounted), it removes
+nothing and exits with an error. Without `--delete-files`, a removal only changes Libation's own record.
 
 Libation recognizes a removed book on the next scan and leaves it in the trash. A permanently deleted book is
 one it has never seen before, so it is imported again like any other new title.
