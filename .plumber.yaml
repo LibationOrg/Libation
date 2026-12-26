@@ -1,0 +1,22 @@
+# Plumber configuration: the built-in defaults, with the changes below.
+# https://getplumber.io/docs/cli/configuration
+extends: plumber:default
+
+github:
+  controls:
+    # The two third-party actions the workflows use, next to Plumber's own list.
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - softprops/action-gh-release
+        - micnncim/action-label-syncer
+
+    # Repository settings a pull request cannot change. Delete each block once it is set.
+    # A ruleset covering release/* branches (release/14.3 has none):
+    # https://getplumber.io/docs/cli/issues/ISSUE-501
+    branchMustBeProtected:
+      enabled: false
+    # A ruleset covering the release tags:
+    # https://getplumber.io/docs/cli/issues/ISSUE-510
+    tagMustBeProtected:
+      enabled: false
