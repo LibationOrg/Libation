@@ -268,16 +268,16 @@ public abstract class Templates
 	{
 		//Don't allow formatting of Id
 		{ TemplateTags.Id, lb => lb.AudibleProductId, v => v },
-		{ TemplateTags.Title, lb => lb.TitleWithSubtitle },
-		{ TemplateTags.TitleShort, lb => GetTitleShort(lb.Title) },
-		{ TemplateTags.AudibleTitle, lb => lb.Title },
-		{ TemplateTags.AudibleSubtitle, lb => lb.Subtitle },
+		{ TemplateTags.Title, lb => lb.TitleWithSubtitle, FormatBookText },
+		{ TemplateTags.TitleShort, lb => GetTitleShort(lb.Title), FormatBookText },
+		{ TemplateTags.AudibleTitle, lb => lb.Title, FormatBookText },
+		{ TemplateTags.AudibleSubtitle, lb => lb.Subtitle, FormatBookText },
 		{ TemplateTags.Author, lb => lb.Authors, NameListFormat.Formatter, NameListFormat.Finalizer },
 		{ TemplateTags.FirstAuthor, lb => lb.FirstAuthor, CommonFormatters.FormattableFormatter },
 		{ TemplateTags.Narrator, lb => lb.Narrators, NameListFormat.Formatter, NameListFormat.Finalizer },
 		{ TemplateTags.FirstNarrator, lb => lb.FirstNarrator, CommonFormatters.FormattableFormatter },
-		{ TemplateTags.Series, lb => lb.Series, SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
-		{ TemplateTags.FirstSeries, lb => lb.FirstSeries, CommonFormatters.FormattableFormatter },
+		{ TemplateTags.Series, lb => WithBookLanguage(lb.Series, lb.Language), SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
+		{ TemplateTags.FirstSeries, lb => WithBookLanguage(lb.FirstSeries, lb.Language), CommonFormatters.FormattableFormatter },
 		{ TemplateTags.SeriesNumber, lb => lb.FirstSeries?.Order, CommonFormatters.FormattableFormatter },
 		{ TemplateTags.Language, lb => lb.Language, CommonFormatters.FormattableFormatter },
 		//Don't allow formatting of LanguageShort
@@ -311,12 +311,12 @@ public abstract class Templates
 	[
 		new PropertyTagCollection<LibraryBookDto>(caseSensitive: true, CommonFormatters.StringFormatter)
 		{
-			{ TemplateTags.Title, lb => lb.TitleWithSubtitle },
-			{ TemplateTags.TitleShort, lb => GetTitleShort(lb.Title) },
-			{ TemplateTags.AudibleTitle, lb => lb.Title },
-			{ TemplateTags.AudibleSubtitle, lb => lb.Subtitle },
-			{ TemplateTags.Series, lb => lb.Series, SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
-			{ TemplateTags.FirstSeries, lb => lb.FirstSeries, CommonFormatters.FormattableFormatter },
+			{ TemplateTags.Title, lb => lb.TitleWithSubtitle, FormatBookText },
+			{ TemplateTags.TitleShort, lb => GetTitleShort(lb.Title), FormatBookText },
+			{ TemplateTags.AudibleTitle, lb => lb.Title, FormatBookText },
+			{ TemplateTags.AudibleSubtitle, lb => lb.Subtitle, FormatBookText },
+			{ TemplateTags.Series, lb => WithBookLanguage(lb.Series, lb.Language), SeriesListFormat.Formatter, SeriesListFormat.Finalizer },
+			{ TemplateTags.FirstSeries, lb => WithBookLanguage(lb.FirstSeries, lb.Language), CommonFormatters.FormattableFormatter },
 		},
 		new PropertyTagCollection<MultiConvertFileProperties>(caseSensitive: true, CommonFormatters.StringFormatter, CommonFormatters.IntegerFormatter, CommonFormatters.DateTimeFormatter)
 		{
@@ -398,6 +398,21 @@ public abstract class Templates
 		=> title != null && title.IndexOf(':') is var i && i >= 0
 			? title[..i]
 			: title;
+
+	/// <summary>Formats a book's text (title, subtitle) using the book's language, so the <c>A</c> modifier can strip that language's leading article.</summary>
+	private static string? FormatBookText(ITemplateTag _, LibraryBookDto lb, string? value, string? formatString, CultureInfo? culture)
+		=> CommonFormatters._StringFormatter(value, formatString, culture, lb.Language?.LanguageCode);
+
+	/// <summary>Attaches the book's language to its series, so series names can be formatted the same way as the book's text.</summary>
+	private static IEnumerable<SeriesDto>? WithBookLanguage(IEnumerable<SeriesDto>? series, CultureInfoDto? language)
+		=> series is null || language?.LanguageCode is not { } languageCode
+			? series
+			: series.Select(s => s.LanguageCode is null ? s with { LanguageCode = languageCode } : s).ToList();
+
+	private static SeriesDto? WithBookLanguage(SeriesDto? series, CultureInfoDto? language)
+		=> series is null || series.LanguageCode is not null || language?.LanguageCode is not { } languageCode
+			? series
+			: series with { LanguageCode = languageCode };
 
 	#endregion
 

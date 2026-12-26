@@ -131,16 +131,35 @@ And this example will customize the title based on whether the book has a subtit
 
 ### Text Formatters
 
-Text formatting can change length and case of the text. Use \<#\>, \<#\>\<case\> or \<case\> to specify one or both of these.
+Text formatting can change length and case of the text and can remove a leading article. Use \<#\>, \<A\>, \<case\> or any combination of these in any order, eg \<10AU\>.
 
-| Formatter | Description                                                     | Example Usage      | Example Result                              |
-| --------- | --------------------------------------------------------------- | ------------------ | ------------------------------------------- |
-| #         | Cuts down the text to the specified number of characters        | \<title[14]\>      | A Study in Scar                             |
-| L         | Converts text to lowercase                                      | \<title[L]\>       | a study in scarlet꞉ a sherlock holmes novel |
-| U         | Converts text to uppercase                                      | \<title short[U]\> | A STUDY IN SCARLET                          |
-| t         | Converts text to title case                                     | \<title[t]\>       | The Abc Murders                             |
-| T         | Converts text to title case where uppercase words are preserved | \<title[T]\>       | The ABC Murders                             |
-|           |                                                                 | \<title[6T]\>      | The AB                                      |
+| Formatter | Description                                                                                     | Example Usage      | Example Result                              |
+| --------- | ----------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------- |
+| #         | Cuts down the text to the specified number of characters                                        | \<title[14]\>      | A Study in Scar                             |
+| A         | Removes a leading article of the book's language (English: the, a, an)<br>See [Leading articles](#leading-articles) | \<title[A]\>       | Study in Scarlet: An Audible Original Drama |
+| L         | Converts text to lowercase                                                                      | \<title[L]\>       | a study in scarlet꞉ a sherlock holmes novel |
+| U         | Converts text to uppercase                                                                      | \<title short[U]\> | A STUDY IN SCARLET                          |
+| t         | Converts text to title case                                                                     | \<title[t]\>       | The Abc Murders                             |
+| T         | Converts text to title case where uppercase words are preserved                                 | \<title[T]\>       | The ABC Murders                             |
+|           |                                                                                                 | \<title[6T]\>      | The AB                                      |
+|           |                                                                                                 | \<title[10AU]\>    | STUDY IN S                                  |
+
+#### Leading articles
+
+`A` only removes an article when it is a whole word at the start of the text (or an elided article like French *l'*), and only articles of the book's language (the `<language>` tag). When the book's language is unknown, English is used. Languages without an article list (eg Japanese) are left unchanged — for example `<title[A]>` gives *Lord of the Rings* for *The Lord of the Rings*.
+
+| Language              | Articles                          |
+| --------------------- | --------------------------------- |
+| English (en)          | the, a, an                        |
+| French (fr)           | le, la, les, l', un, une, des     |
+| Spanish (es)          | el, la, los, las, un, una, unos, unas |
+| Italian (it)          | il, lo, la, i, gli, le, l', un, uno, una |
+| German (de)           | der, die, das, ein, eine, einen, einem, einer |
+| Portuguese (pt)       | o, a, os, as, um, uma, uns, umas  |
+| Dutch (nl)            | de, het, een                      |
+| Swedish (sv)          | en, ett                           |
+
+`A` also works on series names, eg `<first series[{N:A}]>` or `<series[format({N:A})]>`.
 
 ### Text List Formatters
 

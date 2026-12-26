@@ -106,6 +106,24 @@ public class PropertyTagCollection<TClass> : TagCollection
 	public void Add<TProperty>(ITemplateTag templateTag, Func<TClass, TProperty> propertyGetter, Func<TProperty, string> toString)
 		=> RegisterWithToString(templateTag, propertyGetter, toString);
 
+	/// <summary>
+	/// Register a <typeparamref name="TClass"/> property whose formatter also gets the object the property belongs to,
+	/// eg to format a book's text using the book's language.
+	/// </summary>
+	/// <typeparam name="TProperty">Type of the property from <see cref="TClass"/></typeparam>
+	/// <param name="templateTag"></param>
+	/// <param name="propertyGetter">A Func to get the property from <see cref="TClass"/></param>
+	/// <param name="formatter">Formatting function that gets the <typeparamref name="TClass"/> object, the property's value and its format string</param>
+	public void Add<TProperty>(ITemplateTag templateTag, Func<TClass, TProperty> propertyGetter, PF.ContextPropertyFormatter<TClass, TProperty, string> formatter)
+	{
+		ArgumentValidator.EnsureNotNull(templateTag, nameof(templateTag));
+		ArgumentValidator.EnsureNotNull(propertyGetter, nameof(propertyGetter));
+		ArgumentValidator.EnsureNotNull(formatter, nameof(formatter));
+
+		var expr = Expression.Call(Expression.Constant(propertyGetter.Target), propertyGetter.Method, Parameter);
+		AddPropertyTag(new ContextPropertyTag<TProperty>(templateTag, Options, expr, Parameter, formatter));
+	}
+
 	private void RegisterWithFormatter<TProperty, TPropertyValue>
 		(ITemplateTag templateTag, Func<TClass, TProperty> propertyGetter, PF.PropertyFormatter<TPropertyValue, string>? formatter)
 	{
@@ -287,6 +305,79 @@ public class PropertyTagCollection<TClass> : TagCollection
 					isNullExpression,
 					Expression.Constant(null, typeof(object)),
 					Expression.Convert(CreateToObjectExpression(formattableValueExpression, formatString), typeof(object)));
+
+			return Expression.TryCatch(toObjectExpression, Expression.Catch(typeof(Exception), Expression.Constant(null, typeof(object))));
+		}
+	}
+
+	private class ContextPropertyTag<TProperty> : TagBase
+	{
+		public override Regex NameMatcher { get; }
+		private Expression ContextExpression { get; }
+		private PF.ContextPropertyFormatter<TClass, TProperty, string> Formatter { get; }
+
+		public ContextPropertyTag(ITemplateTag templateTag, RegexOptions options, Expression propertyGetter, Expression contextExpression,
+			PF.ContextPropertyFormatter<TClass, TProperty, string> formatter)
+			: base(templateTag, propertyGetter)
+		{
+			ContextExpression = contextExpression;
+			Formatter = formatter;
+			NameMatcher = new Regex($"""
+			                         (?x)                      # option x: ignore all unescaped whitespace in pattern and allow comments starting with #
+			                         ^<                        # tags start with a '<'
+			                         {TagNameForRegex()}       # next the tagname needs to be matched with space being made optional. Also escape all '#'
+			                         (?:\s*                    # optional whitespace
+			                             \[  (?<format> (?:    # optional format details enclosed in '[' and ']'. Capture inner part as <format>.
+			                                     \\.           # - '\' escapes always the next character. Especially further '\' and the closing ']'
+			                                     | '[^']*'     # - allow 'string' to be included in the format
+			                                     | "[^"]*"     # - allow "string" to be included in the format
+			                                     | [^'"\\\]]   # - match any character except '\' and ']'. Format may end in whitespace!
+			                                 ) * )             # extend up to the next ']'
+			                             \]                    # - closing the format part
+			                         )?\s*>                    # Tags end with '>'
+			                         """
+				, options);
+		}
+
+		protected override Expression GetTagExpression(string exactName, Dictionary<string, Group> matchData, OutputType outputType)
+		{
+			var formatString = matchData.GetValueOrDefault("format")?.ValueOrNull();
+			var isReferenceType = !ReturnType.IsValueType;
+			var isNullableValueType = Nullable.GetUnderlyingType(ReturnType) is not null;
+
+			Expression isNullExpression = isReferenceType
+				? Expression.Equal(ValueExpression, Expression.Constant(null))
+				: isNullableValueType
+					? Expression.Not(Expression.PropertyOrField(ValueExpression, "HasValue"))
+					: Expression.Constant(false);
+
+			var valueExpression = isNullableValueType
+				? Expression.PropertyOrField(ValueExpression, "Value")
+				: ValueExpression;
+
+			Expression formattedExpression = Expression.Call(
+				Formatter.Target is null ? null : Expression.Constant(Formatter.Target),
+				Formatter.Method,
+				Expression.Constant(TemplateTag),
+				ContextExpression,
+				valueExpression,
+				Expression.Constant(formatString, typeof(string)),
+				CultureParameter);
+
+			if (outputType == OutputType.String)
+			{
+				Expression toStringExpression = Expression.Condition(
+					isNullExpression,
+					Expression.Constant(null, typeof(string)),
+					formattedExpression);
+
+				return Expression.TryCatch(toStringExpression, Expression.Catch(typeof(Exception), Expression.Constant(exactName)));
+			}
+
+			Expression toObjectExpression = Expression.Condition(
+				isNullExpression,
+				Expression.Constant(null, typeof(object)),
+				Expression.Convert(formattedExpression, typeof(object)));
 
 			return Expression.TryCatch(toObjectExpression, Expression.Catch(typeof(Exception), Expression.Constant(null, typeof(object))));
 		}

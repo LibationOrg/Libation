@@ -16,6 +16,10 @@ public static partial class CommonFormatters
 
 	public delegate TFormatted? PropertyFormatter<in TProperty, out TFormatted>(ITemplateTag templateTag, TProperty? value, string? formatString, CultureInfo? culture);
 
+	/// <summary>Like <see cref="PropertyFormatter{TProperty, TFormatted}"/>, but also receives the object the property
+	/// belongs to, eg to format a book's text using the book's language.</summary>
+	public delegate TFormatted? ContextPropertyFormatter<in TContext, in TProperty, out TFormatted>(ITemplateTag templateTag, TContext context, TProperty? value, string? formatString, CultureInfo? culture);
+
 	public delegate string? PropertyFinalizer<in T>(ITemplateTag templateTag, T? value, CultureInfo? culture);
 
 	public static PropertyFinalizer<TProperty> ToPropertyFormatter<TProperty, TPreFormatted>(PropertyFormatter<TProperty, TPreFormatted> preFormatter,
@@ -36,34 +40,47 @@ public static partial class CommonFormatters
 	public static string StringFormatter(ITemplateTag _, string? value, string? formatString, CultureInfo? culture)
 		=> _StringFormatter(value, formatString, culture);
 
-	public static string _StringFormatter(string? value, string? formatString, IFormatProvider? provider)
-		=> _StringFormatter(value, formatString, GetCultureInfo(provider));
+	public static string _StringFormatter(string? value, string? formatString, IFormatProvider? provider, string? languageCode = null)
+		=> _StringFormatter(value, formatString, GetCultureInfo(provider), languageCode);
 
-	private static string _StringFormatter(string? value, string? formatString, CultureInfo? culture)
+	private static string _StringFormatter(string? value, string? formatString, CultureInfo? culture, string? languageCode = null)
 	{
 		if (string.IsNullOrEmpty(value)) return string.Empty;
 		if (string.IsNullOrWhiteSpace(formatString) || !StringFormatRegex().TryMatch(formatString, out var match)) return value;
 
-		// first shorten the string if a number is specified in the format string
+		var modifiers = match.Groups["modifiers"].Value;
+
+		// strip the article first so a length limit doesn't chop the article off an empty string, eg <title[10A]>
+		if (modifiers.Contains('a') || modifiers.Contains('A'))
+			value = LeadingArticles.StripLeadingArticle(value, languageCode);
+
+		// then shorten the string if a number is specified in the format string
 		if (match.TryParseInt("left", out var length) && length < value.Length)
 			value = value[..length];
 
 		culture ??= CultureInfo.CurrentCulture;
 
-		return match.Groups["case"].ValueSpan switch
+		return GetCaseModifier(modifiers) switch
 		{
-			"u" or "U" => value.ToUpper(culture),
-			"l" or "L" => value.ToLower(culture),
-			"T" => culture.TextInfo.ToTitleCase(value),
-			"t" => culture.TextInfo.ToTitleCase(value.ToLower(culture)),
+			'u' or 'U' => value.ToUpper(culture),
+			'l' or 'L' => value.ToLower(culture),
+			'T' => culture.TextInfo.ToTitleCase(value),
+			't' => culture.TextInfo.ToTitleCase(value.ToLower(culture)),
 			_ => value,
 		};
+
+		static char GetCaseModifier(string formatModifiers)
+		{
+			foreach (var c in formatModifiers)
+				if (c is 'u' or 'U' or 'l' or 'L' or 't' or 'T') return c;
+			return '\0';
+		}
 	}
 
-	[GeneratedRegex(@"^\s*(?<left>\d+)?\s*(?<case>[uUlLtT])?\s*$")]
+	[GeneratedRegex(@"^\s*(?<left>\d+)?\s*(?<modifiers>[aAuUlLtT\s]*)$")]
 	private static partial Regex StringFormatRegex();
 
-	public static string TemplateStringFormatter<T>(T toFormat, string? templateString, IFormatProvider? provider, Dictionary<string, Func<T, object?>> replacements)
+	public static string TemplateStringFormatter<T>(T toFormat, string? templateString, IFormatProvider? provider, Dictionary<string, Func<T, object?>> replacements, string? languageCode = null)
 	{
 		if (string.IsNullOrWhiteSpace(templateString)) return "";
 
@@ -89,7 +106,7 @@ public static partial class CommonFormatters
 			var formatted = value switch
 			{
 				IFormattable formattable => formattable.ToString(format, cultureToUse),
-				_ => _StringFormatter(value?.ToString(), format, cultureToUse),
+				_ => _StringFormatter(value?.ToString(), format, cultureToUse, languageCode),
 			};
 			return formatted.IsNullOrEmpty() ? string.Empty : m.UnescapeValue("pre") + formatted + m.UnescapeValue("post");
 		}
