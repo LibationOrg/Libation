@@ -1,4 +1,4 @@
-﻿using ApplicationServices;
+using ApplicationServices;
 using AudibleApi.Common;
 using DataLayer;
 using FileManager;
@@ -32,15 +32,40 @@ internal static class BookmarksFile
 		?? AudibleFileStorage.Audio.GetDestinationDirectory(libraryBook, config);
 
 	/// <summary>
-	/// The path a clips/bookmarks file is written to. The file is a snapshot of what Audible holds now, so a
-	/// refresh replaces the earlier export instead of leaving Title (1).csv, Title (2).csv beside it.
+	/// The path a clips/bookmarks file is written to. A refresh replaces the earlier export of this book instead
+	/// of leaving Title (1).csv, Title (2).csv beside it. Where two books share a folder and file template, the
+	/// file already recorded for this book's ASIN is replaced, so refreshing one book cannot overwrite another
+	/// book's export.
 	/// </summary>
 	public static string GetFilePath(LibraryBook libraryBook, string destinationDirectory, Configuration config)
-		=> AudibleFileStorage.Audio.GetCustomDirFilename(
-			libraryBook,
-			destinationDirectory,
-			extension: GetExtension(config),
-			returnFirstExisting: true);
+	{
+		var extension = GetExtension(config);
+
+		var recorded = FilePathCache.GetFiles(libraryBook.Book.AudibleProductId)
+			.Select(file => (string)file.path)
+			.FirstOrDefault(path => isRecordedExport(path, destinationDirectory, extension));
+
+		return recorded
+			?? AudibleFileStorage.Audio.GetCustomDirFilename(
+				libraryBook,
+				destinationDirectory,
+				extension: extension,
+				returnFirstExisting: config.OverwriteExisting);
+	}
+
+	private static bool isRecordedExport(string path, string destinationDirectory, string extension)
+	{
+		// The metadata sidecar is recorded under the same ASIN and, for JSON exports, has the same extension.
+		if (path.EndsWith(".metadata.json", StringComparison.OrdinalIgnoreCase)
+			|| !path.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
+			return false;
+
+		var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+		var pathDirectory = Path.GetDirectoryName(path) is string directory
+			? Path.TrimEndingDirectorySeparator(directory)
+			: string.Empty;
+		return string.Equals(pathDirectory, Path.TrimEndingDirectorySeparator(destinationDirectory), comparison);
+	}
 
 	/// <summary>
 	/// Writes <paramref name="records"/> to <paramref name="recordsPath"/> in the configured format, replacing

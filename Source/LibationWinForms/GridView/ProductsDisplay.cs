@@ -1,4 +1,4 @@
-﻿using ApplicationServices;
+using ApplicationServices;
 using AudibleUtilities;
 using DataLayer;
 using FileLiberator;

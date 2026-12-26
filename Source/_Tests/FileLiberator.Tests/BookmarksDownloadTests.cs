@@ -1,4 +1,4 @@
-﻿using ApplicationServices;
+using ApplicationServices;
 using AudibleApi.Common;
 using DataLayer;
 using LibationFileManager;
@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 
 namespace FileLiberator.Tests;
@@ -45,6 +46,7 @@ public class BookmarksDownloadTests
 	public void Cleanup()
 	{
 		Configuration.RestoreSingletonInstance();
+		ClearTemplateCache();
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, null);
 		Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
 
@@ -79,6 +81,18 @@ public class BookmarksDownloadTests
 	}
 
 	private static string? Normalize(string? path) => ((FileManager.LongPath?)path)?.Path;
+
+	/// <summary>
+	/// Templates caches the parsed folder and file templates and only refreshes them on a PropertyChanged from
+	/// the Configuration instance it first saw. Each test creates a new mock instance, so clear that cache to
+	/// make the templates configured by a test take effect.
+	/// </summary>
+	private static void ClearTemplateCache()
+	{
+		const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic;
+		foreach (var name in new[] { "_folder", "_file" })
+			typeof(LibationFileManager.Templates.Templates).GetField(name, flags)?.SetValue(null, null);
+	}
 
 	[TestMethod]
 	public void the_bookmarks_step_selects_only_titles_marked_download_pending()
@@ -284,6 +298,69 @@ public class BookmarksDownloadTests
 		StringAssert.Contains(csv, "note: second clip");
 		Assert.IsFalse(csv.Contains("first clip"));
 		Assert.AreEqual(LiberatedStatus.Liberated, libraryBook.Book.UserDefinedItem.BookmarksStatus);
+	}
+
+	[TestMethod]
+	[DataRow(Configuration.ClipBookmarkFormat.CSV)]
+	[DataRow(Configuration.ClipBookmarkFormat.Json)]
+	public async Task two_books_that_share_a_folder_and_title_each_keep_their_own_latest_bookmarks(Configuration.ClipBookmarkFormat format)
+	{
+		// With folder template <first author> and file template <title>, both books want "Same Title.<ext>".
+		var firstAsin = SeededBook(LiberatedStatus.NotLiberated, "Same Title").Book.AudibleProductId;
+		var secondAsin = SeededBook(LiberatedStatus.NotLiberated, "Same Title").Book.AudibleProductId;
+		var config = Configuration.Instance;
+		config.FolderTemplate = "<first author>";
+		config.FileTemplate = "<title>";
+		config.ClipsBookmarksFileFormat = format;
+		ClearTemplateCache();
+
+		for (int refresh = 1; refresh <= 3; refresh++)
+		{
+			await Load(firstAsin).UpdateBookmarksStatusAsync(LiberatedStatus.NotLiberated);
+			await Load(secondAsin).UpdateBookmarksStatusAsync(LiberatedStatus.NotLiberated);
+
+			var first = await RecordsStep(NewClip($"first book {refresh}")).ProcessAsync(Load(firstAsin));
+			Assert.IsTrue(first.IsSuccess);
+			var second = await RecordsStep(NewClip($"second book {refresh}")).ProcessAsync(Load(secondAsin));
+			Assert.IsTrue(second.IsSuccess);
+		}
+
+		var firstBook = Load(firstAsin);
+		var secondBook = Load(secondAsin);
+		var directory = BookmarksFile.GetDestinationDirectory(firstBook, config);
+		Assert.AreEqual(Normalize(directory), Normalize(BookmarksFile.GetDestinationDirectory(secondBook, config)));
+
+		var firstPath = BookmarksFile.GetFilePath(firstBook, directory, config);
+		var secondPath = BookmarksFile.GetFilePath(secondBook, directory, config);
+		Assert.AreNotEqual(Path.GetFileName(firstPath), Path.GetFileName(secondPath), "both books were given the same file");
+		Assert.AreEqual(2, Directory.GetFiles(directory).Length, "a refresh left extra copies: " + string.Join(", ", Directory.GetFiles(directory).Select(Path.GetFileName)));
+
+		var firstText = File.ReadAllText(firstPath);
+		StringAssert.Contains(firstText, "first book 3");
+		Assert.IsFalse(firstText.Contains("first book 2"), "an earlier refresh was not replaced");
+		Assert.IsFalse(firstText.Contains("second book"), "the second book overwrote the first book's bookmarks");
+
+		var secondText = File.ReadAllText(secondPath);
+		StringAssert.Contains(secondText, "second book 3");
+		Assert.IsFalse(secondText.Contains("second book 2"), "an earlier refresh was not replaced");
+		Assert.IsFalse(secondText.Contains("first book"), "the first book overwrote the second book's bookmarks");
+	}
+
+	[TestMethod]
+	public void a_recorded_metadata_sidecar_is_not_taken_for_the_bookmarks_export()
+	{
+		var libraryBook = SeededBook(LiberatedStatus.NotLiberated);
+		var config = Configuration.Instance;
+		config.ClipsBookmarksFileFormat = Configuration.ClipBookmarkFormat.Json;
+		var directory = Directory.CreateDirectory(Path.Combine(booksDir, "Sidecar")).FullName;
+		var metadataPath = Path.Combine(directory, "Title.metadata.json");
+		File.WriteAllText(metadataPath, "{}");
+		FilePathCache.Insert(libraryBook.Book.AudibleProductId, metadataPath);
+
+		var path = BookmarksFile.GetFilePath(libraryBook, directory, config);
+
+		Assert.AreNotEqual(Normalize(metadataPath), Normalize(path));
+		Assert.AreEqual(".json", Path.GetExtension(path));
 	}
 
 	[TestMethod]
