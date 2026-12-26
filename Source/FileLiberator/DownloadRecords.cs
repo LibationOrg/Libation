@@ -1,4 +1,4 @@
-﻿using AudibleApi;
+using AudibleApi;
 using AudibleApi.Common;
 using DataLayer;
 using Dinah.Core.ErrorHandling;

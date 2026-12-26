@@ -1,4 +1,4 @@
-﻿using ApplicationServices;
+using ApplicationServices;
 using DataLayer;
 using FileLiberator;
 using LibationFileManager;
@@ -949,13 +949,6 @@ public class ProcessQueueViewModel : ReactiveObject
 								DiskFullUserMessage.DialogCaption,
 								MessageBoxButtons.OK,
 								MessageBoxIcon.Warning);
-					}
-					else if (result == ProcessBookResult.FailedSkip)
-					{
-						// Same rule as ProcessBookViewModel.GetFailureActionAsync: a failure in a later step of
-						// an already downloaded book leaves its audio status alone.
-						if (!book.LibraryBook.Book.AudioExists)
-							await book.LibraryBook.UpdateBookStatusAsync(LiberatedStatus.Error);
 					}
 					else if (result == ProcessBookResult.LicenseDeniedPossibleOutage
 						|| result == ProcessBookResult.LicenseDeniedThrottled

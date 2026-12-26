@@ -1,4 +1,4 @@
-﻿using ApplicationServices;
+using ApplicationServices;
 using DataLayer;
 using LibationFileManager;
 using LibationUiBase.Forms;
@@ -15,6 +15,17 @@ namespace LibationUiBase.Tests;
 [DoNotParallelize]
 public class BookmarksFailureStatusTests
 {
+	/// <summary>Like on a UI thread, this is still the current context after an await.</summary>
+	private sealed class QueueSynchronizationContext : SynchronizationContext
+	{
+		public override void Post(SendOrPostCallback d, object? state)
+			=> base.Post(s =>
+			{
+				SetSynchronizationContext(this);
+				d(s);
+			}, state);
+	}
+
 	private static readonly TimeSpan Patience = TimeSpan.FromSeconds(10);
 	private string tempDir = "";
 	private string? previousDirectory;
@@ -22,7 +33,8 @@ public class BookmarksFailureStatusTests
 	[TestInitialize]
 	public void Initialize()
 	{
-		SynchronizationContext.SetSynchronizationContext(new SynchronizationContext());
+		// ProcessQueueViewModel raises property changes through the current SynchronizationContext.
+		SynchronizationContext.SetSynchronizationContext(new QueueSynchronizationContext());
 
 		tempDir = Path.Combine(Path.GetTempPath(), "LibationBookmarksFailureTests", Path.GetRandomFileName());
 		Directory.CreateDirectory(tempDir);
@@ -75,20 +87,20 @@ public class BookmarksFailureStatusTests
 	}
 
 	[TestMethod]
-	public async Task a_skipped_failure_only_marks_error_when_the_audio_is_not_downloaded()
+	public async Task a_failed_step_through_the_queue_only_marks_error_when_the_audio_is_not_downloaded()
 	{
 		SeededBook("B0FAILAUDIO", LiberatedStatus.Liberated, LiberatedStatus.NotLiberated);
 		SeededBook("B0FAILMISSING", LiberatedStatus.NotLiberated, null);
 
+		// Each row fails through ProcessOneAsync -> GetFailureActionAsync, which returns FailedSkip and is the
+		// only place that sets Error for a failed book that cannot be skipped quietly.
+		var downloaded = new ProcessBookViewModel(Load("B0FAILAUDIO"), Configuration.Instance);
+		downloaded.AddSimulateBadBookFailure();
+		var missing = new ProcessBookViewModel(Load("B0FAILMISSING"), Configuration.Instance);
+		missing.AddSimulateBadBookFailure();
+
 		var queue = new ProcessQueueViewModel { MaxConcurrentDownloads = 2, MachineCeilingOverride = 2 };
-		queue.ProcessBookHandler = book =>
-		{
-			book.Result = ProcessBookResult.FailedSkip;
-			return Task.FromResult(ProcessBookResult.FailedSkip);
-		};
-		queue.AddToQueue([
-			new ProcessBookViewModel(Load("B0FAILAUDIO"), Configuration.Instance),
-			new ProcessBookViewModel(Load("B0FAILMISSING"), Configuration.Instance)]);
+		queue.AddToQueue([downloaded, missing]);
 
 		var runner = queue.QueueRunner;
 		Assert.IsNotNull(runner);
@@ -96,8 +108,8 @@ public class BookmarksFailureStatusTests
 		await runner;
 
 		Assert.AreEqual(LiberatedStatus.Liberated, Load("B0FAILAUDIO").Book.UserDefinedItem.BookStatus,
-			"the downloaded audiobook was marked Error when the queue skipped its failed step");
+			"the downloaded audiobook was marked Error by a failed later step");
 		Assert.AreEqual(LiberatedStatus.Error, Load("B0FAILMISSING").Book.UserDefinedItem.BookStatus,
-			"an undownloaded book skipped after a failure was not marked Error as before");
+			"an undownloaded book that failed was not marked Error");
 	}
 }

@@ -1,4 +1,4 @@
-﻿using DataLayer;
+using DataLayer;
 using FileLiberator;
 using LibationFileManager;
 using LibationUiBase.Forms;
@@ -15,6 +15,17 @@ namespace LibationUiBase.Tests;
 [DoNotParallelize]
 public class QueueBookmarksOnlyTests
 {
+	/// <summary>Like on a UI thread, this is still the current context after an await.</summary>
+	private sealed class QueueSynchronizationContext : SynchronizationContext
+	{
+		public override void Post(SendOrPostCallback d, object? state)
+			=> base.Post(s =>
+			{
+				SetSynchronizationContext(this);
+				d(s);
+			}, state);
+	}
+
 	private static readonly TimeSpan Patience = TimeSpan.FromSeconds(10);
 
 	private string tempDir = "";
@@ -23,8 +34,8 @@ public class QueueBookmarksOnlyTests
 	[TestInitialize]
 	public void Initialize()
 	{
-		//ProcessQueueViewModel raises property changes through the current SynchronizationContext
-		SynchronizationContext.SetSynchronizationContext(new SynchronizationContext());
+		// ProcessQueueViewModel raises property changes through the current SynchronizationContext.
+		SynchronizationContext.SetSynchronizationContext(new QueueSynchronizationContext());
 
 		tempDir = Path.Combine(Path.GetTempPath(), "LibationQueueBookmarksOnlyTests", Path.GetRandomFileName());
 		Directory.CreateDirectory(tempDir);

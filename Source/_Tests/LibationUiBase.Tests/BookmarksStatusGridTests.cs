@@ -1,4 +1,4 @@
-﻿using ApplicationServices;
+using ApplicationServices;
 using DataLayer;
 using LibationFileManager;
 using LibationUiBase.GridView;

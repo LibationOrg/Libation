@@ -1,4 +1,4 @@
-﻿using ApplicationServices;
+using ApplicationServices;
 using AppScaffolding;
 using DataLayer;
 using Microsoft.EntityFrameworkCore;
