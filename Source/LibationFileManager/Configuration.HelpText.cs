@@ -7,6 +7,14 @@ public partial class Configuration
 {
 	private static ReadOnlyDictionary<string, string> HelpText { get; } = new Dictionary<string, string>
 	{
+		{nameof(ReplaceAccentedCharacters), """
+			Replaces common accented Latin characters in file and folder names with plain ASCII letters for book files downloaded from now on.
+
+			German umlauts use their common two-letter transliteration: ä → ae, ö → oe, ü → ue, ß → ss (and Ä → Ae, Ö → Oe, Ü → Ue).
+			Other accented Latin letters are replaced with their base letter: é → e, è → e, ñ → n, ç → c, ø → o, and so on.
+
+			This is off by default so existing file names do not change. Replacements you add in "Edit how filename characters are replaced" take precedence over these built-in transliterations, and characters without an ASCII equivalent are left unchanged.
+			"""},
 		{nameof(CombineNestedChapterTitles),"""
 			If the book has nested chapters, e.g. a chapter named
 			"Part 1" that contains chapters "Chapter 1" and

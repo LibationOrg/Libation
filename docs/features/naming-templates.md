@@ -15,6 +15,19 @@ download cannot be placed beside the audiobook it belongs to, and the grid canno
 See [Locating & Moving Books](/docs/features/locating-and-moving-books) for more details.
 :::
 
+## Accented characters and replacement characters
+
+Libation replaces characters that are not allowed in file names using the rules under **Settings → Download/Decrypt → Edit how filename characters are replaced**. Characters that are valid but unwanted (for example a colon on Linux) can be added to that table as custom replacements.
+
+For books with German umlauts or other accented Latin letters, enable **Replace accented characters with ASCII (ä→ae, ö→oe, ü→ue, ß→ss, é→e)** on the same settings page. It is off by default and only affects file and folder names generated from then on:
+
+- German umlauts and ß use their common two-letter transliteration: `ä → ae`, `ö → oe`, `ü → ue`, `ß → ss` (and `Ä → Ae`, `Ö → Oe`, `Ü → Ue`).
+- Other accented Latin letters are replaced with their unaccented base letter: `é → e`, `è → e`, `á → a`, `ñ → n`, `ç → c`, `ø → o`, `æ → ae`, `œ → oe`, and so on.
+- Replacements you add yourself in the replacement table take precedence over these built-in transliterations.
+- Characters without an ASCII equivalent (for example CJK characters) are left unchanged.
+
+The setting is exported and imported with [conversion settings](/docs/features/sharing-conversion-settings), and can also be changed from the CLI with `libationcli set-setting ReplaceAccentedCharacters=true`.
+
 ## Template Tags
 
 These are the naming template tags currently supported by Libation.

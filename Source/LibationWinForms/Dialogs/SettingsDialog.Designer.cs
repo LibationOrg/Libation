@@ -99,6 +99,7 @@ namespace LibationWinForms.Dialogs
 			inProgressSelectControl = new DirectoryOrCustomSelectControl();
 			customFileNamingGb = new System.Windows.Forms.GroupBox();
 			editCharreplacementBtn = new System.Windows.Forms.Button();
+			replaceAccentedCharsCbox = new System.Windows.Forms.CheckBox();
 			chapterFileTemplateBtn = new System.Windows.Forms.Button();
 			chapterFileTemplateTb = new System.Windows.Forms.TextBox();
 			chapterFileTemplateLbl = new System.Windows.Forms.Label();
@@ -980,6 +981,7 @@ namespace LibationWinForms.Dialogs
 			// customFileNamingGb
 			// 
 			customFileNamingGb.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			customFileNamingGb.Controls.Add(replaceAccentedCharsCbox);
 			customFileNamingGb.Controls.Add(editCharreplacementBtn);
 			customFileNamingGb.Controls.Add(chapterFileTemplateBtn);
 			customFileNamingGb.Controls.Add(chapterFileTemplateTb);
@@ -1008,6 +1010,17 @@ namespace LibationWinForms.Dialogs
 			editCharreplacementBtn.UseVisualStyleBackColor = true;
 			editCharreplacementBtn.Click += editCharreplacementBtn_Click;
 			// 
+			// replaceAccentedCharsCbox
+			//
+			replaceAccentedCharsCbox.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+			replaceAccentedCharsCbox.AutoSize = true;
+			replaceAccentedCharsCbox.Location = new System.Drawing.Point(292, 162);
+			replaceAccentedCharsCbox.Name = "replaceAccentedCharsCbox";
+			replaceAccentedCharsCbox.Size = new System.Drawing.Size(235, 19);
+			replaceAccentedCharsCbox.TabIndex = 9;
+			replaceAccentedCharsCbox.Text = "[ReplaceAccentedCharacters desc]";
+			replaceAccentedCharsCbox.UseVisualStyleBackColor = true;
+			//
 			// chapterFileTemplateBtn
 			// 
 			chapterFileTemplateBtn.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
@@ -2083,6 +2096,7 @@ namespace LibationWinForms.Dialogs
 		private System.Windows.Forms.Button chapterTitleTemplateBtn;
 		private System.Windows.Forms.TextBox chapterTitleTemplateTb;
 		private System.Windows.Forms.Button editCharreplacementBtn;
+		private System.Windows.Forms.CheckBox replaceAccentedCharsCbox;
 		private System.Windows.Forms.CheckBox mergeOpeningEndCreditsCbox;
 		private System.Windows.Forms.GroupBox audiobookFixupsGb;
 		private System.Windows.Forms.CheckBox useCoverAsFolderIconCb;
