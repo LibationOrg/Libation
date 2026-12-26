@@ -10,7 +10,7 @@ namespace DtoImporterService;
 
 public class CategoryImporter : ItemsImporterBase
 {
-	protected override IValidator Validator => new CategoryValidator();
+	protected override IValidator Validator => new ClearValidator();
 
 	private Dictionary<string, Category> CategoryCache { get; set; } = new();
 	public HashSet<DataLayer.CategoryLadder> LadderCache { get; private set; } = new();
@@ -23,18 +23,22 @@ public class CategoryImporter : ItemsImporterBase
 		loadLocal_categories();
 
 		// upsert
-		//Import item may not have no (null) categories
-		var categoryLadders = importItems
-			.Where(i => i.DtoItem.CategoryLadders is not null)
-			.SelectMany(i => i.DtoItem.CategoryLadders!)
-			.Select(cl => cl?.Ladder)
-			.Where(l => l?.Length > 0)
-			.OfType<Ladder[]>()
-			.ToList();
+		var categoryLadders = importItems.SelectMany(i => GetUsableLadders(i.DtoItem)).ToList();
 
 		var qtyNew = upsertCategories(categoryLadders);
 		return qtyNew;
 	}
+
+	/// <summary>
+	/// The item's category ladders without the categories that lack an id or a name. A ladder with none left is dropped.
+	/// </summary>
+	internal static IEnumerable<Ladder[]> GetUsableLadders(Item item)
+		=> (item.CategoryLadders ?? [])
+		.Select(cl => (cl?.Ladder ?? [])
+			.OfType<Ladder>()
+			.Where(l => !string.IsNullOrWhiteSpace(l.CategoryId) && !string.IsNullOrWhiteSpace(l.CategoryName))
+			.ToArray())
+		.Where(l => l.Length > 0);
 
 	private void loadLocal_categories()
 	{
@@ -54,10 +58,8 @@ public class CategoryImporter : ItemsImporterBase
 
 			for (var i = 0; i < ladder.Length; i++)
 			{
-				var id = ladder[i].CategoryId;
-				var name = ladder[i].CategoryName;
-				if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name))
-					continue;
+				var id = ladder[i].CategoryId!;
+				var name = ladder[i].CategoryName!;
 
 				if (!CategoryCache.TryGetValue(id, out var category))
 				{
