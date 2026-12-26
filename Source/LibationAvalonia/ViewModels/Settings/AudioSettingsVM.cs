@@ -42,6 +42,7 @@ public class AudioSettingsVM : ViewModelBase
 		SplitFilesByChapter = config.SplitFilesByChapter;
 		MinimumFileDuration = config.MinimumFileDuration;
 		MaximumFileDuration = config.MaximumFileDuration;
+		MaximumFileSize = config.MaximumFileSize;
 		MergeOpeningAndEndCredits = config.MergeOpeningAndEndCredits;
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
@@ -78,6 +79,7 @@ public class AudioSettingsVM : ViewModelBase
 		config.SplitFilesByChapter = SplitFilesByChapter;
 		config.MinimumFileDuration = MinimumFileDuration;
 		config.MaximumFileDuration = MaximumFileDuration;
+		config.MaximumFileSize = MaximumFileSize;
 		config.MergeOpeningAndEndCredits = MergeOpeningAndEndCredits;
 		config.StripAudibleBrandAudio = StripAudibleBrandAudio;
 		config.StripUnabridged = StripUnabridged;
@@ -118,6 +120,7 @@ public class AudioSettingsVM : ViewModelBase
 		SplitFilesByChapter = config.SplitFilesByChapter;
 		MinimumFileDuration = config.MinimumFileDuration;
 		MaximumFileDuration = config.MaximumFileDuration;
+		MaximumFileSize = config.MaximumFileSize;
 		MergeOpeningAndEndCredits = config.MergeOpeningAndEndCredits;
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
@@ -166,6 +169,7 @@ public class AudioSettingsVM : ViewModelBase
 	public string SplitFilesByChapterText { get; } = Configuration.GetDescription(nameof(Configuration.SplitFilesByChapter));
 	public string MinimumFileDurationText { get; } = Configuration.GetDescription(nameof(Configuration.MinimumFileDuration));
 	public string MaximumFileDurationText { get; } = Configuration.GetDescription(nameof(Configuration.MaximumFileDuration));
+	public string MaximumFileSizeText { get; } = Configuration.GetDescription(nameof(Configuration.MaximumFileSize));
 	public string MergeOpeningEndCreditsText { get; } = Configuration.GetDescription(nameof(Configuration.MergeOpeningAndEndCredits));
 	public string StripAudibleBrandingText { get; } = Configuration.GetDescription(nameof(Configuration.StripAudibleBrandAudio));
 	public string StripUnabridgedText { get; } = Configuration.GetDescription(nameof(Configuration.StripUnabridged));
@@ -200,6 +204,7 @@ public class AudioSettingsVM : ViewModelBase
 	public string DecryptToLossyTip => Configuration.GetHelpText(nameof(DecryptToLossy));
 	public string MinimumFileDurationTip => Configuration.GetHelpText(nameof(MinimumFileDuration));
 	public string MaximumFileDurationTip => Configuration.GetHelpText(nameof(MaximumFileDuration));
+	public string MaximumFileSizeTip => Configuration.GetHelpText(nameof(MaximumFileSize));
 	public bool MoveMoovToBeginning { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 
 	public bool LameDownsampleMono { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
@@ -209,6 +214,7 @@ public class AudioSettingsVM : ViewModelBase
 	public bool SplitFilesByChapter { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public int MinimumFileDuration { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public int MaximumFileDuration { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
+	public int MaximumFileSize { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public bool LameTargetBitrate { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public bool LameMatchSource { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public int LameBitrate { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }

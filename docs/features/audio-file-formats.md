@@ -55,6 +55,14 @@ If selected, Audiobooks will be downloaded and saved in the format delivered by 
 
 If selected, Libation will decode [AAC-LC](#aac-lc), [xHE-AAC](#xhe-aac), and [E-AC-3](#e-ac-3) audiobooks and re-encode them as MP3s using the MP3 encoder settings ([read about LAME MP3 encoder settings](https://lame.sourceforge.io/lame_ui_example.php)). Note that Libation cannot convert [AC-4](#ac-4) audio to MP3.
 
+### Splitting Audiobooks Into Multiple Files
+
+Enable **Split my books into multiple files by chapter** to save audiobooks as separate files, split at chapter boundaries. Three optional limits refine how the book is split; each is disabled when set to 0:
+
+- **Minimum file duration (seconds):** chapters shorter than this are merged with the following chapter.
+- **Maximum file duration (seconds):** chapters longer than this are split into equal parts whose titles end with `(Part N of M)`.
+- **Maximum file size (MB):** consecutive chapters are combined into as few files as possible so that each file is estimated to be no larger than this size. Files are only broken between chapters, so a single chapter that is larger than the limit is saved as its own file. Titles of combined chapters are joined as `first chapter title - last chapter title`. Sizes are estimated from the audio bitrate (for MP3, the configured bitrate or, in VBR quality mode, LAME's typical bitrate for the chosen quality), so actual file sizes may differ slightly.
+
 ## Audio Formats
 
 ### Traditional Mono and Stereo Formats
