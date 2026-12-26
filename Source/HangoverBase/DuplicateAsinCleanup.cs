@@ -98,6 +98,7 @@ public static class DuplicateAsinCleanup
 
 		score += bookStatusRank(udi.BookStatus) * 10;
 		score += bookStatusRank(udi.PdfStatus ?? LiberatedStatus.NotLiberated);
+		score += bookStatusRank(udi.BookmarksStatus ?? LiberatedStatus.NotLiberated);
 
 		score += book.ContentType switch
 		{
@@ -137,6 +138,10 @@ public static class DuplicateAsinCleanup
 		if (duplicateUdi.PdfStatus is LiberatedStatus duplicatePdf
 			&& bookStatusRank(duplicatePdf) > bookStatusRank(keeperUdi.PdfStatus ?? LiberatedStatus.NotLiberated))
 			keeperUdi.SetPdfStatus(duplicatePdf);
+
+		if (duplicateUdi.BookmarksStatus is LiberatedStatus duplicateBookmarks
+			&& bookStatusRank(duplicateBookmarks) > bookStatusRank(keeperUdi.BookmarksStatus ?? LiberatedStatus.NotLiberated))
+			keeperUdi.SetBookmarksStatus(duplicateBookmarks);
 
 		if (!string.IsNullOrWhiteSpace(duplicateUdi.Tags))
 		{

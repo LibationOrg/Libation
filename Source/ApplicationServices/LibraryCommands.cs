@@ -772,7 +772,7 @@ public static class LibraryCommands
 	public static event EventHandler<List<LibraryBook>>? LibrarySizeChanged;
 
 	/// <summary>
-	/// Occurs when the size of the library does not change but book(s) details do. Especially when <see cref="UserDefinedItem.Tags"/>, <see cref="UserDefinedItem.BookStatus"/>, or <see cref="UserDefinedItem.PdfStatus"/> changed values are successfully persisted.
+	/// Occurs when the size of the library does not change but book(s) details do. Especially when <see cref="UserDefinedItem.Tags"/>, <see cref="UserDefinedItem.BookStatus"/>, <see cref="UserDefinedItem.PdfStatus"/>, or <see cref="UserDefinedItem.BookmarksStatus"/> changed values are successfully persisted.
 	/// </summary>
 	public static event EventHandler<IEnumerable<LibraryBook>>? BookUserDefinedItemCommitted;
 
@@ -782,15 +782,17 @@ public static class LibraryCommands
 		string? tags = null,
 		LiberatedStatus? bookStatus = null,
 		LiberatedStatus? pdfStatus = null,
-		Rating? rating = null)
-		=> await UpdateUserDefinedItemAsync([lb], tags, bookStatus, pdfStatus, rating);
+		Rating? rating = null,
+		LiberatedStatus? bookmarksStatus = null)
+		=> await UpdateUserDefinedItemAsync([lb], tags, bookStatus, pdfStatus, rating, bookmarksStatus);
 
 	public static async Task<int> UpdateUserDefinedItemAsync(
 		this IEnumerable<LibraryBook> lb,
 		string? tags = null,
 		LiberatedStatus? bookStatus = null,
 		LiberatedStatus? pdfStatus = null,
-		Rating? rating = null)
+		Rating? rating = null,
+		LiberatedStatus? bookmarksStatus = null)
 	{
 		List<string> written = [];
 		// blank tags are expected. null tags are not
@@ -798,6 +800,7 @@ public static class LibraryCommands
 		if (bookStatus is not null) written.Add(nameof(UserDefinedItem.BookStatus));
 		if (pdfStatus is not null) written.Add(nameof(UserDefinedItem.PdfStatus));
 		if (rating is not null) written.Add(nameof(UserDefinedItem.Rating));
+		if (bookmarksStatus is not null) written.Add(nameof(UserDefinedItem.BookmarksStatus));
 
 		return await updateUserDefinedItemAsync(
 			lb,
@@ -814,6 +817,8 @@ public static class LibraryCommands
 
 				if (rating is not null)
 					udi.UpdateRating(rating.OverallRating, rating.PerformanceRating, rating.StoryRating);
+
+				udi.SetBookmarksStatus(bookmarksStatus);
 			},
 			[.. written]);
 	}
@@ -837,6 +842,11 @@ public static class LibraryCommands
 		=> await libraryBook.UpdateUserDefinedItemAsync(pdfStatus: pdfStatus);
 	public static async Task<int> UpdatePdfStatusAsync(this IEnumerable<LibraryBook> libraryBooks, LiberatedStatus pdfStatus)
 		=> await libraryBooks.UpdateUserDefinedItemAsync(pdfStatus: pdfStatus);
+
+	public static async Task<int> UpdateBookmarksStatusAsync(this LibraryBook libraryBook, LiberatedStatus bookmarksStatus)
+		=> await libraryBook.UpdateUserDefinedItemAsync(bookmarksStatus: bookmarksStatus);
+	public static async Task<int> UpdateBookmarksStatusAsync(this IEnumerable<LibraryBook> libraryBooks, LiberatedStatus bookmarksStatus)
+		=> await libraryBooks.UpdateUserDefinedItemAsync(bookmarksStatus: bookmarksStatus);
 
 	public static async Task<int> UpdateTagsAsync(this LibraryBook libraryBook, string tags)
 		=> await libraryBook.UpdateUserDefinedItemAsync(tags: tags);
@@ -923,9 +933,12 @@ public static class LibraryCommands
 	// exists here for feature predictability. It makes sense for this to be where Liberated_Status is
 	public static LiberatedStatus? Pdf_Status(Book book) => book.UserDefinedItem.PdfStatus;
 
+	// exists here for feature predictability. It makes sense for this to be where Liberated_Status is
+	public static LiberatedStatus? Bookmarks_Status(Book book) => book.UserDefinedItem.BookmarksStatus;
+
 	// below are queries, not commands. maybe I should make a LibraryQueries. except there's already one of those...
 
-	public record LibraryStats(int booksFullyBackedUp, int booksDownloadedOnly, int booksNoProgress, int booksError, int booksUnavailable, int pdfsDownloaded, int pdfsNotDownloaded, int pdfsUnavailable, IEnumerable<LibraryBook>? CountedBooks)
+	public record LibraryStats(int booksFullyBackedUp, int booksDownloadedOnly, int booksNoProgress, int booksError, int booksUnavailable, int pdfsDownloaded, int pdfsNotDownloaded, int pdfsUnavailable, int bookmarksPending, IEnumerable<LibraryBook>? CountedBooks)
 	{
 		/// <summary>
 		/// The books that were counted. Loads the library when the whole library was counted, which can fail and
@@ -933,7 +946,11 @@ public static class LibraryCommands
 		/// </summary>
 		public IEnumerable<LibraryBook> GetLibraryBooks() => CountedBooks ?? DbContexts.GetLibrary_Flat_NoTracking();
 
-		public int PendingBooks => booksNoProgress + booksDownloadedOnly;
+		/// <summary>
+		/// Books with backup work left: audio not yet finished, or a bookmarks download the user marked pending.
+		/// A book waiting for its audio is counted once there, so <see cref="bookmarksPending"/> leaves those out.
+		/// </summary>
+		public int PendingBooks => booksNoProgress + booksDownloadedOnly + bookmarksPending;
 		public bool HasPendingBooks => PendingBooks > 0;
 
 		public bool HasBookResults => 0 < (booksFullyBackedUp + booksDownloadedOnly + booksNoProgress + booksError + booksUnavailable);
@@ -949,6 +966,8 @@ public static class LibraryCommands
 
 			var sb = new StringBuilder($"BACKUPS: No progress: {booksNoProgress}  In process: {booksDownloadedOnly}  Fully backed up: {booksFullyBackedUp}");
 
+			if (bookmarksPending > 0)
+				sb.Append($"  Bookmarks pending: {bookmarksPending}");
 			if (booksError > 0)
 				sb.Append($"  Errors: {booksError}");
 			if (booksUnavailable > 0)
@@ -982,7 +1001,7 @@ public static class LibraryCommands
 			? DbContexts.GetBackupStates()
 			: libraryBooks
 				.WithoutParents()
-				.Select(lb => new LibraryBookQueries.BackupState(lb.Book.AudibleProductId, lb.AbsentFromLastScan, lb.Book.UserDefinedItem.BookStatus, Pdf_Status(lb.Book), lb.Book.HasPdf))
+				.Select(lb => new LibraryBookQueries.BackupState(lb.Book.AudibleProductId, lb.AbsentFromLastScan, lb.Book.UserDefinedItem.BookStatus, Pdf_Status(lb.Book), lb.Book.HasPdf, lb.Book.UserDefinedItem.BookmarksStatus))
 				.ToList();
 
 		var results = states
@@ -1011,6 +1030,13 @@ public static class LibraryCommands
 
 		Log.Logger.Information("PDF counts for {RequestedBy}. {@DebugInfo}", requestedBy, new { total = pdfResults.Count, pdfsDownloaded, pdfsNotDownloaded, pdfsUnavailable });
 
-		return new(booksFullyBackedUp, booksDownloadedOnly, booksNoProgress, booksError, booksUnavailable, pdfsDownloaded, pdfsNotDownloaded, pdfsUnavailable, libraryBooks);
+		// Counted apart from the audio states above, so a book waiting for its audio is not counted twice in PendingBooks.
+		var bookmarksPending = states.Count(s => !s.AbsentFromLastScan
+			&& s.BookmarksStatus is LiberatedStatus.NotLiberated
+			&& s.BookStatus is not (LiberatedStatus.NotLiberated or LiberatedStatus.PartialDownload));
+
+		Log.Logger.Information("Bookmarks counts for {RequestedBy}. {@DebugInfo}", requestedBy, new { bookmarksPending });
+
+		return new(booksFullyBackedUp, booksDownloadedOnly, booksNoProgress, booksError, booksUnavailable, pdfsDownloaded, pdfsNotDownloaded, pdfsUnavailable, bookmarksPending, libraryBooks);
 	}
 }

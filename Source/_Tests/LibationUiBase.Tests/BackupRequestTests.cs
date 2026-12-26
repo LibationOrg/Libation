@@ -112,6 +112,33 @@ public class BackupRequestTests
 		Assert.AreEqual("already downloaded: 2, absent from your last library scan: 1", request.BuildSkippedLogSummary());
 	}
 
+	[TestMethod]
+	public void a_title_needing_only_its_bookmarks_is_queueable()
+	{
+		var bookmarksOnly = MockLibraryBook
+			.CreateBook(title: "BOOKMARKSONLY", bookStatus: LiberatedStatus.Liberated)
+			.WithBookmarksStatus(LiberatedStatus.NotLiberated);
+
+		var request = BackupRequest.Create([LibraryBook("DONE", LiberatedStatus.Liberated), bookmarksOnly]);
+
+		CollectionAssert.AreEqual(new[] { bookmarksOnly.Book.AudibleProductId }, request.Queueable.Select(lb => lb.Book.AudibleProductId).ToList());
+		Assert.AreEqual(1, request.Skipped(BackupRequest.SkipReason.AlreadyDownloaded));
+	}
+
+	[TestMethod]
+	public void a_title_waiting_only_for_its_bookmarks_is_not_held_back_by_a_license_refusal()
+	{
+		// The bookmarks call needs no license, so the wait on the refused license does not apply to it.
+		var bookmarksOnly = MockLibraryBook
+			.CreateBook(title: "BOOKMARKSONLY", bookStatus: LiberatedStatus.Liberated)
+			.WithBookmarksStatus(LiberatedStatus.NotLiberated);
+
+		var request = BackupRequest.Create([bookmarksOnly], Deferring(bookmarksOnly));
+
+		CollectionAssert.AreEqual(new[] { bookmarksOnly.Book.AudibleProductId }, request.Queueable.Select(lb => lb.Book.AudibleProductId).ToList());
+		Assert.AreEqual(0, request.Deferred.Count);
+	}
+
 	private static DownloadDeferrals Deferring(
 		LibraryBook libraryBook,
 		DownloadFailureKind kind = DownloadFailureKind.LicenseDenied,

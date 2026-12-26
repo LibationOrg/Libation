@@ -21,6 +21,8 @@ public class GridContextMenu
 	public string SetNotDownloadedText => $"Mark as 'Download {Accelerator}Pending'";
 	public string SetPdfDownloadedText => "Mark PDF as 'Downloaded'";
 	public string SetPdfNotDownloadedText => "Mark PDF as 'Download Pending'";
+	public string SetBookmarksDownloadedText => "Mark Bookmarks as 'Downloaded'";
+	public string SetBookmarksNotDownloadedText => "Mark Bookmarks as 'Download Pending'";
 	public string RemoveText => $"{Accelerator}Remove from library";
 	public string RemoveFromAudibleText => $"Remove Plus {(GridEntries.Count(e => e.LibraryBook.IsAudiblePlus) == 1 ? "Book" : "Books")} from Audible Library";
 	public string LocateFileText => $"{Accelerator}Locate file...";
@@ -54,6 +56,14 @@ public class GridContextMenu
 	public bool SetPdfDownloadedEnabled => PdfItems.Any(udi => udi.PdfStatus != LiberatedStatus.Liberated);
 	public bool SetPdfNotDownloadedEnabled => PdfItems.Any(udi => udi.PdfStatus != LiberatedStatus.NotLiberated);
 
+	/// <summary>
+	/// Unlike a PDF, which only some titles have, any book can have bookmarks, so these are offered for every
+	/// selection. A title whose bookmarks have never been recorded counts as neither downloaded nor pending, so
+	/// it can be marked either way.
+	/// </summary>
+	public bool SetBookmarksDownloadedEnabled => LibraryBookEntries.Any(ge => ge.Book?.UserDefinedItem.BookmarksStatus != LiberatedStatus.Liberated);
+	public bool SetBookmarksNotDownloadedEnabled => LibraryBookEntries.Any(ge => ge.Book?.UserDefinedItem.BookmarksStatus != LiberatedStatus.NotLiberated);
+
 	private IEnumerable<UserDefinedItem> PdfItems
 		=> LibraryBookEntries.Select(ge => ge.Book?.UserDefinedItem).OfType<UserDefinedItem>().Where(udi => udi.Book.HasPdf);
 	public bool ConvertToMp3Enabled => LibraryBookEntries.Any(ge => ge.Book?.UserDefinedItem.BookStatus is LiberatedStatus.Liberated);
@@ -62,7 +72,7 @@ public class GridContextMenu
 	/// clicking then explains which settings are missing instead of leaving no way to discover the feature.
 	/// </summary>
 	public bool UploadToAudiobookshelfEnabled => LibraryBookEntries.Any(ge => ge.Book?.UserDefinedItem.BookStatus is LiberatedStatus.Liberated);
-	public bool DownloadBookEnabled => LibraryBookEntries.Any(ge => ge.LibraryBook.NeedsBookDownload || ge.LibraryBook.NeedsPdfDownload);
+	public bool DownloadBookEnabled => LibraryBookEntries.Any(ge => ge.LibraryBook.NeedsBookDownload || ge.LibraryBook.NeedsPdfDownload || ge.LibraryBook.NeedsBookmarksDownload);
 	public bool DownloadAsChaptersEnabled => LibraryBookEntries.Any(ge => ge.Book?.UserDefinedItem.BookStatus is not LiberatedStatus.Error);
 	public bool ReDownloadEnabled => LibraryBookEntries.Any(ge => ge.Book?.UserDefinedItem.BookStatus is LiberatedStatus.Liberated);
 	public bool RemoveFromAudibleEnabled => LibraryBookEntries.Any(ge => ge.LibraryBook.IsAudiblePlus);
@@ -106,6 +116,16 @@ public class GridContextMenu
 	{
 		return LibraryBookEntries.Select(e => e.LibraryBook).ToArray()
 			.UpdatePdfStatusAsync(pdfStatus);
+	}
+
+	public Task SetBookmarksDownloaded() => setBookmarksStatus(LiberatedStatus.Liberated);
+
+	public Task SetBookmarksNotDownloaded() => setBookmarksStatus(LiberatedStatus.NotLiberated);
+
+	private Task setBookmarksStatus(LiberatedStatus bookmarksStatus)
+	{
+		return LibraryBookEntries.Select(e => e.LibraryBook).ToArray()
+			.UpdateBookmarksStatusAsync(bookmarksStatus);
 	}
 
 	public Task<int> RemoveAsync()

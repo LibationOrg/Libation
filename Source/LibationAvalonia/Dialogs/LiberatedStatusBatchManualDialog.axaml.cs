@@ -33,10 +33,15 @@ public partial class LiberatedStatusBatchManualDialog : DialogWindow
 		new liberatedComboBoxItem { Status = LiberatedStatus.NotLiberated, Text = "Download Pending" },
 	];
 
-	public LiberatedStatusBatchManualDialog(bool isPdf) : this()
+	public LiberatedStatusBatchManualDialog(bool isPdf, bool isBookmarks = false) : this()
 	{
 		if (isPdf)
 			Title = Title?.Replace("book", "PDF");
+		else if (isBookmarks)
+		{
+			Title = "Liberated status: Whether the bookmarks have been downloaded";
+			StatusLabel.Text = "Bookmarks";
+		}
 	}
 
 	public LiberatedStatusBatchManualDialog()

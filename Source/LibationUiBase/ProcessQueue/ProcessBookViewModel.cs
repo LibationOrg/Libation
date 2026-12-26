@@ -128,6 +128,10 @@ public class ProcessBookViewModel : ReactiveObject
 	/// <summary> A series of Processable actions to perform on this book </summary>
 	protected Queue<Func<Processable>> Processes { get; } = new();
 
+	/// <summary>The step types queued for this book, in the order they will run. For tests.</summary>
+	internal IReadOnlyList<Type> StepTypes => _stepTypes;
+	private readonly List<Type> _stepTypes = new();
+
 	public ProcessBookViewModel(LibraryBook libraryBook, Configuration configuration, BadBookSessionContext? badBookSession = null)
 	{
 		LibraryBook = libraryBook;
@@ -398,6 +402,7 @@ public class ProcessBookViewModel : ReactiveObject
 	}
 
 	public ProcessBookViewModel AddDownloadPdf() => AddProcessable<DownloadPdf>();
+	public ProcessBookViewModel AddDownloadRecords() => AddProcessable<DownloadRecords>();
 	public ProcessBookViewModel AddDownloadDecryptBook()
 	{
 		IncludesBookDownload = true;
@@ -409,6 +414,7 @@ public class ProcessBookViewModel : ReactiveObject
 
 	private ProcessBookViewModel AddProcessable<T>() where T : Processable, IProcessable<T>
 	{
+		_stepTypes.Add(typeof(T));
 		Processes.Enqueue(() =>
 		{
 			var processable = T.Create(Configuration);
@@ -558,7 +564,12 @@ public class ProcessBookViewModel : ReactiveObject
 
 		if (dialogResult == SkipResult)
 		{
-			await libraryBook.UpdateBookStatusAsync(LiberatedStatus.Error);
+			// Only a book whose audio is not on disk is written off with Error. A failed later step on a
+			// downloaded book (its PDF or bookmarks) must not turn a good audiobook into an error row, which
+			// disables its stoplight, Convert to Mp3 and Upload - and with auto-download on, the Error status
+			// triggers a recount that finds the same pending step and queues the book again, forever.
+			if (!libraryBook.Book.AudioExists)
+				await libraryBook.UpdateBookStatusAsync(LiberatedStatus.Error);
 			LogInfo($"Error. Skip: [{libraryBook.Book.AudibleProductId}] {libraryBook.Book.TitleWithSubtitle}");
 		}
 

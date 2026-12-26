@@ -1,6 +1,7 @@
 ﻿using AudibleApi.Common;
 using ClosedXML.Excel;
 using DataLayer;
+using LibationFileManager;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -11,6 +12,36 @@ namespace ApplicationServices;
 
 public static class RecordExporter
 {
+	/// <summary>
+	/// Writes the records in the format set in <paramref name="format"/>. Used everywhere a book's
+	/// clips/bookmarks file is written, so the automatic download and the View Bookmarks/Clips dialog agree
+	/// on what each format contains.
+	/// </summary>
+	/// <returns>False when there are no records; in that case no file is created.</returns>
+	public static bool Export(string saveFilePath, LibraryBook libraryBook, Configuration.ClipBookmarkFormat format, IEnumerable<IRecord> records)
+	{
+		var recordList = records.ToList();
+		if (recordList.Count == 0)
+			return false;
+
+		switch (format)
+		{
+			case Configuration.ClipBookmarkFormat.CSV:
+				ToCsv(saveFilePath, recordList);
+				break;
+			case Configuration.ClipBookmarkFormat.Xlsx:
+				ToXlsx(saveFilePath, recordList);
+				break;
+			case Configuration.ClipBookmarkFormat.Json:
+				ToJson(saveFilePath, libraryBook, recordList);
+				break;
+			default:
+				throw new NotSupportedException($"Unsupported record export format: {format}");
+		}
+
+		return true;
+	}
+
 	public static void ToXlsx(string saveFilePath, IEnumerable<IRecord> records)
 	{
 		if (!records.Any())

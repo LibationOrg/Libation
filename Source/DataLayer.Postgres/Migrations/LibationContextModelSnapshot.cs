@@ -424,6 +424,9 @@ namespace DataLayer.Postgres.Migrations
                             b1.Property<int>("BookStatus")
                                 .HasColumnType("integer");
 
+                            b1.Property<int?>("BookmarksStatus")
+                                .HasColumnType("integer");
+
                             b1.Property<bool>("IsFinished")
                                 .HasColumnType("boolean");
 

@@ -395,11 +395,11 @@ public class ProcessQueueViewModel : ReactiveObject
 				AddDownloadDecrypt([item], config);
 				return true;
 			}
-			if (item.NeedsPdfDownload)
+			if (item.NeedsPdfDownload || item.NeedsBookmarksDownload)
 			{
 				RemoveCompleted(item);
-				Serilog.Log.Logger.Information("Begin single pdf backup of {libraryBook}", item);
-				AddDownloadPdf([item], config);
+				Serilog.Log.Logger.Information("Begin single pdf/bookmarks backup of {libraryBook}", item);
+				AddDownloadExtras([item], config);
 				return true;
 			}
 
@@ -560,19 +560,67 @@ public class ProcessQueueViewModel : ReactiveObject
 			=> new ProcessBookViewModel(entry, config, _badBookSession).AddDownloadPdf();
 	}
 
+	/// <summary>
+	/// Queues the pieces of a single title that are left to fetch once its audio is already downloaded: its PDF,
+	/// its bookmarks, or both.
+	/// </summary>
+	private void AddDownloadExtras(IList<LibraryBook> entries, Configuration config)
+		=> RunOnQueueUiThread(() => addDownloadExtrasCore(entries, config));
+
+	private void addDownloadExtrasCore(IList<LibraryBook> entries, Configuration config)
+	{
+		var procs = entries.Where(e => !IsBookInQueue(e)).Select(Create).ToArray();
+		Serilog.Log.Logger.Information("Queueing {count} books for pdf/bookmarks download", procs.Length);
+		AddToQueue(procs);
+
+		ProcessBookViewModel Create(LibraryBook entry)
+			=> addExtrasSteps(new ProcessBookViewModel(entry, config, _badBookSession), entry);
+	}
+
+	/// <summary>
+	/// Queues the supplement steps a title that needs no audio download is missing. Bookmarks come before the
+	/// PDF because the queue stops at the first failed step: a PDF that keeps failing must not keep the
+	/// bookmarks from being fetched.
+	/// </summary>
+	private static ProcessBookViewModel addExtrasSteps(ProcessBookViewModel book, LibraryBook entry)
+	{
+		if (entry.NeedsBookmarksDownload)
+			book.AddDownloadRecords();
+		if (entry.NeedsPdfDownload)
+			book.AddDownloadPdf();
+		return book;
+	}
+
 	private void AddDownloadDecrypt(IList<LibraryBook> entries, Configuration config)
 		=> RunOnQueueUiThread(() => addDownloadDecryptCore(entries, config));
 
 	private void addDownloadDecryptCore(IList<LibraryBook> entries, Configuration config)
 	{
 		var procs = entries.Where(e => !IsBookInQueue(e)).Select(Create).ToArray();
-		Serilog.Log.Logger.Information("Queueing {count} books for download/decrypt", procs.Length);
+		var downloadCount = procs.Count(p => p.IncludesBookDownload);
+		var extrasCount = procs.Length - downloadCount;
+		if (downloadCount > 0 || extrasCount == 0)
+			Serilog.Log.Logger.Information("Queueing {count} books for download/decrypt", downloadCount);
+		if (extrasCount > 0)
+			Serilog.Log.Logger.Information("Queueing {count} books for pdf/bookmarks download", extrasCount);
 		if (procs.Length < entries.Count)
 			Serilog.Log.Logger.Information("{count} of the requested books are already in the queue and were not added again", entries.Count - procs.Length);
 		AddToQueue(procs);
 
 		ProcessBookViewModel Create(LibraryBook entry)
-			=> new ProcessBookViewModel(entry, config, _badBookSession).AddDownloadDecryptBook().AddDownloadPdf().AddUploadToAudiobookshelf();
+		{
+			var book = new ProcessBookViewModel(entry, config, _badBookSession);
+			// A title already downloaded whose bookmarks or PDF are pending gets only those extra steps. An
+			// audiobook download would burn a daily download allowance and drag an Audiobookshelf upload in
+			// for a title that has nothing to download.
+			if (!entry.NeedsBookDownload)
+				return addExtrasSteps(book, entry);
+
+			book.AddDownloadDecryptBook();
+			addExtrasSteps(book, entry);
+			book.AddUploadToAudiobookshelf();
+			return book;
+		}
 	}
 
 	private void AddConvertMp3(IList<LibraryBook> entries, Configuration config)
@@ -901,10 +949,6 @@ public class ProcessQueueViewModel : ReactiveObject
 								DiskFullUserMessage.DialogCaption,
 								MessageBoxButtons.OK,
 								MessageBoxIcon.Warning);
-					}
-					else if (result == ProcessBookResult.FailedSkip)
-					{
-						await book.LibraryBook.UpdateBookStatusAsync(LiberatedStatus.Error);
 					}
 					else if (result == ProcessBookResult.LicenseDeniedPossibleOutage
 						|| result == ProcessBookResult.LicenseDeniedThrottled

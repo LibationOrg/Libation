@@ -187,6 +187,25 @@ public partial class ProductsDisplay : UserControl
 		}
 
 		#endregion
+		#region Set bookmarks status, without touching the audiobook
+
+		var setBookmarksDownloadMenuItem = new ToolStripMenuItem()
+		{
+			Text = ctx.SetBookmarksDownloadedText,
+			Enabled = ctx.SetBookmarksDownloadedEnabled
+		};
+		setBookmarksDownloadMenuItem.Click += async (_, _) => await RunLibraryOperationAsync(ctx.SetBookmarksDownloaded, "Could not update download status.");
+		ctxMenu.Items.Add(setBookmarksDownloadMenuItem);
+
+		var setBookmarksNotDownloadMenuItem = new ToolStripMenuItem()
+		{
+			Text = ctx.SetBookmarksNotDownloadedText,
+			Enabled = ctx.SetBookmarksNotDownloadedEnabled
+		};
+		setBookmarksNotDownloadMenuItem.Click += async (_, _) => await RunLibraryOperationAsync(ctx.SetBookmarksNotDownloaded, "Could not update download status.");
+		ctxMenu.Items.Add(setBookmarksNotDownloadMenuItem);
+
+		#endregion
 		#region Locate file (Single book only)
 
 		if (entries.Length == 1 && entries[0] is LibraryBookEntry entry)
@@ -497,8 +516,7 @@ public partial class ProductsDisplay : UserControl
 
 	private void productsGrid_LiberateClicked(LibraryBookEntry liveGridEntry)
 	{
-		if (liveGridEntry.LibraryBook.Book.UserDefinedItem.BookStatus is not LiberatedStatus.Error
-			&& liveGridEntry.Liberate?.IsUnavailable is false)
+		if (liveGridEntry.Liberate?.IsLiberateEnabled is true)
 			LiberateClicked?.Invoke(this, [liveGridEntry.LibraryBook], Configuration.Instance);
 	}
 
