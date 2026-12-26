@@ -152,6 +152,11 @@ public partial class Configuration
 			confirm, so they will be downloaded again the
 			next time you liberate your library.
 
+			If you moved files to another folder, run
+			Import > Locate Audiobooks on that folder first:
+			a book whose recorded file path exists counts as
+			found.
+
 			Books in the trash and books with an Error
 			status are not changed. If the Books folder is
 			missing, offline or has no audio files, or the

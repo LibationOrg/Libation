@@ -12,7 +12,8 @@ public static class LocalLibraryVerificationUi
 
 	/// <summary>
 	/// Question shown before anything is changed, the way BulkSetDownloadStatus asks. Tells the user how many
-	/// books are missing out of how many are marked Downloaded.
+	/// books are missing out of how many are marked Downloaded, and points to Locate Audiobooks in case the files
+	/// were moved.
 	/// </summary>
 	public static string GetConfirmation(LocalLibraryVerificationResult result)
 	{
@@ -30,7 +31,8 @@ public static class LocalLibraryVerificationUi
 		};
 
 		return string.Join("\r\n", lines)
-			+ $"\r\n\r\n{question} Books marked 'Downloaded' manually are included when Libation can't find their file.";
+			+ $"\r\n\r\n{question} If you moved files to another folder, choose No and run Import > Locate Audiobooks on the new folder first. "
+			+ "Books marked 'Downloaded' manually are included when Libation can't find their file.";
 	}
 
 	/// <summary>Shown when the check could not run, found nothing missing, or after the missing files were reset.</summary>
