@@ -15,7 +15,7 @@ Only settings that affect how audiobook files are named and produced:
 - Naming templates: folder template, file template, chapter file template, chapter title template
 - Replacement characters
 - Audio download quality and codec/quality options: download quality, xHE-AAC request, Widevine audio, maximum sample rate, LAME bitrate/quality/encoder settings
-- Conversion and fix-up options: decrypt to lossy, split by chapter, minimum and maximum file duration, merge opening/end credits, strip unabridged/branding audio, use the full book description as the Comment tag, move the MP4 moov atom, cue sheets, metadata sidecar files, cover art, combined nested chapter titles, clip/bookmark downloads and format
+- Conversion and fix-up options: decrypt to lossy, split by chapter, minimum and maximum file duration, maximum file size, merge opening/end credits, strip unabridged/branding audio, use the full book description as the Comment tag, move the MP4 moov atom, cue sheets, metadata sidecar files, cover art, combined nested chapter titles, clip/bookmark downloads and format
 - File timestamps (created/modified) and cover-as-folder-icon
 
 `Request_xHE_AAC` and `UseWidevine` are included because they select the audio codec/quality. Widevine support depends on the target machine and Audible account: Libation falls back to ADRM when a compatible CDM is unavailable, and the settings dialog may still ask to re-register an account. No account names, device registrations or credentials are exported.

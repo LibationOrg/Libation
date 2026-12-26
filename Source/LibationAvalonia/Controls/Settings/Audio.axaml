@@ -162,7 +162,7 @@
 					<Grid
 						Margin="0,0,0,5"
 						Grid.ColumnDefinitions="Auto,Auto"
-						Grid.RowDefinitions="Auto,Auto,Auto">
+						Grid.RowDefinitions="Auto,Auto,Auto,Auto">
 
 						<CheckBox Margin="0" Grid.ColumnSpan="2" IsChecked="{Binding SplitFilesByChapter, Mode=TwoWay}">
 							<TextBlock Grid.ColumnSpan="2" Text="{Binding SplitFilesByChapterText}" />
@@ -199,6 +199,22 @@
 							ParsingNumberStyle="Integer"
 							IsEnabled="{Binding SplitFilesByChapter}"
 							Value="{Binding MaximumFileDuration, Mode=TwoWay}"/>
+
+						<TextBlock Grid.Row="3" Margin="15,0" VerticalAlignment="Center" ToolTip.Tip="{Binding MaximumFileSizeTip}" Text="{Binding MaximumFileSizeText}" />
+
+						<NumericUpDown
+							Classes="SmallNumericUpDown"
+							Grid.Column="1"
+							Grid.Row="3"
+							ToolTip.Tip="{Binding MaximumFileSizeTip}"
+							MinWidth="100"
+							Minimum="0"
+							Maximum="102400"
+							Increment="1"
+							FormatString="N0"
+							ParsingNumberStyle="Integer"
+							IsEnabled="{Binding SplitFilesByChapter}"
+							Value="{Binding MaximumFileSize, Mode=TwoWay}"/>
 					</Grid>
 
 					<CheckBox

@@ -22,6 +22,7 @@ partial class SettingsDialog
 		this.splitFilesByChapterCbox.Text = desc(nameof(config.SplitFilesByChapter));
 		this.minFileDurationLbl.Text = desc(nameof(config.MinimumFileDuration));
 		this.maxFileDurationLbl.Text = desc(nameof(config.MaximumFileDuration));
+		this.maxFileSizeLbl.Text = desc(nameof(config.MaximumFileSize));
 		this.mergeOpeningEndCreditsCbox.Text = desc(nameof(config.MergeOpeningAndEndCredits));
 		this.stripAudibleBrandingCbox.Text = desc(nameof(config.StripAudibleBrandAudio));
 		this.stripUnabridgedCbox.Text = desc(nameof(config.StripUnabridged));
@@ -46,6 +47,8 @@ partial class SettingsDialog
 		toolTip.SetToolTip(minFileDurationNud, Configuration.GetHelpText(nameof(config.MinimumFileDuration)));
 		toolTip.SetToolTip(maxFileDurationLbl, Configuration.GetHelpText(nameof(config.MaximumFileDuration)));
 		toolTip.SetToolTip(maxFileDurationNud, Configuration.GetHelpText(nameof(config.MaximumFileDuration)));
+		toolTip.SetToolTip(maxFileSizeLbl, Configuration.GetHelpText(nameof(config.MaximumFileSize)));
+		toolTip.SetToolTip(maxFileSizeNud, Configuration.GetHelpText(nameof(config.MaximumFileSize)));
 
 		fileDownloadQualityCb.Items.AddRange(
 			[
@@ -91,6 +94,7 @@ partial class SettingsDialog
 		splitFilesByChapterCbox.Checked = config.SplitFilesByChapter;
 		minFileDurationNud.Value = config.MinimumFileDuration;
 		maxFileDurationNud.Value = config.MaximumFileDuration;
+		maxFileSizeNud.Value = Math.Clamp(config.MaximumFileSize, (int)maxFileSizeNud.Minimum, (int)maxFileSizeNud.Maximum);
 		mergeOpeningEndCreditsCbox.Checked = config.MergeOpeningAndEndCredits;
 		stripUnabridgedCbox.Checked = config.StripUnabridged;
 		stripAudibleBrandingCbox.Checked = config.StripAudibleBrandAudio;
@@ -141,6 +145,7 @@ partial class SettingsDialog
 		splitFilesByChapterCbox.Checked = config.SplitFilesByChapter;
 		minFileDurationNud.Value = Math.Clamp(config.MinimumFileDuration, (int)minFileDurationNud.Minimum, (int)minFileDurationNud.Maximum);
 		maxFileDurationNud.Value = Math.Clamp(config.MaximumFileDuration, (int)maxFileDurationNud.Minimum, (int)maxFileDurationNud.Maximum);
+		maxFileSizeNud.Value = Math.Clamp(config.MaximumFileSize, (int)maxFileSizeNud.Minimum, (int)maxFileSizeNud.Maximum);
 		mergeOpeningEndCreditsCbox.Checked = config.MergeOpeningAndEndCredits;
 		stripUnabridgedCbox.Checked = config.StripUnabridged;
 		stripAudibleBrandingCbox.Checked = config.StripAudibleBrandAudio;
@@ -187,6 +192,7 @@ partial class SettingsDialog
 		config.SplitFilesByChapter = splitFilesByChapterCbox.Checked;
 		config.MinimumFileDuration = (int)minFileDurationNud.Value;
 		config.MaximumFileDuration = (int)maxFileDurationNud.Value;
+		config.MaximumFileSize = (int)maxFileSizeNud.Value;
 		config.MergeOpeningAndEndCredits = mergeOpeningEndCreditsCbox.Checked;
 		config.StripUnabridged = stripUnabridgedCbox.Checked;
 		config.StripAudibleBrandAudio = stripAudibleBrandingCbox.Checked;
@@ -223,7 +229,7 @@ partial class SettingsDialog
 
 	private void splitFilesByChapterCbox_CheckedChanged(object sender, EventArgs e)
 	{
-		chapterTitleTemplateGb.Enabled = minFileDurationNud.Enabled = minFileDurationLbl.Enabled = maxFileDurationNud.Enabled = maxFileDurationLbl.Enabled = splitFilesByChapterCbox.Checked;
+		chapterTitleTemplateGb.Enabled = minFileDurationNud.Enabled = minFileDurationLbl.Enabled = maxFileDurationNud.Enabled = maxFileDurationLbl.Enabled = maxFileSizeNud.Enabled = maxFileSizeLbl.Enabled = splitFilesByChapterCbox.Checked;
 	}
 
 	private void chapterTitleTemplateBtn_Click(object sender, EventArgs e)

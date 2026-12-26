@@ -106,6 +106,20 @@ public partial class Configuration
 			"(Part N of M)".
 			Set to 0 to disable.
 			""" },
+		{nameof(MaximumFileSize), """
+			When splitting files by chapter, consecutive chapters
+			are combined into as few files as possible so that
+			each file is no larger than this size (in MB).
+			Files are only split between chapters: a single
+			chapter larger than this limit is saved as its own
+			file. If a maximum file duration is also set, combined
+			files also stay within that duration.
+			Titles of combined chapters are joined as
+			"first chapter title - last chapter title".
+			File sizes are estimated from the audio bitrate, so
+			actual file sizes may differ slightly.
+			Set to 0 to save one file per chapter.
+			""" },
 		{nameof(SpatialAudioCodec), """
 			The Dolby Digital Plus (E-AC-3) codec is more widely
 			supported than the AC-4 codec, but E-AC-3 files are
