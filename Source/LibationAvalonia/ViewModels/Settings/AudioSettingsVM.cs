@@ -43,6 +43,7 @@ public class AudioSettingsVM : ViewModelBase
 		SplitFilesByChapter = config.SplitFilesByChapter;
 		MinimumFileDuration = config.MinimumFileDuration;
 		MaximumFileDuration = config.MaximumFileDuration;
+		MaximumFileSize = config.MaximumFileSize;
 		MergeOpeningAndEndCredits = config.MergeOpeningAndEndCredits;
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
@@ -79,6 +80,7 @@ public class AudioSettingsVM : ViewModelBase
 		config.SplitFilesByChapter = SplitFilesByChapter;
 		config.MinimumFileDuration = MinimumFileDuration;
 		config.MaximumFileDuration = MaximumFileDuration;
+		config.MaximumFileSize = MaximumFileSize;
 		config.MergeOpeningAndEndCredits = MergeOpeningAndEndCredits;
 		config.StripAudibleBrandAudio = StripAudibleBrandAudio;
 		config.StripUnabridged = StripUnabridged;
@@ -119,6 +121,7 @@ public class AudioSettingsVM : ViewModelBase
 		SplitFilesByChapter = config.SplitFilesByChapter;
 		MinimumFileDuration = config.MinimumFileDuration;
 		MaximumFileDuration = config.MaximumFileDuration;
+		MaximumFileSize = config.MaximumFileSize;
 		MergeOpeningAndEndCredits = config.MergeOpeningAndEndCredits;
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
@@ -162,11 +165,12 @@ public class AudioSettingsVM : ViewModelBase
 	public string CombineNestedChapterTitlesTip => Configuration.GetHelpText(nameof(CombineNestedChapterTitles));
 	public string AllowLibationFixupText { get; } = SettingsText.Label(nameof(Configuration.AllowLibationFixup));
 	public string AllowLibationFixupTip => Configuration.GetHelpText(nameof(AllowLibationFixup));
-	public string DownloadCoverArtText { get; } = SettingsText.Label(nameof(Configuration.DownloadCoverArt));
+public string DownloadCoverArtText { get; } = SettingsText.Label(nameof(Configuration.DownloadCoverArt));
 	public string RetainAaxFileText { get; } = SettingsText.Label(nameof(Configuration.RetainAaxFile));
 	public string SplitFilesByChapterText { get; } = SettingsText.Label(nameof(Configuration.SplitFilesByChapter));
 	public string MinimumFileDurationText { get; } = SettingsText.Label(nameof(Configuration.MinimumFileDuration));
 	public string MaximumFileDurationText { get; } = SettingsText.Label(nameof(Configuration.MaximumFileDuration));
+	public string MaximumFileSizeText { get; } = SettingsText.Label(nameof(Configuration.MaximumFileSize));
 	public string MergeOpeningEndCreditsText { get; } = SettingsText.Label(nameof(Configuration.MergeOpeningAndEndCredits));
 	public string StripAudibleBrandingText { get; } = SettingsText.Label(nameof(Configuration.StripAudibleBrandAudio));
 	public string StripUnabridgedText { get; } = SettingsText.Label(nameof(Configuration.StripUnabridged));
@@ -201,6 +205,7 @@ public class AudioSettingsVM : ViewModelBase
 	public string DecryptToLossyTip => Configuration.GetHelpText(nameof(DecryptToLossy));
 	public string MinimumFileDurationTip => Configuration.GetHelpText(nameof(MinimumFileDuration));
 	public string MaximumFileDurationTip => Configuration.GetHelpText(nameof(MaximumFileDuration));
+	public string MaximumFileSizeTip => Configuration.GetHelpText(nameof(MaximumFileSize));
 	public bool MoveMoovToBeginning { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 
 	public bool LameDownsampleMono { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
@@ -210,6 +215,7 @@ public class AudioSettingsVM : ViewModelBase
 	public bool SplitFilesByChapter { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public int MinimumFileDuration { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public int MaximumFileDuration { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
+	public int MaximumFileSize { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public bool LameTargetBitrate { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public bool LameMatchSource { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }
 	public int LameBitrate { get => field; set { this.RaiseAndSetIfChanged(ref field, value); } }

@@ -554,6 +554,52 @@ public partial class DownloadOptions
 		return split;
 	}
 
+	/// <summary>
+	/// Combines consecutive chapters into the fewest files whose estimated encoded size fits in
+	/// <paramref name="maxFileSizeBytes"/>. Files are only broken between chapters: a single chapter that is larger
+	/// than the limit is kept in its own file. If <paramref name="maxDuration"/> is set, combined files also stay
+	/// within that duration. Titles of combined chapters are joined as "first title - last title".
+	/// </summary>
+	internal static Mpeg4Lib.ChapterInfo splitChaptersBySize(Mpeg4Lib.ChapterInfo chapters, TimeSpan? maxDuration, int bitrateBps, long maxFileSizeBytes)
+	{
+		var split = new Mpeg4Lib.ChapterInfo(chapters.StartOffset);
+
+		string? firstTitle = null;
+		string? lastTitle = null;
+		var groupCount = 0;
+		var groupDuration = TimeSpan.Zero;
+
+		void AddGroup()
+		{
+			var title = groupCount == 1 ? firstTitle! : $"{firstTitle} - {lastTitle}";
+			split.AddChapter(title, groupDuration);
+			firstTitle = null;
+			lastTitle = null;
+			groupCount = 0;
+			groupDuration = TimeSpan.Zero;
+		}
+
+		foreach (var chapter in chapters)
+		{
+			if (groupCount > 0 && !Fits(groupDuration + chapter.Duration))
+				AddGroup();
+
+			firstTitle ??= chapter.Title;
+			lastTitle = chapter.Title;
+			groupCount++;
+			groupDuration += chapter.Duration;
+		}
+
+		if (groupCount > 0)
+			AddGroup();
+
+		return split;
+
+		bool Fits(TimeSpan duration)
+			=> (maxDuration is not TimeSpan max || duration <= max)
+			&& (decimal)duration.Ticks * bitrateBps <= (decimal)maxFileSizeBytes * 8 * TimeSpan.TicksPerSecond;
+	}
+
 	public static void stripBranding(List<Chapter> chapters, long introMs, long outroMs)
 	{
 		chapters[0].LengthMs -= introMs;

@@ -35,6 +35,9 @@ public static class ConversionSettingsTransfer
 	private const int MinMaximumFileDuration = 0;
 	/// <summary>Both settings UIs cap the maximum chapter duration at 7200 seconds.</summary>
 	private const int MaxMaximumFileDuration = 7200;
+	private const int MinMaximumFileSize = 0;
+	/// <summary>Both settings UIs cap the maximum file size at 102400 MB (100 GB).</summary>
+	private const int MaxMaximumFileSize = 102400;
 	private const int MinLameBitrate = 16;
 	private const int MaxLameBitrate = 320;
 	private const int MinLameVBRQuality = 0;
@@ -188,6 +191,10 @@ public static class ConversionSettingsTransfer
 			config => Math.Clamp(config.MaximumFileDuration, MinMaximumFileDuration, MaxMaximumFileDuration),
 			(config, value) => config.MaximumFileDuration = value,
 			MinMaximumFileDuration, MaxMaximumFileDuration),
+		DefineInt(nameof(Configuration.MaximumFileSize),
+			config => Math.Clamp(config.MaximumFileSize, MinMaximumFileSize, MaxMaximumFileSize),
+			(config, value) => config.MaximumFileSize = value,
+			MinMaximumFileSize, MaxMaximumFileSize),
 		DefineBool(nameof(Configuration.MergeOpeningAndEndCredits),
 			config => config.MergeOpeningAndEndCredits, (config, value) => config.MergeOpeningAndEndCredits = value),
 		DefineBool(nameof(Configuration.StripUnabridged),
