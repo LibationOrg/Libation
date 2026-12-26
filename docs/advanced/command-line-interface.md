@@ -407,6 +407,12 @@ be defined in the `Settings.json`. The example below contains the `HiFi_NTFS`
 replacements that allow for high fidelity filenames when targeting an NTFS file
 system.
 
+To transliterate accented Latin characters (for example German `ä → ae`, `ö → oe`,
+`ü → ue`, `ß → ss`, `é → e`) without editing the replacement table, enable the
+optional setting: `libationcli set-setting ReplaceAccentedCharacters=true`.
+It is off by default and only affects file and folder names generated afterwards;
+custom entries in `ReplacementCharacters` take precedence over it.
+
 ::: details Example NTFS ReplacementCharacters
 ```json
   "ReplacementCharacters": {

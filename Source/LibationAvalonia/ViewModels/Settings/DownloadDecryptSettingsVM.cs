@@ -29,6 +29,7 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 		InProgressDirectory = config.InProgress;
 		UseCoverAsFolderIcon = config.UseCoverAsFolderIcon;
 		SaveMetadataToFile = config.SaveMetadataToFile;
+		ReplaceAccentedCharacters = config.ReplaceAccentedCharacters;
 
 		_dailyDownloadLimit = DailyDownloadLimitScopes.SingleOrDefault(s => s.Value == config.DailyDownloadLimit) ?? DailyDownloadLimitScopes[0];
 		_dailyDownloadLimitQuantity = config.DailyDownloadLimitQuantity;
@@ -60,6 +61,7 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 
 		config.UseCoverAsFolderIcon = UseCoverAsFolderIcon;
 		config.SaveMetadataToFile = SaveMetadataToFile;
+		config.ReplaceAccentedCharacters = ReplaceAccentedCharacters;
 
 		config.DailyDownloadLimit = DailyDownloadLimit?.Value ?? config.DailyDownloadLimit;
 		config.DailyDownloadLimitQuantity = DailyDownloadLimitQuantity;
@@ -136,6 +138,8 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 	public string FileTemplateText { get; } = SettingsText.Label(nameof(Configuration.FileTemplate));
 	public string ChapterFileTemplateText { get; } = SettingsText.Label(nameof(Configuration.ChapterFileTemplate));
 	public string EditCharReplacementText { get; } = SettingsText.Label(nameof(Configuration.ReplacementCharacters));
+	public string ReplaceAccentedCharactersText { get; } = SettingsText.Label(nameof(Configuration.ReplaceAccentedCharacters));
+	public string ReplaceAccentedCharactersTip => Configuration.GetHelpText(nameof(ReplaceAccentedCharacters));
 	public string InProgressDescriptionText { get; } = SettingsText.Label(nameof(Configuration.InProgress));
 
 	public string FolderTemplate { get => _folderTemplate; set { this.RaiseAndSetIfChanged(ref _folderTemplate, value); } }
@@ -153,8 +157,10 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 		ChapterFileTemplate = config.ChapterFileTemplate;
 		UseCoverAsFolderIcon = config.UseCoverAsFolderIcon;
 		SaveMetadataToFile = config.SaveMetadataToFile;
+		ReplaceAccentedCharacters = config.ReplaceAccentedCharacters;
 	}
 	public bool SaveMetadataToFile { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+	public bool ReplaceAccentedCharacters { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 
 	public bool BadBookAsk { get; set; }
 	public bool BadBookAbort { get; set; }

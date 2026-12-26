@@ -31,6 +31,7 @@ public partial class SettingsDialog
 		chapterFileTemplateTb.Text = config.ChapterFileTemplate;
 		useCoverAsFolderIconCb.Checked = config.UseCoverAsFolderIcon;
 		saveMetadataToFileCbox.Checked = config.SaveMetadataToFile;
+		replaceAccentedCharsCbox.Checked = config.ReplaceAccentedCharacters;
 	}
 
 	private void Load_DownloadDecrypt(Configuration config)
@@ -47,6 +48,8 @@ public partial class SettingsDialog
 		badBookIgnoreRb.Text = Configuration.BadBookAction.Ignore.GetDescription();
 		useCoverAsFolderIconCb.Text = desc(nameof(config.UseCoverAsFolderIcon));
 		saveMetadataToFileCbox.Text = desc(nameof(config.SaveMetadataToFile));
+		replaceAccentedCharsCbox.Text = desc(nameof(config.ReplaceAccentedCharacters));
+		toolTip.SetToolTip(replaceAccentedCharsCbox, Configuration.GetHelpText(nameof(config.ReplaceAccentedCharacters)));
 
 		inProgressSelectControl.SetDirectoryItems(new()
 		{
@@ -77,6 +80,7 @@ public partial class SettingsDialog
 		chapterFileTemplateTb.Text = config.ChapterFileTemplate;
 		useCoverAsFolderIconCb.Checked = config.UseCoverAsFolderIcon;
 		saveMetadataToFileCbox.Checked = config.SaveMetadataToFile;
+		replaceAccentedCharsCbox.Checked = config.ReplaceAccentedCharacters;
 	}
 
 	#region daily download limit
@@ -168,5 +172,6 @@ public partial class SettingsDialog
 		config.ChapterFileTemplate = chapterFileTemplateTb.Text;
 		config.UseCoverAsFolderIcon = useCoverAsFolderIconCb.Checked;
 		config.SaveMetadataToFile = saveMetadataToFileCbox.Checked;
+		config.ReplaceAccentedCharacters = replaceAccentedCharsCbox.Checked;
 	}
 }

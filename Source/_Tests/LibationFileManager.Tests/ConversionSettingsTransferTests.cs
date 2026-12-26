@@ -46,6 +46,7 @@ public class ConversionSettingsTransferTests
 		config.ChapterFileTemplate = "<title> [<id>] - <ch# 0> - <ch title>";
 		config.ChapterTitleTemplate = "<ch#>: <ch title>";
 		config.ReplacementCharacters = CreateReplacements();
+		config.ReplaceAccentedCharacters = true;
 		config.FileDownloadQuality = Configuration.DownloadQuality.Normal;
 		config.AllowLibationFixup = true;
 		config.CreateCueSheet = true;
@@ -107,6 +108,7 @@ public class ConversionSettingsTransferTests
 		Assert.AreEqual(expected.ChapterFileTemplate, actual.ChapterFileTemplate);
 		Assert.AreEqual(expected.ChapterTitleTemplate, actual.ChapterTitleTemplate);
 		Assert.AreEqual(expected.ReplacementCharacters, actual.ReplacementCharacters);
+		Assert.AreEqual(expected.ReplaceAccentedCharacters, actual.ReplaceAccentedCharacters);
 		Assert.AreEqual(expected.FileDownloadQuality, actual.FileDownloadQuality);
 		Assert.AreEqual(expected.AllowLibationFixup, actual.AllowLibationFixup);
 		Assert.AreEqual(expected.CreateCueSheet, actual.CreateCueSheet);
@@ -437,6 +439,8 @@ public class ConversionSettingsTransferTests
 	[TestMethod]
 	[DataRow("CreateCueSheet", "true")]
 	[DataRow("CreateCueSheet", 1)]
+	[DataRow("ReplaceAccentedCharacters", "true")]
+	[DataRow("ReplaceAccentedCharacters", 1)]
 	[DataRow("UseWidevine", "true")]
 	[DataRow("Request_xHE_AAC", 1)]
 	[DataRow("LameBitrate", "128")]
