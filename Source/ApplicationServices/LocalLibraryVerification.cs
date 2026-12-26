@@ -46,12 +46,13 @@ public static class LocalLibraryVerification
 	/// Finds books marked <see cref="LiberatedStatus.Liberated"/> whose audio file, or whose downloaded PDF, is no
 	/// longer on disk. Files are looked up the same way Libation does everywhere else
 	/// (<see cref="AudibleFileStorage.Audio"/>, <see cref="AudibleFileStorage.Supplement"/>): the recorded file
-	/// paths, then an ASIN search of the Books folder.
+	/// paths, then an ASIN search of the Books folder. Recorded paths include files found earlier with
+	/// Import &gt; Locate Audiobooks, so a located book is found wherever its file is.
 	/// <para>
-	/// The Books folder listing is rebuilt from disk first. It is built in the background at startup and kept
-	/// current by a file watcher, so it misses a drive that is mounted after startup, and on Windows deleting any
-	/// file in the folder empties it (<c>BackgroundFileSystem.RemovePath</c>). Looking books up against such a
-	/// stale listing would mark every book without a recorded path as missing.
+	/// The Books folder listing is rebuilt from disk first. It is built at startup and kept current by a file
+	/// watcher, so it misses a drive that is mounted at the same path after Libation started, and it is empty
+	/// when the folder is not responding. Looking books up against a listing like that would mark books that are
+	/// on disk as missing.
 	/// </para>
 	/// Nothing is changed by this method. Books in the trash and books with an Error status are never considered.
 	/// </summary>
