@@ -1,4 +1,5 @@
-﻿using AudibleApi;
+﻿using AaxDecrypter;
+using AudibleApi;
 using AudibleUtilities;
 using DataLayer;
 using Dinah.Core;
@@ -6,6 +7,7 @@ using LibationFileManager;
 using LibationFileManager.Templates;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Security.Authentication;
 using System.Threading.Tasks;
@@ -45,6 +47,32 @@ public static class UtilityExtensions
 		var identityProperty = api.GetType().GetProperty("_identityMaintainer", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
 		return identityProperty?.GetValue(api) is AudibleApi.Authorization.IIdentityMaintainer identityMaintainer
 			&& identityMaintainer.DeviceType == AudibleApi.Resources.DeviceType;
+	}
+
+	/// <summary>
+	/// ID3 tags chosen for podcast episodes in settings (issue #1275). Audible writes every episode with
+	/// the episode title as the Album tag and 1 as the Track tag. Returns <see langword="null"/> when both
+	/// options are off, "Allow Libation to fix up audiobook metadata" is off, or the book isn't a podcast
+	/// episode which belongs to a series.
+	/// </summary>
+	public static PodcastId3Tags? GetPodcastId3Tags(this Book book, Configuration config)
+	{
+		if (!config.AllowLibationFixup || !book.IsEpisodeChild())
+			return null;
+
+		var series = book.SeriesLink.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s.Series?.Name));
+		if (series is null)
+			return null;
+
+		string? album = config.UseSeriesNameForPodcastAlbum ? series.Series.Name.Trim() : null;
+
+		string? track = null;
+		if (config.UseSeriesNumberForPodcastTrack
+			&& int.TryParse(series.Order, NumberStyles.Integer, CultureInfo.InvariantCulture, out int seriesNumber)
+			&& seriesNumber > 0)
+			track = seriesNumber.ToString(CultureInfo.InvariantCulture);
+
+		return album is null && track is null ? null : new PodcastId3Tags(album, track);
 	}
 
 	public static LibraryBookDto ToDto(this LibraryBook libraryBook)

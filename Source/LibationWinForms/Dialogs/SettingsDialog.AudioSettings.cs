@@ -26,6 +26,8 @@ partial class SettingsDialog
 		this.stripAudibleBrandingCbox.Text = desc(nameof(config.StripAudibleBrandAudio));
 		this.stripUnabridgedCbox.Text = desc(nameof(config.StripUnabridged));
 		this.useBookDescriptionAsCommentCbox.Text = desc(nameof(config.UseBookDescriptionAsComment));
+		this.useSeriesNameForPodcastAlbumCbox.Text = desc(nameof(config.UseSeriesNameForPodcastAlbum));
+		this.useSeriesNumberForPodcastTrackCbox.Text = desc(nameof(config.UseSeriesNumberForPodcastTrack));
 		this.moveMoovAtomCbox.Text = desc(nameof(config.MoveMoovToBeginning));
 		this.useWidevineCbox.Text = desc(nameof(config.UseWidevine));
 		this.request_xHE_AAC_Cbox.Text = desc(nameof(config.Request_xHE_AAC));
@@ -40,6 +42,8 @@ partial class SettingsDialog
 		toolTip.SetToolTip(retainAaxFileCbox, Configuration.GetHelpText(nameof(config.RetainAaxFile)));
 		toolTip.SetToolTip(stripAudibleBrandingCbox, Configuration.GetHelpText(nameof(config.StripAudibleBrandAudio)));
 		toolTip.SetToolTip(useBookDescriptionAsCommentCbox, Configuration.GetHelpText(nameof(config.UseBookDescriptionAsComment)));
+		toolTip.SetToolTip(useSeriesNameForPodcastAlbumCbox, Configuration.GetHelpText(nameof(config.UseSeriesNameForPodcastAlbum)));
+		toolTip.SetToolTip(useSeriesNumberForPodcastTrackCbox, Configuration.GetHelpText(nameof(config.UseSeriesNumberForPodcastTrack)));
 		toolTip.SetToolTip(useWidevineCbox, Configuration.GetHelpText(nameof(config.UseWidevine)));
 		toolTip.SetToolTip(request_xHE_AAC_Cbox, Configuration.GetHelpText(nameof(config.Request_xHE_AAC)));
 		toolTip.SetToolTip(minFileDurationLbl, Configuration.GetHelpText(nameof(config.MinimumFileDuration)));
@@ -95,6 +99,8 @@ partial class SettingsDialog
 		stripUnabridgedCbox.Checked = config.StripUnabridged;
 		stripAudibleBrandingCbox.Checked = config.StripAudibleBrandAudio;
 		useBookDescriptionAsCommentCbox.Checked = config.UseBookDescriptionAsComment;
+		useSeriesNameForPodcastAlbumCbox.Checked = config.UseSeriesNameForPodcastAlbum;
+		useSeriesNumberForPodcastTrackCbox.Checked = config.UseSeriesNumberForPodcastTrack;
 		convertLosslessRb.Checked = !config.DecryptToLossy;
 		convertLossyRb.Checked = config.DecryptToLossy;
 		moveMoovAtomCbox.Checked = config.MoveMoovToBeginning;
@@ -145,6 +151,8 @@ partial class SettingsDialog
 		stripUnabridgedCbox.Checked = config.StripUnabridged;
 		stripAudibleBrandingCbox.Checked = config.StripAudibleBrandAudio;
 		useBookDescriptionAsCommentCbox.Checked = config.UseBookDescriptionAsComment;
+		useSeriesNameForPodcastAlbumCbox.Checked = config.UseSeriesNameForPodcastAlbum;
+		useSeriesNumberForPodcastTrackCbox.Checked = config.UseSeriesNumberForPodcastTrack;
 		convertLosslessRb.Checked = !config.DecryptToLossy;
 		convertLossyRb.Checked = config.DecryptToLossy;
 		moveMoovAtomCbox.Checked = config.MoveMoovToBeginning;
@@ -191,6 +199,8 @@ partial class SettingsDialog
 		config.StripUnabridged = stripUnabridgedCbox.Checked;
 		config.StripAudibleBrandAudio = stripAudibleBrandingCbox.Checked;
 		config.UseBookDescriptionAsComment = useBookDescriptionAsCommentCbox.Checked;
+		config.UseSeriesNameForPodcastAlbum = useSeriesNameForPodcastAlbumCbox.Checked;
+		config.UseSeriesNumberForPodcastTrack = useSeriesNumberForPodcastTrackCbox.Checked;
 		config.DecryptToLossy = convertLossyRb.Checked;
 		config.MoveMoovToBeginning = moveMoovAtomCbox.Checked;
 		config.LameTargetBitrate = lameTargetBitrateRb.Checked;
@@ -258,6 +268,8 @@ partial class SettingsDialog
 		stripUnabridgedCbox.Enabled = allowLibationFixupCbox.Checked;
 		stripAudibleBrandingCbox.Enabled = allowLibationFixupCbox.Checked;
 		useBookDescriptionAsCommentCbox.Enabled = allowLibationFixupCbox.Checked;
+		useSeriesNameForPodcastAlbumCbox.Enabled = allowLibationFixupCbox.Checked;
+		useSeriesNumberForPodcastTrackCbox.Enabled = allowLibationFixupCbox.Checked;
 
 		if (!allowLibationFixupCbox.Checked)
 		{
@@ -266,6 +278,8 @@ partial class SettingsDialog
 			stripUnabridgedCbox.Checked = false;
 			stripAudibleBrandingCbox.Checked = false;
 			useBookDescriptionAsCommentCbox.Checked = false;
+			useSeriesNameForPodcastAlbumCbox.Checked = false;
+			useSeriesNumberForPodcastTrackCbox.Checked = false;
 		}
 	}
 

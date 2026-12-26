@@ -35,6 +35,7 @@ public partial class DownloadOptions : IDownloadOptions, IDisposable
 	public bool Downsample => Config.AllowLibationFixup && Config.LameDownsampleMono;
 	public bool MatchSourceBitrate => Config.AllowLibationFixup && Config.LameMatchSourceBR && Config.LameTargetBitrate;
 	public bool MoveMoovToBeginning => Config.MoveMoovToBeginning;
+	public PodcastId3Tags? PodcastId3Tags => LibraryBook.Book.GetPodcastId3Tags(Config);
 	public AAXClean.FileType? InputType { get; }
 	public AudibleApi.Common.DrmType DrmType { get; }
 	public AudibleApi.Common.ContentMetadata ContentMetadata { get; }

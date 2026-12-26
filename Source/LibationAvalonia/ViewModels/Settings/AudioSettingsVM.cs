@@ -1,4 +1,4 @@
-﻿using AAXClean;
+using AAXClean;
 using Avalonia.Collections;
 using Avalonia.Controls;
 using Dinah.Core;
@@ -47,6 +47,8 @@ public class AudioSettingsVM : ViewModelBase
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
 		UseBookDescriptionAsComment = config.UseBookDescriptionAsComment;
+		UseSeriesNameForPodcastAlbum = config.UseSeriesNameForPodcastAlbum;
+		UseSeriesNumberForPodcastTrack = config.UseSeriesNumberForPodcastTrack;
 		_chapterTitleTemplate = config.ChapterTitleTemplate;
 		MoveMoovToBeginning = config.MoveMoovToBeginning;
 		LameTargetBitrate = config.LameTargetBitrate;
@@ -83,6 +85,8 @@ public class AudioSettingsVM : ViewModelBase
 		config.StripAudibleBrandAudio = StripAudibleBrandAudio;
 		config.StripUnabridged = StripUnabridged;
 		config.UseBookDescriptionAsComment = UseBookDescriptionAsComment;
+		config.UseSeriesNameForPodcastAlbum = UseSeriesNameForPodcastAlbum;
+		config.UseSeriesNumberForPodcastTrack = UseSeriesNumberForPodcastTrack;
 		config.ChapterTitleTemplate = ChapterTitleTemplate;
 		config.DecryptToLossy = DecryptToLossy;
 		config.MoveMoovToBeginning = MoveMoovToBeginning;
@@ -123,6 +127,8 @@ public class AudioSettingsVM : ViewModelBase
 		StripAudibleBrandAudio = config.StripAudibleBrandAudio;
 		StripUnabridged = config.StripUnabridged;
 		UseBookDescriptionAsComment = config.UseBookDescriptionAsComment;
+		UseSeriesNameForPodcastAlbum = config.UseSeriesNameForPodcastAlbum;
+		UseSeriesNumberForPodcastTrack = config.UseSeriesNumberForPodcastTrack;
 		ChapterTitleTemplate = config.ChapterTitleTemplate;
 		DecryptToLossy = config.DecryptToLossy;
 		MoveMoovToBeginning = config.MoveMoovToBeginning;
@@ -162,17 +168,19 @@ public class AudioSettingsVM : ViewModelBase
 	public string CombineNestedChapterTitlesTip => Configuration.GetHelpText(nameof(CombineNestedChapterTitles));
 	public string AllowLibationFixupText { get; } = SettingsText.Label(nameof(Configuration.AllowLibationFixup));
 	public string AllowLibationFixupTip => Configuration.GetHelpText(nameof(AllowLibationFixup));
-	public string DownloadCoverArtText { get; } = SettingsText.Label(nameof(Configuration.DownloadCoverArt));
-	public string RetainAaxFileText { get; } = SettingsText.Label(nameof(Configuration.RetainAaxFile));
-	public string SplitFilesByChapterText { get; } = SettingsText.Label(nameof(Configuration.SplitFilesByChapter));
-	public string MinimumFileDurationText { get; } = SettingsText.Label(nameof(Configuration.MinimumFileDuration));
-	public string MaximumFileDurationText { get; } = SettingsText.Label(nameof(Configuration.MaximumFileDuration));
-	public string MergeOpeningEndCreditsText { get; } = SettingsText.Label(nameof(Configuration.MergeOpeningAndEndCredits));
-	public string StripAudibleBrandingText { get; } = SettingsText.Label(nameof(Configuration.StripAudibleBrandAudio));
-	public string StripUnabridgedText { get; } = SettingsText.Label(nameof(Configuration.StripUnabridged));
-	public string UseBookDescriptionAsCommentText { get; } = SettingsText.Label(nameof(Configuration.UseBookDescriptionAsComment));
-	public string ChapterTitleTemplateText { get; } = SettingsText.Label(nameof(Configuration.ChapterTitleTemplate));
-	public string MoveMoovToBeginningText { get; } = SettingsText.Label(nameof(Configuration.MoveMoovToBeginning));
+		public string DownloadCoverArtText { get; } = SettingsText.Label(nameof(Configuration.DownloadCoverArt));
+		public string RetainAaxFileText { get; } = SettingsText.Label(nameof(Configuration.RetainAaxFile));
+		public string SplitFilesByChapterText { get; } = SettingsText.Label(nameof(Configuration.SplitFilesByChapter));
+		public string MinimumFileDurationText { get; } = SettingsText.Label(nameof(Configuration.MinimumFileDuration));
+		public string MaximumFileDurationText { get; } = SettingsText.Label(nameof(Configuration.MaximumFileDuration));
+		public string MergeOpeningEndCreditsText { get; } = SettingsText.Label(nameof(Configuration.MergeOpeningAndEndCredits));
+		public string StripAudibleBrandingText { get; } = SettingsText.Label(nameof(Configuration.StripAudibleBrandAudio));
+		public string StripUnabridgedText { get; } = SettingsText.Label(nameof(Configuration.StripUnabridged));
+		public string UseBookDescriptionAsCommentText { get; } = SettingsText.Label(nameof(Configuration.UseBookDescriptionAsComment));
+		public string UseSeriesNameForPodcastAlbumText { get; } = SettingsText.Label(nameof(Configuration.UseSeriesNameForPodcastAlbum));
+		public string UseSeriesNumberForPodcastTrackText { get; } = SettingsText.Label(nameof(Configuration.UseSeriesNumberForPodcastTrack));
+		public string ChapterTitleTemplateText { get; } = SettingsText.Label(nameof(Configuration.ChapterTitleTemplate));
+		public string MoveMoovToBeginningText { get; } = SettingsText.Label(nameof(Configuration.MoveMoovToBeginning));
 	public string MoveMoovToBeginningTip => Configuration.GetHelpText(nameof(MoveMoovToBeginning));
 
 	public bool CreateCueSheet { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
@@ -197,6 +205,10 @@ public class AudioSettingsVM : ViewModelBase
 	public string StripUnabridgedTip => Configuration.GetHelpText(nameof(StripUnabridged));
 	public bool UseBookDescriptionAsComment { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 	public string UseBookDescriptionAsCommentTip => Configuration.GetHelpText(nameof(UseBookDescriptionAsComment));
+	public bool UseSeriesNameForPodcastAlbum { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+	public string UseSeriesNameForPodcastAlbumTip => Configuration.GetHelpText(nameof(UseSeriesNameForPodcastAlbum));
+	public bool UseSeriesNumberForPodcastTrack { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+	public string UseSeriesNumberForPodcastTrackTip => Configuration.GetHelpText(nameof(UseSeriesNumberForPodcastTrack));
 	public bool DecryptToLossy { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 	public string DecryptToLossyTip => Configuration.GetHelpText(nameof(DecryptToLossy));
 	public string MinimumFileDurationTip => Configuration.GetHelpText(nameof(MinimumFileDuration));
@@ -228,11 +240,15 @@ public class AudioSettingsVM : ViewModelBase
 				StripAudibleBrandAudio = false;
 				StripUnabridged = false;
 				UseBookDescriptionAsComment = false;
+				UseSeriesNameForPodcastAlbum = false;
+				UseSeriesNumberForPodcastTrack = false;
 				DecryptToLossy = false;
 				this.RaisePropertyChanged(nameof(SplitFilesByChapter));
 				this.RaisePropertyChanged(nameof(StripAudibleBrandAudio));
 				this.RaisePropertyChanged(nameof(StripUnabridged));
 				this.RaisePropertyChanged(nameof(UseBookDescriptionAsComment));
+				this.RaisePropertyChanged(nameof(UseSeriesNameForPodcastAlbum));
+				this.RaisePropertyChanged(nameof(UseSeriesNumberForPodcastTrack));
 				this.RaisePropertyChanged(nameof(DecryptToLossy));
 			}
 		}

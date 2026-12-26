@@ -5,7 +5,7 @@ Libation will download audio in a number of different audio formats, depending o
 > [!NOTE]
 >
 > - Audiobook file extensions are either `.m4b` or `.mp3`. Libation uses the `.m4b` file extension for all non-MP3 files, regardless of the audio codec contained therein. Some media players don't recognize the `.m4b` file extension and may require the extension be changed to `.m4a` or `.mp4`.
-> - Most (but not all) podcasts are delivered by Audible as native MP3 files. None of the following audio formats and settings discussions pertain to those podcasts because MP3s have no DRM, and those episodes are copied directly to their output folders.
+> - Most (but not all) podcasts are delivered by Audible as native MP3 files. None of the following audio formats and settings discussions pertain to those podcasts because MP3s have no DRM, and those episodes are copied directly to their output folders. The audio is never changed, but the optional [podcast ID3 tags](#podcast-id3-tags) can still be applied to those files.
 
 ![Audio format settings menu](../images/AudioFormatSettings.png)
 
@@ -54,6 +54,15 @@ If selected, Audiobooks will be downloaded and saved in the format delivered by 
 ### Download My Books as .MP3 Files (Transcode if Necessary)
 
 If selected, Libation will decode [AAC-LC](#aac-lc), [xHE-AAC](#xhe-aac), and [E-AC-3](#e-ac-3) audiobooks and re-encode them as MP3s using the MP3 encoder settings ([read about LAME MP3 encoder settings](https://lame.sourceforge.io/lame_ui_example.php)). Note that Libation cannot convert [AC-4](#ac-4) audio to MP3.
+
+### Podcast ID3 Tags
+
+Audible writes podcast episodes with the episode title as the Album tag and track number 1. These two optional settings (enabled by default off) write the podcast's series information to the MP3's ID3 tags instead, so podcast players group and order the episodes by show:
+
+- **Use series name as the Album tag for podcast episodes**: the Album tag becomes the name of the series the episode belongs to.
+- **Use series number as the Track tag for podcast episodes**: the Track tag becomes the episode's number within its series. Episodes whose series number isn't a positive whole number keep their existing Track tag.
+
+These settings require **Allow Libation to fix up audiobook metadata**. They only affect MP3 files (ID3 tags): episodes which Audible delivers as native MP3s, episodes downloaded as MP3, and episodes converted to MP3. Other audio formats (`.m4b`) and episodes which don't belong to a series are left unchanged. When "Split by chapter" is used, each chapter part keeps its own part number as the Track tag. Changes apply to files downloaded or converted after the settings are changed.
 
 ## Audio Formats
 

@@ -41,7 +41,8 @@ public class AaxcDownloadSingleConverter : AaxcDownloadConvertBase
 				DownloadOptions.LameConfig,
 				DownloadOptions.Downsample,
 				DownloadOptions.MatchSourceBitrate,
-				DownloadOptions.ChapterInfo);
+				DownloadOptions.ChapterInfo,
+				DownloadOptions.PodcastId3Tags);
 		}
 	}
 
