@@ -57,6 +57,8 @@ If you run Libation on a server or in Docker and do not want to copy `AccountsSe
   `LibationCli list-accounts` or `LibationCli list-accounts --bare` for tab-separated output.
 - `list-failures` — List titles whose last download attempt failed, with the reason and when each will be tried again. Example:
   `LibationCli list-failures` or `LibationCli list-failures --bare` for tab-separated output with the ASIN first.
+- `remove` — Remove books from the library (moves them to the Trash Bin, like **Remove from library** in the GUI; a podcast series ASIN removes its episodes). Add `--delete-files` to also delete their files on disk (files shared with books that stay in the library are skipped), or `--dry-run` to preview. Example:
+  `LibationCli remove B017V4IM1G`, `LibationCli remove --dry-run --delete-files B017V4IM1G`, or `LibationCli remove --delete-files B017V4IM1G B08XYZ1234`.
 
 For full syntax, overrides, and the `--libationFiles` option (or the `LIBATION_FILES_DIR` environment variable) when your Libation data directory is not the default, see [Command Line Interface](/docs/advanced/command-line-interface).
 

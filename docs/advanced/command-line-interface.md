@@ -59,6 +59,8 @@ When Audible refuses a title, that run exits with **3**. Later runs that [wait b
 
 `abs upload` exits with **0** even when an upload fails; check its summary instead.
 
+`remove` exits with status code **3** when a named ASIN is not in your library, is already in the Trash Bin (without `--delete-files`), when `--delete-files` finds the Books folder missing or unreadable, when a book marked Downloaded has no local files it can find, or when a file cannot be deleted. Unknown ASINs and already-trashed books (without `--delete-files`) are reported while the other named books are still removed; the `--delete-files` errors above stop before anything is removed or changed. It exits with **0** when every named book was removed and all requested files were deleted.
+
 ## Libation files location
 
 All verbs use the same Libation data directory as the GUI (where `AccountsSettings.json` and `Settings.json` live). To point the CLI elsewhere:
@@ -193,6 +195,49 @@ docker exec libation LibationCli list-failures --bare
 ```
 
 Only failures where Audible refused the download (a license denial, no audio for the title yet, or a service interruption) are recorded. A failure unrelated to Audible - a dropped connection, a decrypt error, a full disk - is not recorded and is retried on the next run. A recorded failure is kept until a download succeeds or you reset the title's status (mark it **Download Pending** or run `libationcli liberate <ASIN>`) or permanently delete the title, so a title whose wait has already ended is still listed; compare **Retry after** with the current time to see which ones are due now. Titles that are deleted or in the Trash Bin are left out. When nothing is recorded, the table prints `No failed downloads.` and `--bare` prints nothing. See [Retrying titles Audible refuses](/docs/features/retrying-refused-downloads) for how the waits work.
+
+## Remove books from the library (`remove`)
+
+Moves books out of your library the same way **Remove from library** does in the GUI: they go to the [Trash Bin](/docs/features/trash-bin), stay out of library scans, and can be restored from the Trash Bin in the GUI. This is for Docker and other headless installs, which have no grid to right-click. A podcast series ASIN removes the episodes under that series, the same as removing the series row in the GUI.
+
+```console
+libationcli remove B017V4IM1G
+libationcli remove B017V4IM1G B08XYZ1234
+```
+
+Removing a book does not touch its files. To also delete the files Libation finds on disk for the removed books, add `--delete-files`:
+
+```console
+libationcli remove --delete-files B017V4IM1G
+```
+
+With `--delete-files`:
+
+- Files in the Books folder are matched only on the path below the Books folder, and only when the ASIN is a whole part of that path, so the name of the Books folder itself or a similar ASIN (`B0DELETED2` when removing `B0DELETED1`) never selects a file. Audio, PDFs and ZIP supplements, cover art, cue sheets and exports are covered, as are files Libation's file cache holds for the book.
+- A file that also belongs to a book staying in your library is skipped and reported, whether it is shared through a folder (for example `Box [B0AAAAAAA1] [B0AAAAAAA2]`) or through the file cache. Audio and every other file listed above are skipped together, since a shared file cannot be split in half.
+- The Books folder is checked before anything is removed. If it is not set, is missing or cannot be read, the command reports it on standard error, removes nothing (not even from the library) and exits **3**, so an unmounted drive is never mistaken for an empty folder.
+- A book marked **Downloaded** must have at least one of its files in the Books folder. If none can be found (for example an empty mount point left behind by an unmounted drive, or a book folder that cannot be read), nothing is removed or changed, the message says the files may be lost, the command suggests running `remove` without `--delete-files`, and it exits **3**.
+- After the files are deleted, the book and its PDF are set back to **Download Pending**, so a book restored later is downloaded again by the next `liberate` run.
+- If a file cannot be deleted, it is reported on standard error and the run exits **3**. The book is already in the Trash Bin by then. Repeat the same command to retry: with `--delete-files`, books already in the Trash Bin are accepted and their remaining files are deleted. Without `--delete-files`, a book already in the Trash Bin is still reported as an error.
+- Empty folders are left behind.
+
+To see what would happen without changing anything, add `--dry-run`. It lists the books that would be moved to the Trash Bin and, with `--delete-files`, each file that would be deleted or skipped.
+
+```console
+libationcli remove --dry-run --delete-files B017V4IM1G
+```
+
+Each removed title is printed as `Removed "<title>" (<ASIN>) from your library (moved to Trash Bin).` A named book that is not in your library is reported on standard error, the other named books are still removed, and the run exits **3**. The run exits **0** when every named ASIN was removed and no file failed to delete. Inside Docker:
+
+```bash
+docker exec libation LibationCli remove B017V4IM1G
+```
+
+Restoring from the Trash Bin is only available in the GUI. There is no `libationcli restore` command yet, so a headless install needs the GUI to restore a book removed with `remove`.
+
+See [Trash bin](/docs/features/trash-bin#restoring-a-book) for more.
+
+Use `libationcli remove --help` for the exact options on your build.
 
 ## Scan All Libraries
 
