@@ -16,10 +16,6 @@ public static partial class CommonFormatters
 
 	public delegate TFormatted? PropertyFormatter<in TProperty, out TFormatted>(ITemplateTag templateTag, TProperty? value, string? formatString, CultureInfo? culture);
 
-	/// <summary>Like <see cref="PropertyFormatter{TProperty, TFormatted}"/>, but also receives the object the property
-	/// belongs to, eg to format a book's text using the book's language.</summary>
-	public delegate TFormatted? ContextPropertyFormatter<in TContext, in TProperty, out TFormatted>(ITemplateTag templateTag, TContext context, TProperty? value, string? formatString, CultureInfo? culture);
-
 	public delegate string? PropertyFinalizer<in T>(ITemplateTag templateTag, T? value, CultureInfo? culture);
 
 	public static PropertyFinalizer<TProperty> ToPropertyFormatter<TProperty, TPreFormatted>(PropertyFormatter<TProperty, TPreFormatted> preFormatter,
@@ -46,21 +42,19 @@ public static partial class CommonFormatters
 	private static string _StringFormatter(string? value, string? formatString, CultureInfo? culture, string? languageCode = null)
 	{
 		if (string.IsNullOrEmpty(value)) return string.Empty;
-		if (string.IsNullOrWhiteSpace(formatString) || !StringFormatRegex().TryMatch(formatString, out var match)) return value;
-
-		var modifiers = match.Groups["modifiers"].Value;
+		if (!TryParseStringFormat(formatString, out var length, out var stripArticle, out var caseModifier)) return value;
 
 		// strip the article first so a length limit doesn't chop the article off an empty string, eg <title[10A]>
-		if (modifiers.Contains('a') || modifiers.Contains('A'))
+		if (stripArticle)
 			value = LeadingArticles.StripLeadingArticle(value, languageCode);
 
 		// then shorten the string if a number is specified in the format string
-		if (match.TryParseInt("left", out var length) && length < value.Length)
-			value = value[..length];
+		if (length is { } maxLength && maxLength < value.Length)
+			value = value[..maxLength];
 
 		culture ??= CultureInfo.CurrentCulture;
 
-		return GetCaseModifier(modifiers) switch
+		return caseModifier switch
 		{
 			'u' or 'U' => value.ToUpper(culture),
 			'l' or 'L' => value.ToLower(culture),
@@ -68,17 +62,53 @@ public static partial class CommonFormatters
 			't' => culture.TextInfo.ToTitleCase(value.ToLower(culture)),
 			_ => value,
 		};
-
-		static char GetCaseModifier(string formatModifiers)
-		{
-			foreach (var c in formatModifiers)
-				if (c is 'u' or 'U' or 'l' or 'L' or 't' or 'T') return c;
-			return '\0';
-		}
 	}
 
-	[GeneratedRegex(@"^\s*(?<left>\d+)?\s*(?<modifiers>[aAuUlLtT\s]*)$")]
-	private static partial Regex StringFormatRegex();
+	/// <summary>
+	/// Parses a text format like <c>10A</c> or <c>A10U</c>: an optional length number, an optional <c>A</c>
+	/// (strip leading article) and an optional single case modifier, in any order and optionally separated by whitespace.
+	/// Anything else is not a text format and leaves the text unchanged.
+	/// </summary>
+	private static bool TryParseStringFormat(string? formatString, out int? length, out bool stripArticle, out char caseModifier)
+	{
+		length = null;
+		stripArticle = false;
+		caseModifier = '\0';
+
+		if (formatString is null) return false;
+
+		for (var i = 0; i < formatString.Length; i++)
+		{
+			var c = formatString[i];
+
+			if (char.IsWhiteSpace(c)) continue;
+
+			if (char.IsAsciiDigit(c))
+			{
+				// a number is only allowed once, and its digits must be contiguous
+				if (length is not null) return false;
+
+				var start = i;
+				while (i + 1 < formatString.Length && char.IsAsciiDigit(formatString[i + 1])) i++;
+				if (!int.TryParse(formatString.AsSpan(start, i - start + 1), out var parsed)) return false;
+				length = parsed;
+			}
+			else if (c is 'a' or 'A')
+			{
+				if (stripArticle) return false;
+				stripArticle = true;
+			}
+			else if (c is 'u' or 'U' or 'l' or 'L' or 't' or 'T')
+			{
+				// only one case modifier is allowed, eg <title[UL]> is not a format
+				if (caseModifier != '\0') return false;
+				caseModifier = c;
+			}
+			else return false;
+		}
+
+		return true;
+	}
 
 	public static string TemplateStringFormatter<T>(T toFormat, string? templateString, IFormatProvider? provider, Dictionary<string, Func<T, object?>> replacements, string? languageCode = null)
 	{

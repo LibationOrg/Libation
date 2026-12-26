@@ -6,7 +6,7 @@ namespace FileManager.NamingTemplate;
 /// <summary>
 /// Removes a leading article ("The", "A", "An", ...) from a title or series name so the rest of the
 /// name can be used for sorting. Articles are matched case-insensitively, per language, and only
-/// as whole words (or as an elided article ending in an apostrophe, like French "L'Étranger").
+/// as whole words (or as an elided article ending in an apostrophe, like French "L'Étranger" or "L’Étranger").
 /// </summary>
 public static class LeadingArticles
 {
@@ -18,17 +18,20 @@ public static class LeadingArticles
 		["en"] = ["the", "a", "an"],
 		["fr"] = ["le", "la", "les", "l'", "un", "une", "des"],
 		["es"] = ["el", "la", "los", "las", "un", "una", "unos", "unas"],
-		["it"] = ["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una"],
-		["de"] = ["der", "die", "das", "ein", "eine", "einen", "einem", "einer"],
+		["it"] = ["il", "lo", "la", "i", "gli", "le", "l'", "un'", "un", "uno", "una"],
+		["de"] = ["der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines"],
 		["pt"] = ["o", "a", "os", "as", "um", "uma", "uns", "umas"],
 		["nl"] = ["de", "het", "een"],
 		["sv"] = ["en", "ett"],
+		["da"] = ["en", "et", "den", "det", "de"],
+		["no"] = ["en", "et", "ei", "den", "det", "de"],
 	};
 
 	/// <summary>
 	/// Returns <paramref name="value"/> without a leading article of <paramref name="languageCode"/>
 	/// (a two-letter ISO 639-1 code, eg "en"). A missing or blank code falls back to English.
 	/// Languages without an article list are returned unchanged (apart from leading whitespace).
+	/// If nothing would be left after removing the article, <paramref name="value"/> is returned unchanged.
 	/// </summary>
 	public static string StripLeadingArticle(string? value, string? languageCode = null)
 	{
@@ -43,11 +46,18 @@ public static class LeadingArticles
 		if (!ArticlesByLanguage.TryGetValue(code, out var articles))
 			return trimmed;
 
+		// typographic apostrophe (U+2019) is used like the ASCII apostrophe in French and Italian titles
+		var normalized = trimmed.Replace('’', '\'');
+
 		foreach (var article in articles)
 		{
 			var prefix = article.EndsWith('\'') ? article : article + " ";
-			if (trimmed.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-				return trimmed[prefix.Length..].TrimStart();
+			if (normalized.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+			{
+				// don't return an empty text if the article was the only thing in it
+				var rest = trimmed[prefix.Length..].TrimStart();
+				return rest.Length == 0 ? trimmed : rest;
+			}
 		}
 
 		return trimmed;

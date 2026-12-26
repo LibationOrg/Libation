@@ -131,7 +131,7 @@ And this example will customize the title based on whether the book has a subtit
 
 ### Text Formatters
 
-Text formatting can change length and case of the text and can remove a leading article. Use \<#\>, \<A\>, \<case\> or any combination of these in any order, eg \<10AU\>.
+Text formatting can change length and case of the text and can remove a leading article. Use \<A\>, \<#\> (length) and one case formatter (\<L\>, \<U\>, \<t\> or \<T\>) in any order, eg \<10AU\> or \<A10U\>. Only one length and one case formatter may be given; any other format text leaves the text unchanged.
 
 | Formatter | Description                                                                                     | Example Usage      | Example Result                              |
 | --------- | ----------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------- |
@@ -143,21 +143,28 @@ Text formatting can change length and case of the text and can remove a leading 
 | T         | Converts text to title case where uppercase words are preserved                                 | \<title[T]\>       | The ABC Murders                             |
 |           |                                                                                                 | \<title[6T]\>      | The AB                                      |
 |           |                                                                                                 | \<title[10AU]\>    | STUDY IN S                                  |
+|           |                                                                                                 | \<title[A10U]\>    | STUDY IN S                                  |
 
 #### Leading articles
 
-`A` only removes an article when it is a whole word at the start of the text (or an elided article like French *l'*), and only articles of the book's language (the `<language>` tag). When the book's language is unknown, English is used. Languages without an article list (eg Japanese) are left unchanged — for example `<title[A]>` gives *Lord of the Rings* for *The Lord of the Rings*.
+`A` removes a leading article using the book's language (the `<language>` tag). It applies to the book's text tags `<title>`, `<title short>`, `<audible title>`, `<audible subtitle>`, `<tag>` and `<first tag>`, to series names (`<series>`, `<first series>`) and to chapter titles (`<ch title>`). When the book's language is unknown, English is used.
+
+`A` only removes an article when it is a whole word at the start of the text, or an elided article ending in an apostrophe (French *l'*, Italian *un'*), written either as a straight apostrophe (') or as a typographic apostrophe (’). Languages without an article list (eg Japanese) are left unchanged — for example `<title[A]>` gives *Lord of the Rings* for *The Lord of the Rings*. If nothing would be left after removing the article, the original text is kept — for example `<title short[A]>` of *A : B* still gives *A*.
+
+`A` changes the text it is applied to: `<title[A]>` turns *A Is for Alibi* into *Is for Alibi*. It does not change how a list is sorted — `<series[sort(N)]>` still sorts by the full series name, including any leading article.
 
 | Language              | Articles                          |
 | --------------------- | --------------------------------- |
 | English (en)          | the, a, an                        |
 | French (fr)           | le, la, les, l', un, une, des     |
 | Spanish (es)          | el, la, los, las, un, una, unos, unas |
-| Italian (it)          | il, lo, la, i, gli, le, l', un, uno, una |
-| German (de)           | der, die, das, ein, eine, einen, einem, einer |
+| Italian (it)          | il, lo, la, i, gli, le, l', un', un, uno, una |
+| German (de)           | der, die, das, den, dem, des, ein, eine, einen, einem, einer, eines |
 | Portuguese (pt)       | o, a, os, as, um, uma, uns, umas  |
 | Dutch (nl)            | de, het, een                      |
 | Swedish (sv)          | en, ett                           |
+| Danish (da)           | en, et, den, det, de              |
+| Norwegian (no)        | en, et, ei, den, det, de          |
 
 `A` also works on series names, eg `<first series[{N:A}]>` or `<series[format({N:A})]>`.
 

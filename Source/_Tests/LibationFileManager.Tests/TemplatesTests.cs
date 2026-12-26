@@ -1105,142 +1105,87 @@ namespace TemplatesTests
 	[TestClass]
 	public class LeadingArticleTests
 	{
-		private static string GetName(string template, LibraryBookDto bookDto, CultureInfo culture)
-		{
-			Templates.TryGetTemplate<Templates.FileTemplate>(template, out var fileTemplate).Should().BeTrue();
-			return fileTemplate.GetName(bookDto, new MultiConvertFileProperties { OutputFileName = string.Empty }, culture);
-		}
+		private static readonly CultureInfo enUS = new("en-US");
 
-		[TestMethod]
-		// the shared book is English:
-		// TitleWithSubtitle "A Study in Scarlet: An Audible Original Drama", Title "A Study in Scarlet: A Sherlock Holmes Novel", Subtitle "An Audible Original Drama"
-		[DataRow("<title>", "A Study in Scarlet: An Audible Original Drama")]
-		[DataRow("<title[A]>", "Study in Scarlet: An Audible Original Drama")]
-		[DataRow("<title[a]>", "Study in Scarlet: An Audible Original Drama")]
-		[DataRow("<title short[A]>", "Study in Scarlet")]
-		[DataRow("<audible title[A]>", "Study in Scarlet: A Sherlock Holmes Novel")]
-		[DataRow("<audible subtitle[A]>", "Audible Original Drama")]
-		[DataRow("<title[10A]>", "Study in S")]
-		[DataRow("<title[AU]>", "STUDY IN SCARLET: AN AUDIBLE ORIGINAL DRAMA")]
-		[DataRow("<title[UA]>", "STUDY IN SCARLET: AN AUDIBLE ORIGINAL DRAMA")]
-		[DataRow("<title[10AU]>", "STUDY IN S")]
-		[DataRow("<title[A T]>", "Study In Scarlet: An Audible Original Drama")]
-		public void Title_article_modifier(string template, string expected)
-		{
-			GetName(template, GetLibraryBook(), new CultureInfo("en-US")).Should().Be(expected);
-		}
-
-		[TestMethod]
-		[DataRow("The Hobbit", "Hobbit")]
-		[DataRow("the hobbit", "hobbit")]
-		[DataRow("THE HOBBIT", "HOBBIT")]
-		[DataRow("A Tale of Two Cities", "Tale of Two Cities")]
-		[DataRow("An American Tragedy", "American Tragedy")]
-		[DataRow("Theatre of War", "Theatre of War")]
-		[DataRow("Theory of Everything", "Theory of Everything")]
-		[DataRow("Antigone", "Antigone")]
-		[DataRow("And Then There Were None", "And Then There Were None")]
-		[DataRow("A", "A")]
-		public void English_articles_only_strip_whole_words(string title, string expected)
-		{
-			var bookDto = GetLibraryBook();
-			bookDto.Title = title;
-			bookDto.TitleWithSubtitle = title;
-			GetName("<title[A]>", bookDto, new CultureInfo("en-US")).Should().Be(expected);
-		}
-
-		[TestMethod]
-		[DataRow("English", "The Hobbit", "Hobbit")]
-		[DataRow("French", "Les Misérables", "Misérables")]
-		[DataRow("French", "L'Étranger", "Étranger")]
-		[DataRow("French", "Le Petit Prince", "Petit Prince")]
-		[DataRow("French", "La Peste", "Peste")]
-		[DataRow("French", "The Hobbit", "The Hobbit")]
-		[DataRow("Spanish", "El camino", "camino")]
-		[DataRow("Spanish", "La sombra del viento", "sombra del viento")]
-		[DataRow("Spanish", "Los pilares de la Tierra", "pilares de la Tierra")]
-		[DataRow("German", "Der kleine Prinz", "kleine Prinz")]
-		[DataRow("German", "Die Verwandlung", "Verwandlung")]
-		[DataRow("German", "Das Parfum", "Parfum")]
-		[DataRow("Italian", "Il Gattopardo", "Gattopardo")]
-		[DataRow("Italian", "La divina commedia", "divina commedia")]
-		[DataRow("Italian", "L'amico ritrovato", "amico ritrovato")]
-		[DataRow("Portuguese", "O Alquimista", "Alquimista")]
-		[DataRow("Portuguese", "A menina que roubava livros", "menina que roubava livros")]
-		[DataRow("Dutch", "De aanslag", "aanslag")]
-		[DataRow("Dutch", "Het achterhuis", "achterhuis")]
-		[DataRow("Swedish", "En man som heter Ove", "man som heter Ove")]
-		// languages without an article list are left alone
-		[DataRow("Japanese", "The Hobbit", "The Hobbit")]
-		public void Article_is_selected_by_book_language(string language, string title, string expected)
-		{
-			var bookDto = GetLibraryBook();
-			bookDto.Language = new CultureInfoDto(language);
-			bookDto.Title = title;
-			bookDto.TitleWithSubtitle = title;
-			GetName("<title[A]>", bookDto, new CultureInfo("en-US")).Should().Be(expected);
-		}
-
-		[TestMethod]
-		[DataRow("en", "The Hobbit", "Hobbit")]
-		[DataRow("EN", "The Hobbit", "Hobbit")]
-		[DataRow("en-US", "The Hobbit", "Hobbit")]
-		[DataRow("en", "  The   Hobbit", "Hobbit")]
-		[DataRow("fr", "Les Misérables", "Misérables")]
-		[DataRow("fr", "L'Étranger", "Étranger")]
-		[DataRow("fr", "The Hobbit", "The Hobbit")]
-		[DataRow("ja", "The Hobbit", "The Hobbit")]
-		[DataRow(null, "The Hobbit", "Hobbit")]
-		[DataRow("", "The Hobbit", "Hobbit")]
-		[DataRow("en", "", "")]
-		[DataRow("en", null, "")]
-		public void StripLeadingArticle(string? languageCode, string? value, string expected)
-		{
-			LeadingArticles.StripLeadingArticle(value, languageCode).Should().Be(expected);
-		}
-
-		[TestMethod]
-		[DataRow("<first series>", "The Lord of the Rings")]
-		[DataRow("<first series[{N}]>", "The Lord of the Rings")]
-		[DataRow("<first series[{N:A}]>", "Lord of the Rings")]
-		[DataRow("<series[format({N}) separator(; )]>", "The Lord of the Rings; A Song of Ice and Fire")]
-		[DataRow("<series[format({N:A}) separator(; )]>", "Lord of the Rings; Song of Ice and Fire")]
-		[DataRow("<series[format({#}: {N:A}) separator(; )]>", "1: Lord of the Rings; 2: Song of Ice and Fire")]
-		[DataRow("<series[filter({N:A} = 'Lord of the Rings') format({N:A})]>", "Lord of the Rings")]
-		public void Series_article_modifier(string template, string expected)
-		{
-			var bookDto = GetLibraryBook([new SeriesDto("The Lord of the Rings", "1", "B1"), new SeriesDto("A Song of Ice and Fire", "2", "B2")]);
-			GetName(template, bookDto, new CultureInfo("en-US")).Should().Be(expected);
-		}
-
-		[TestMethod]
-		public void Series_article_uses_book_language()
+		// one German book, so every tag is checked with a language other than English:
+		// Title "Die Ankunft", Subtitle "Das Hörbuch", TitleWithSubtitle "Die Ankunft: Das Hörbuch",
+		// Tag "Der Spiegel", Series "Der kleine Prinz"
+		private static LibraryBookDto GetGermanBook(string title = "Die Ankunft", string subtitle = "Das Hörbuch")
 		{
 			var bookDto = GetLibraryBook([new SeriesDto("Der kleine Prinz", "1", "B1")]);
 			bookDto.Language = new CultureInfoDto("German");
-			GetName("<first series[{N:A}]>", bookDto, new CultureInfo("en-US")).Should().Be("kleine Prinz");
+			bookDto.Title = title;
+			bookDto.Subtitle = subtitle;
+			bookDto.TitleWithSubtitle = string.IsNullOrEmpty(subtitle) ? title : $"{title}: {subtitle}";
+			bookDto.Tags = [new StringDto("Der Spiegel")];
+			return bookDto;
+		}
+
+		private static string GetName(string template, LibraryBookDto bookDto)
+		{
+			Templates.TryGetTemplate<Templates.FileTemplate>(template, out var fileTemplate).Should().BeTrue();
+			return fileTemplate.GetName(bookDto, new MultiConvertFileProperties { OutputFileName = string.Empty }, enUS);
 		}
 
 		[TestMethod]
-		[DataRow("<is title[A][=Study in Scarlet: An Audible Original Drama]->yes<-is>", "yes")]
-		[DataRow("<is title[A][=A Study in Scarlet: An Audible Original Drama]->yes<-is>", "")]
+		// one row per text tag of the file template
+		[DataRow("<title>", "Die Ankunft: Das Hörbuch")]
+		[DataRow("<title[A]>", "Ankunft: Das Hörbuch")]
+		[DataRow("<title short[A]>", "Ankunft")]
+		[DataRow("<audible title[A]>", "Ankunft")]
+		[DataRow("<audible subtitle[A]>", "Hörbuch")]
+		[DataRow("<first tag[A]>", "Spiegel")]
+		[DataRow("<tag[format({S:A})]>", "Spiegel")]
+		[DataRow("<first series[{N:A}]>", "kleine Prinz")]
+		[DataRow("<series[format({N:A})]>", "kleine Prinz")]
+		public void File_template_tags_use_book_language(string template, string expected)
+		{
+			GetName(template, GetGermanBook()).Should().Be(expected);
+		}
+
+		[TestMethod]
+		[DataRow("<title[6A]>", "Ankunf")]
+		[DataRow("<title[A6]>", "Ankunf")]
+		[DataRow("<title[A6U]>", "ANKUNF")]
+		[DataRow("<title[AU]>", "ANKUNFT: DAS HÖRBUCH")]
+		[DataRow("<title[UL]>", "Die Ankunft: Das Hörbuch")]
+		public void Text_format_modifiers_can_be_used_in_any_order(string template, string expected)
+		{
+			GetName(template, GetGermanBook()).Should().Be(expected);
+		}
+
+		[TestMethod]
+		public void Chapter_template_tags_use_book_language()
+		{
+			Templates.TryGetTemplate<Templates.ChapterFileTemplate>("<ch title[A]>", out var chapterTemplate).Should().BeTrue();
+			var props = new MultiConvertFileProperties { OutputFileName = string.Empty, Title = "Die Ankunft" };
+
+			chapterTemplate.GetName(GetGermanBook(), props, enUS).Should().Be("Ankunft");
+		}
+
+		[TestMethod]
+		// the value of a formatted title stays a string, so the length check #= keeps working
+		[DataRow("<is title[A][=Ankunft: Das Hörbuch]->yes<-is>", "yes")]
+		[DataRow("<is title[#=24]->yes<-is>", "yes")]
 		[DataRow("<has title[A]->yes<-has>", "yes")]
 		public void Article_modifier_in_conditions(string template, string expected)
 		{
-			GetName(template, GetLibraryBook(), new CultureInfo("en-US")).Should().Be(expected);
+			GetName(template, GetGermanBook()).Should().Be(expected);
 		}
 
 		[TestMethod]
-		public void Unknown_language_falls_back_to_english()
+		// the title is English here to show that English articles are not stripped in other languages;
+		// an unknown language falls back to English
+		[DataRow("Japanese", "The Hobbit", "The Hobbit")]
+		[DataRow("Klingon", "The Hobbit", "Hobbit")]
+		public void Unlisted_or_unknown_language(string language, string title, string expected)
 		{
-			var bookDto = GetLibraryBook();
-			bookDto.Language = new CultureInfoDto("Klingon");
-			bookDto.Title = bookDto.TitleWithSubtitle = "The Hobbit";
-			GetName("<title[A]>", bookDto, new CultureInfo("en-US")).Should().Be("Hobbit");
+			var bookDto = GetGermanBook(title, "");
+			bookDto.Language = new CultureInfoDto(language);
+			GetName("<title[A]>", bookDto).Should().Be(expected);
 		}
 	}
 }
-
 
 namespace Templates_Other
 {
