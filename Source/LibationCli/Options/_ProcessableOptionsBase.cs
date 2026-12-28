@@ -447,6 +447,11 @@ public abstract class ProcessableOptionsBase : OptionsBase
 			Console.Error.WriteLine(mismatchEx.Message);
 			onAccountMismatch?.Invoke(mismatchEx);
 		}
+		catch (Exception ex) when (AuthenticationExceptionHelper.FindAccountsFileError(ex) is { } fileException)
+		{
+			Serilog.Log.Logger.Error(ex, "Accounts file could not be updated for {Book}", libraryBook.LogFriendly());
+			Console.Error.WriteLine(fileException.Message);
+		}
 		catch (Exception ex) when (AuthenticationExceptionHelper.IsAuthenticationFailure(ex))
 		{
 			Serilog.Log.Logger.Error(ex, "Audible authentication required for {Book}", libraryBook.LogFriendly());

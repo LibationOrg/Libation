@@ -26,7 +26,7 @@ public partial class Form1
 			isAutoScanEnabled: () => Configuration.Instance.AutoScan,
 			pauseTimer: () => autoScanTimer?.Stop(),
 			resumeTimer: () => autoScanTimer?.PerformNow(),
-			notifyAuthRequired: notifyAutoScanAuthRequiredAsync);
+			notifyPaused: notifyAutoScanPausedAsync);
 
 		autoScanTimer.Elapsed += async (_, __) => await autoScanRunner.RunAsync();
 
@@ -39,25 +39,9 @@ public partial class Form1
 		Configuration.Instance.PropertyChanged += Configuration_PropertyChanged;
 	}
 
-	private void notifyAutoScanAuthRequired(AuthenticationRequiredException ex)
+	private Task notifyAutoScanPausedAsync(string body, string caption)
 	{
-		MessageBox.Show(
-			this,
-			AutoScanAuthPrompt.FormatBody(ex),
-			AutoScanAuthPrompt.Caption,
-			MessageBoxButtons.OK,
-			MessageBoxIcon.Warning);
-	}
-
-	private Task notifyAutoScanAuthRequiredAsync(AuthenticationRequiredException ex)
-	{
-		if (InvokeRequired)
-		{
-			Invoke(() => notifyAutoScanAuthRequired(ex));
-			return Task.CompletedTask;
-		}
-
-		notifyAutoScanAuthRequired(ex);
+		Invoke(() => MessageBox.Show(this, body, caption, MessageBoxButtons.OK, MessageBoxIcon.Warning));
 		return Task.CompletedTask;
 	}
 

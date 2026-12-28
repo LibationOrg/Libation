@@ -39,6 +39,12 @@ public static class AuthenticationExceptionHelper
 	public static AmazonAccountMismatchException? FindAmazonAccountMismatch(Exception ex)
 		=> FindInTree<AmazonAccountMismatchException>(ex);
 
+	/// <summary>
+	/// Finds an <see cref="AccountsFileException"/> in <paramref name="ex"/> or its inner chain.
+	/// </summary>
+	public static AccountsFileException? FindAccountsFileError(Exception ex)
+		=> FindInTree<AccountsFileException>(ex);
+
 	private static TException? FindInTree<TException>(Exception ex) where TException : Exception
 	{
 		for (var current = ex; current is not null; current = current.InnerException)

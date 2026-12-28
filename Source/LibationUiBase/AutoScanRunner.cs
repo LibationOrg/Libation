@@ -9,35 +9,35 @@ namespace LibationUiBase;
 
 /// <summary>
 /// Runs background library auto-scan without opening login UI.
-/// Pauses the timer after an authentication failure until the user logs in manually.
+/// Pauses the timer after a failure only the user can fix, until a manual scan succeeds.
 /// </summary>
 public sealed class AutoScanRunner
 {
 	private readonly Func<bool> isAutoScanEnabled;
 	private readonly Action pauseTimer;
 	private readonly Action resumeTimer;
-	private readonly Func<AuthenticationRequiredException, Task>? notifyAuthRequired;
+	private readonly Func<string, string, Task>? notifyPaused;
 
-	private bool pausedForAuthentication;
+	private bool pausedForUser;
 
 	public AutoScanRunner(
 		Func<bool> isAutoScanEnabled,
 		Action pauseTimer,
 		Action resumeTimer,
-		Func<AuthenticationRequiredException, Task>? notifyAuthRequired = null)
+		Func<string, string, Task>? notifyPaused = null)
 	{
 		this.isAutoScanEnabled = isAutoScanEnabled;
 		this.pauseTimer = pauseTimer;
 		this.resumeTimer = resumeTimer;
-		this.notifyAuthRequired = notifyAuthRequired;
+		this.notifyPaused = notifyPaused;
 	}
 
 	public void OnManualScanSucceeded()
 	{
-		if (!pausedForAuthentication)
+		if (!pausedForUser)
 			return;
 
-		pausedForAuthentication = false;
+		pausedForUser = false;
 		if (isAutoScanEnabled())
 			resumeTimer();
 	}
@@ -45,12 +45,12 @@ public sealed class AutoScanRunner
 	public void OnAutoScanSettingChanged()
 	{
 		if (!isAutoScanEnabled())
-			pausedForAuthentication = false;
+			pausedForUser = false;
 	}
 
 	public async Task RunAsync()
 	{
-		if (!isAutoScanEnabled() || pausedForAuthentication)
+		if (!isAutoScanEnabled() || pausedForUser)
 			return;
 
 		using var persister = AudibleApiStorage.GetAccountsSettingsPersister();
@@ -70,13 +70,26 @@ public sealed class AutoScanRunner
 		{
 			Log.Information("Audible login attempt cancelled by user");
 		}
+		// Before the login check: a login cannot be saved either, whatever the other accounts need
+		catch (Exception ex) when (AuthenticationExceptionHelper.FindAccountsFileError(ex) is { } fileException)
+		{
+			Log.Warning(ex, "Auto-scan paused: the accounts file could not be updated. Use Import > Scan Library to resume background scans.");
+			await pauseAsync(
+				$"{fileException.Message}\n\nBackground auto-scan has been paused. Once this is fixed, use Import > Scan Library to resume periodic scans.",
+				AccountsFileException.Caption);
+		}
 		catch (Exception ex) when (AuthenticationExceptionHelper.IsAuthenticationFailure(ex))
 		{
 			// LoginFailedException and the "ADP token is null" case do not name an account, so fall back to one
 			// that at least carries the original failure
-			await pauseForAuthenticationAsync(
-				AuthenticationExceptionHelper.FindAuthenticationRequired(ex)
-				?? new AuthenticationRequiredException(account: null, message: ex.Message, innerException: ex));
+			var authException = AuthenticationExceptionHelper.FindAuthenticationRequired(ex)
+				?? new AuthenticationRequiredException(account: null, message: ex.Message, innerException: ex);
+
+			// masked, not the label the dialog uses: log files get attached to public issue reports
+			Log.Warning(authException,
+				"Auto-scan paused: Audible login is required for {Account}. Log in with Import > Scan Library to resume background scans.",
+				authException.AccountInfo?.MaskedLogEntry ?? "[unknown account]");
+			await pauseAsync(AutoScanAuthPrompt.FormatBody(authException), AutoScanAuthPrompt.Caption);
 		}
 		catch (Exception ex)
 		{
@@ -84,20 +97,15 @@ public sealed class AutoScanRunner
 		}
 	}
 
-	private async Task pauseForAuthenticationAsync(AuthenticationRequiredException ex)
+	private async Task pauseAsync(string body, string caption)
 	{
-		if (pausedForAuthentication)
+		if (pausedForUser)
 			return;
 
-		pausedForAuthentication = true;
+		pausedForUser = true;
 		pauseTimer();
 
-		// masked, not the label the dialog uses: log files get attached to public issue reports
-		Log.Warning(ex,
-			"Auto-scan paused: Audible login is required for {Account}. Log in with Import > Scan Library to resume background scans.",
-			ex.AccountInfo?.MaskedLogEntry ?? "[unknown account]");
-
-		if (notifyAuthRequired is not null)
-			await notifyAuthRequired(ex);
+		if (notifyPaused is not null)
+			await notifyPaused(body, caption);
 	}
 }

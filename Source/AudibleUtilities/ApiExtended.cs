@@ -88,6 +88,10 @@ public class ApiExtended
 			recordLastAmazonAccountIdIfMissing(account);
 			return new ApiExtended(api, account);
 		}
+		catch (Exception ex) when (AccountsFileException.From(ex, AudibleApiStorage.AccountsSettingsFile) is { } fileException)
+		{
+			throw fileException;
+		}
 		catch (Exception ex)
 		{
 			if (!allowInteractiveLogin || LoginChoiceFactory is null)

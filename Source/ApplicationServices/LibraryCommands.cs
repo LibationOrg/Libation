@@ -465,9 +465,9 @@ public static class LibraryCommands
 			}
 			catch (Exception ex)
 			{
-				Log.Logger.Error(ex, "Could not sign in to account {Account}", account.MaskedLogEntry);
+				Log.Logger.Error(ex, "Could not scan account {Account}", account.MaskedLogEntry);
 				failedAccounts.Add(account);
-				signInErrors.Add(new Exception($"Could not sign in to account {account.MaskedLogEntry}. {ex.Message}", ex));
+				signInErrors.Add(new Exception($"Could not scan account {account.MaskedLogEntry}. {ex.Message}", ex));
 			}
 		}
 
