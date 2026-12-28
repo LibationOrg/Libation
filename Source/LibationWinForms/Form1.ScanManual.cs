@@ -102,11 +102,12 @@ public partial class Form1
 			}
 			else if (AuthenticationExceptionHelper.FindAccountsFileError(ex) is { } fileException)
 			{
-				MessageBoxLib.ShowAdminAlert(
+				MessageBox.Show(
 					this,
 					fileException.Message,
 					AccountsFileException.Caption,
-					ex);
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Warning);
 			}
 			else if (WebView2LoginErrorMessage.TryFindInTree(ex, out var webViewEx) && webViewEx is not null)
 			{
