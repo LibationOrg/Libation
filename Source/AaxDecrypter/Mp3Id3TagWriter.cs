@@ -15,10 +15,11 @@ public static class Mp3Id3TagWriter
 {
 	/// <summary>
 	/// Sets the ID3 Album and/or Track tag in the MP3 file at <paramref name="mp3Path"/>.
+	/// A file without an ID3v2 tag gets a new ID3v2.3 tag prepended.
 	/// </summary>
 	/// <returns>
 	/// <see langword="true"/> if the file was updated. <see langword="false"/> if no tag needed changing,
-	/// or the file has no ID3v2.3/ID3v2.4 tag this writer can safely edit.
+	/// or the existing ID3v2 tag is one this writer cannot safely edit (a warning is logged then).
 	/// </returns>
 	public static bool ApplyPodcastTags(string mp3Path, PodcastId3Tags tags)
 	{
@@ -32,18 +33,40 @@ public static class Mp3Id3TagWriter
 
 		using (var reader = File.OpenRead(mp3Path))
 		{
-			var header = ReadId3Header(reader);
+			var header = ReadId3Header(reader, out string? unsupportedReason);
 			if (header is null)
-				return false;
+			{
+				if (unsupportedReason is not null)
+				{
+					Serilog.Log.Warning("Skipped podcast ID3 tag update for {File}: {Reason}", mp3Path, unsupportedReason);
+					return false;
+				}
 
-			byte[] body = new byte[header.BodySize];
-			reader.ReadExactly(body, 0, body.Length);
+				// No ID3v2 tag: prepend one so the podcast overrides are still written.
+				newTag = BuildNewTag(tags);
+				audioStart = 0;
+			}
+			else
+			{
+				if (reader.Length - reader.Position < header.BodySize)
+				{
+					Serilog.Log.Warning("Skipped podcast ID3 tag update for {File}: the ID3v2 tag is truncated", mp3Path);
+					return false;
+				}
 
-			if (RebuildTag(header, body, tags) is not byte[] rebuiltTag)
-				return false;
+				byte[] body = new byte[header.BodySize];
+				reader.ReadExactly(body, 0, body.Length);
 
-			newTag = rebuiltTag;
-			audioStart = 10 + header.BodySize;
+				if (RebuildTag(header, body, tags, out string? invalidReason) is not byte[] rebuiltTag)
+				{
+					if (invalidReason is not null)
+						Serilog.Log.Warning("Skipped podcast ID3 tag update for {File}: {Reason}", mp3Path, invalidReason);
+					return false;
+				}
+
+				newTag = rebuiltTag;
+				audioStart = 10 + header.BodySize;
+			}
 		}
 
 		string tempPath = $"{mp3Path}.{Guid.NewGuid():N}.tmp";
@@ -69,27 +92,60 @@ public static class Mp3Id3TagWriter
 
 	private sealed record Id3Header(byte Major, byte Minor, byte Flags, int BodySize);
 
-	private static Id3Header? ReadId3Header(Stream stream)
+	/// <summary>
+	/// Returns the ID3v2 header when the file starts with a tag this writer can edit.
+	/// Returns null with <paramref name="unsupportedReason"/> null when there is no ID3v2 tag,
+	/// or with a reason when there is a tag this writer cannot safely edit.
+	/// </summary>
+	private static Id3Header? ReadId3Header(Stream stream, out string? unsupportedReason)
 	{
+		unsupportedReason = null;
 		Span<byte> header = stackalloc byte[10];
-		if (stream.ReadAtLeast(header, header.Length, throwOnEndOfStream: false) < header.Length
-			|| header[0] != 'I' || header[1] != 'D' || header[2] != '3')
+		int read = stream.ReadAtLeast(header, header.Length, throwOnEndOfStream: false);
+		if (read < 3 || header[0] != 'I' || header[1] != 'D' || header[2] != '3')
+			return null; // no ID3v2 tag
+
+		if (read < header.Length)
+		{
+			unsupportedReason = "the ID3v2 header is truncated";
 			return null;
+		}
 
 		byte major = header[3];
 		byte flags = header[5];
-		// ID3v2.2 frames have 3 character ids, and this writer does not handle unsynchronised tags,
-		// extended headers or footers. Leave such files unchanged.
-		if (major is not (3 or 4) || (flags & 0xD0) != 0)
+		if (major is not (3 or 4))
+		{
+			unsupportedReason = $"ID3v2.{major} tags are not supported";
 			return null;
+		}
+		// 0x80 = unsynchronisation, 0x40 = extended header, 0x10 = footer
+		if ((flags & 0xD0) != 0)
+		{
+			unsupportedReason = "tags with unsynchronisation, an extended header or a footer are not supported";
+			return null;
+		}
 
 		int bodySize = ReadSyncSafe(header, 6);
 		return new Id3Header(major, header[4], flags, bodySize);
 	}
 
-	/// <summary>Builds the replacement ID3 tag, or returns null when nothing needs changing.</summary>
-	private static byte[]? RebuildTag(Id3Header header, byte[] body, PodcastId3Tags tags)
+	private static byte[] BuildNewTag(PodcastId3Tags tags)
 	{
+		using var frames = new MemoryStream();
+		if (!string.IsNullOrWhiteSpace(tags.Album))
+			WriteTextFrame(frames, "TALB", tags.Album!, major: 3);
+		if (!string.IsNullOrWhiteSpace(tags.Track))
+			WriteTextFrame(frames, "TRCK", tags.Track!, major: 3);
+		return WrapTag(new Id3Header(3, 0, 0, 0), frames.ToArray());
+	}
+
+	/// <summary>
+	/// Builds the replacement ID3 tag, or returns null when nothing needs changing
+	/// (<paramref name="invalidReason"/> is null) or the tag is malformed.
+	/// </summary>
+	private static byte[]? RebuildTag(Id3Header header, byte[] body, PodcastId3Tags tags, out string? invalidReason)
+	{
+		invalidReason = null;
 		bool wantAlbum = !string.IsNullOrWhiteSpace(tags.Album);
 		bool wantTrack = !string.IsNullOrWhiteSpace(tags.Track);
 		bool albumFound = false, trackFound = false, changed = false;
@@ -101,11 +157,14 @@ public static class Mp3Id3TagWriter
 		{
 			string id = Encoding.ASCII.GetString(body, pos, 4);
 			if (id[0] == '\0')
-				break; // the rest of the tag is padding
+				break; // the rest of the tag is padding, checked below
 
 			int payloadSize = header.Major >= 4 ? ReadSyncSafe(body, pos + 4) : (int)ReadUInt32BE(body, pos + 4);
 			if (payloadSize < 0 || pos + 10L + payloadSize > body.Length)
-				return null; // malformed tag: leave the file untouched
+			{
+				invalidReason = "a frame extends past the end of the tag";
+				return null;
+			}
 
 			bool isAlbumFrame = id == "TALB" && wantAlbum;
 			bool isTrackFrame = id == "TRCK" && wantTrack;
@@ -132,6 +191,18 @@ public static class Mp3Id3TagWriter
 			pos += 10 + payloadSize;
 		}
 
+		// A zero byte is padding only if every remaining byte is zero too. Some taggers write
+		// ID3v2.4 frame sizes as plain integers instead of syncsafe ones, which can land the frame
+		// parser in the middle of a frame (for example an embedded picture).
+		for (int i = pos; i < body.Length; i++)
+		{
+			if (body[i] != 0)
+			{
+				invalidReason = "frame data after a zero byte is not padding";
+				return null;
+			}
+		}
+
 		if (wantAlbum && !albumFound)
 		{
 			WriteTextFrame(frames, "TALB", tags.Album!, header.Major);
@@ -146,7 +217,11 @@ public static class Mp3Id3TagWriter
 		if (!changed)
 			return null;
 
-		byte[] framesBytes = frames.ToArray();
+		return WrapTag(header, frames.ToArray());
+	}
+
+	private static byte[] WrapTag(Id3Header header, byte[] framesBytes)
+	{
 		byte[] tag = new byte[10 + framesBytes.Length];
 		Encoding.ASCII.GetBytes("ID3").CopyTo(tag, 0);
 		tag[3] = header.Major;

@@ -177,12 +177,28 @@ public class Mp3Id3TagWriterTests
 	}
 
 	[TestMethod]
-	public void mp3_without_an_id3_tag_is_left_unchanged()
+	public void mp3_without_an_id3_tag_gets_a_new_id3v23_tag_and_keeps_the_audio()
 	{
 		var path = WriteMp3(TestMp3.AudioData);
 
+		Assert.IsTrue(Mp3Id3TagWriter.ApplyPodcastTags(path, new PodcastId3Tags("Podcast Series", "7")));
+
+		var (textFrames, tag, audio) = ReadMp3(path);
+		Assert.AreEqual(768, tag.Version);
+		Assert.AreEqual("Podcast Series", textFrames["TALB"].Single());
+		Assert.AreEqual("7", textFrames["TRCK"].Single());
+		Assert.IsTrue(audio.SequenceEqual(TestMp3.AudioData));
+	}
+
+	[TestMethod]
+	public void non_zero_bytes_after_a_zero_byte_are_not_treated_as_padding()
+	{
+		var original = TestMp3.Build(4, [TestMp3.Text("TALB", "Family")], padding: 8);
+		original[original.Length - TestMp3.AudioData.Length - 1] = 0x55;
+		var path = WriteMp3(original);
+
 		Assert.IsFalse(Mp3Id3TagWriter.ApplyPodcastTags(path, new PodcastId3Tags("Podcast Series", "7")));
-		CollectionAssert.AreEqual(TestMp3.AudioData, File.ReadAllBytes(path));
+		CollectionAssert.AreEqual(original, File.ReadAllBytes(path));
 	}
 
 	[TestMethod]
@@ -208,6 +224,60 @@ public class Mp3Id3TagWriterTests
 
 			Assert.IsFalse(Mp3Id3TagWriter.ApplyPodcastTags(path, new PodcastId3Tags("Podcast Series", "7")));
 			CollectionAssert.AreEqual(original, File.ReadAllBytes(path));
+		}
+	}
+}
+[TestClass]
+[DoNotParallelize] // replaces the global logger
+public class Mp3Id3TagWriterLoggingTests
+{
+	private static string WriteMp3(string root, byte[] bytes)
+	{
+		var path = Path.Combine(root, $"{Guid.NewGuid():N}.mp3");
+		File.WriteAllBytes(path, bytes);
+		return path;
+	}
+
+	private class CollectingSink : Serilog.Core.ILogEventSink
+	{
+		public List<Serilog.Events.LogEvent> Events { get; } = [];
+		public void Emit(Serilog.Events.LogEvent logEvent) => Events.Add(logEvent);
+	}
+
+	[TestMethod]
+	public void unsupported_tags_are_skipped_with_a_log_warning()
+	{
+		var root = Directory.CreateTempSubdirectory("Mp3Id3TagWriterLoggingTests").FullName;
+		try
+		{
+			// ID3v2.2 uses 3 character frame ids: "TT2" = title "A"
+			byte[] v22 = [.. "ID3"u8, 2, 0, 0, 0, 0, 0, 7, (byte)'T', (byte)'T', (byte)'2', 0, 0, 2, 0, (byte)'A', .. TestMp3.AudioData];
+			var v22Path = WriteMp3(root, v22);
+
+			var flagged = TestMp3.Build(3, [TestMp3.Text("TALB", "Family")]);
+			flagged[5] = 0x80; // unsynchronisation
+			var flaggedPath = WriteMp3(root, flagged);
+
+			var sink = new CollectingSink();
+			var originalLogger = Serilog.Log.Logger;
+			Serilog.Log.Logger = new Serilog.LoggerConfiguration().WriteTo.Sink(sink).CreateLogger();
+			try
+			{
+				Assert.IsFalse(Mp3Id3TagWriter.ApplyPodcastTags(v22Path, new PodcastId3Tags("Podcast Series", "7")));
+				Assert.IsFalse(Mp3Id3TagWriter.ApplyPodcastTags(flaggedPath, new PodcastId3Tags("Podcast Series", "7")));
+			}
+			finally
+			{
+				Serilog.Log.Logger = originalLogger;
+			}
+
+			var messages = sink.Events.Select(e => e.RenderMessage()).ToList();
+			Assert.IsTrue(messages.Any(m => m.Contains("ID3v2.2 tags are not supported")), string.Join("\n", messages));
+			Assert.IsTrue(messages.Any(m => m.Contains("unsynchronisation")), string.Join("\n", messages));
+		}
+		finally
+		{
+			Directory.Delete(root, true);
 		}
 	}
 }

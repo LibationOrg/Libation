@@ -57,7 +57,7 @@ If selected, Libation will decode [AAC-LC](#aac-lc), [xHE-AAC](#xhe-aac), and [E
 
 ### Podcast ID3 Tags
 
-Audible writes podcast episodes with the episode title as the Album tag and track number 1. These two optional settings (enabled by default off) write the podcast's series information to the MP3's ID3 tags instead, so podcast players group and order the episodes by show:
+Audible writes podcast episodes with the episode title as the Album tag and track number 1. These two optional settings (off by default) write the podcast's series information to the MP3's ID3 tags instead, so podcast players group and order the episodes by show:
 
 - **Use series name as the Album tag for podcast episodes**: the Album tag becomes the name of the series the episode belongs to.
 - **Use series number as the Track tag for podcast episodes**: the Track tag becomes the episode's number within its series. Episodes whose series number isn't a positive whole number keep their existing Track tag.

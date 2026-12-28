@@ -136,6 +136,41 @@ public class PodcastId3TagsTests
 	}
 
 	[TestMethod]
+	public void split_m4b_parts_keep_their_part_track_number_when_the_track_override_is_enabled()
+	{
+		// ConvertToMp3: a split .m4b carries its own part number (e.g. 2/3), so that must win over
+		// the episode-wide series number. The Album override still applies to every part.
+		var podcastTags = new PodcastId3Tags(Album: "The Sesame Street Podcast", Track: "42");
+
+		for (int part = 1; part <= 3; part++)
+		{
+			var effective = ConvertToMp3.WithoutTrackOverrideForSplitPart(podcastTags, totalTracks: 3);
+			Assert.AreEqual(new PodcastId3Tags(Album: "The Sesame Street Podcast", Track: null), effective);
+
+			var id3 = new ID3TagData("Libation") { Title = "Family", Album = "Family", Track = $"{part}/3" };
+			MpegUtil.ApplyPodcastId3Tags(id3, effective);
+			if (effective?.Track is null)
+				id3.Track = ConvertToMp3.FormatTrackNumber(part, totalTracks: 3);
+
+			Assert.AreEqual("The Sesame Street Podcast", id3.Album);
+			Assert.AreEqual($"{part}/3", id3.Track);
+		}
+	}
+
+	[TestMethod]
+	public void unsplit_m4b_keeps_the_track_override()
+	{
+		var podcastTags = new PodcastId3Tags(Album: "The Sesame Street Podcast", Track: "42");
+		var effective = ConvertToMp3.WithoutTrackOverrideForSplitPart(podcastTags, totalTracks: 1);
+		Assert.AreEqual(podcastTags, effective);
+
+		var id3 = new ID3TagData("Libation") { Title = "Family", Album = "Family", Track = "1/1" };
+		MpegUtil.ApplyPodcastId3Tags(id3, effective);
+		Assert.AreEqual("The Sesame Street Podcast", id3.Album);
+		Assert.AreEqual("42", id3.Track);
+	}
+
+	[TestMethod]
 	public void lame_id3_tags_are_unchanged_for_tags_without_an_override()
 	{
 		var id3 = new ID3TagData("Libation") { Title = "Family", Album = "Family", Track = "1/1" };

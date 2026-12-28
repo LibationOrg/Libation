@@ -61,10 +61,10 @@ public static class UtilityExtensions
 			return null;
 
 		var series = book.SeriesLink.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s.Series?.Name));
-		if (series is null)
+		if (series?.Series?.Name is not string seriesName)
 			return null;
 
-		string? album = config.UseSeriesNameForPodcastAlbum ? series.Series.Name.Trim() : null;
+		string? album = config.UseSeriesNameForPodcastAlbum ? seriesName.Trim() : null;
 
 		string? track = null;
 		if (config.UseSeriesNumberForPodcastTrack
