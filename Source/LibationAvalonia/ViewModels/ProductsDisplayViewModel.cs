@@ -46,8 +46,18 @@ public class ProductsDisplayViewModel : ViewModelBase
 	public ProductsDisplayViewModel()
 	{
 		SearchEngineCommands.SearchEngineUpdated += SearchEngineCommands_SearchEngineUpdated;
+		LibraryCommands.BookMetadataCommitted += LibraryCommands_BookMetadataCommitted;
 		VisibleCountChanged?.Invoke(this, 0);
 	}
+
+	private void LibraryCommands_BookMetadataCommitted(object? sender, IEnumerable<LibraryBook> books)
+		=> Dispatcher.UIThread.Post(() =>
+		{
+			var bookEntries = SOURCE.BookEntries().ToDictionarySafe(b => b.AudibleProductId);
+			foreach (var book in books)
+				if (bookEntries.TryGetValue(book.Book.AudibleProductId, out var entry))
+					entry.UpdateBookMetadata();
+		});
 
 	public ISearchEngine? SearchEngine { get; set; }
 

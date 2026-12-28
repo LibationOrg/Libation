@@ -67,6 +67,12 @@ namespace DataLayer.Postgres.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<bool>("HasUserEditedDescription")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("HasUserEditedTitle")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsAbridged")
                         .HasColumnType("boolean");
 

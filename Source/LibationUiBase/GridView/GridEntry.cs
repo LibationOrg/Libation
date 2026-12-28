@@ -143,6 +143,13 @@ public abstract class GridEntry : ReactiveObject
 			UserDefinedItem.ItemChanged += UserDefinedItem_ItemChanged;
 	}
 
+	public void UpdateBookMetadata()
+	{
+		_titleSortable = _seriesSortable = null;
+		Title = Book.TitleWithSubtitle;
+		Description = GetDescriptionDisplay(Book);
+	}
+
 	protected abstract string? GetBookTags();
 	protected virtual DateTime GetPurchaseDate() => LibraryBook.DateAdded;
 	protected virtual DateTime? GetIncludedUntil() => LibraryBook.IncludedUntil;
