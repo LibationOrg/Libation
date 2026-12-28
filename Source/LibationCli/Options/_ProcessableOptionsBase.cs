@@ -314,7 +314,7 @@ public abstract class ProcessableOptionsBase : OptionsBase
 					unauthenticatedAccountKeys.Add(accountKey);
 					authFailures.Add(authEx);
 				},
-				_ => unauthenticatedAccountKeys.Add(accountKey));
+				() => unauthenticatedAccountKeys.Add(accountKey));
 			return true;
 		}
 
@@ -365,7 +365,7 @@ public abstract class ProcessableOptionsBase : OptionsBase
 		LibraryBook libraryBook,
 		bool validate,
 		Action<AuthenticationRequiredException>? onAuthFailure = null,
-		Action<AmazonAccountMismatchException>? onAccountMismatch = null)
+		Action? onAccountUnusable = null)
 	{
 		try
 		{
@@ -445,12 +445,13 @@ public abstract class ProcessableOptionsBase : OptionsBase
 		{
 			Serilog.Log.Logger.Error(ex, "Amazon account mismatch for {Book}", libraryBook.LogFriendly());
 			Console.Error.WriteLine(mismatchEx.Message);
-			onAccountMismatch?.Invoke(mismatchEx);
+			onAccountUnusable?.Invoke();
 		}
 		catch (Exception ex) when (AuthenticationExceptionHelper.FindAccountsFileError(ex) is { } fileException)
 		{
 			Serilog.Log.Logger.Error(ex, "Accounts file could not be updated for {Book}", libraryBook.LogFriendly());
 			Console.Error.WriteLine(fileException.Message);
+			onAccountUnusable?.Invoke();
 		}
 		catch (Exception ex) when (AuthenticationExceptionHelper.IsAuthenticationFailure(ex))
 		{

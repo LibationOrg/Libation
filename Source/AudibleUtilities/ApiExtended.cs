@@ -1,6 +1,7 @@
 using AudibleApi;
 using AudibleApi.Common;
 using Dinah.Core;
+using Dinah.Core.IO;
 using LibationFileManager;
 using Newtonsoft.Json.Linq;
 using Polly;
@@ -130,6 +131,8 @@ public class ApiExtended
 			await InteractiveLoginGate.WaitAsync();
 			try
 			{
+				ensureAccountsFileCanBeSaved();
+
 				// Re-read disk state first: another concurrent caller may have completed login while we waited on the gate.
 				if (File.Exists(AudibleApiStorage.AccountsSettingsFile))
 				{
@@ -230,6 +233,26 @@ public class ApiExtended
 			{
 				InteractiveLoginGate.Release();
 			}
+		}
+	}
+
+	/// <summary>
+	/// Replaces the accounts file with a copy of itself, the way every save does. A new login has to be stored
+	/// there, so a file that cannot be replaced must be reported before the user signs in, not after.
+	/// </summary>
+	private static void ensureAccountsFileCanBeSaved()
+	{
+		var accountsFile = AudibleApiStorage.AccountsSettingsFile;
+		if (!File.Exists(accountsFile))
+			return;
+
+		try
+		{
+			AtomicFileWriter.WriteAllBytes(accountsFile, File.ReadAllBytes(accountsFile));
+		}
+		catch (Exception ex) when (AccountsFileException.From(ex, accountsFile) is { } fileException)
+		{
+			throw fileException;
 		}
 	}
 

@@ -19,7 +19,7 @@ namespace LibationUiBase.Tests;
 /// </summary>
 [TestClass]
 [DoNotParallelize]
-public class AutoScanUnsavableAccountsTests
+public class UnsavableAccountsFileTests
 {
 	private string directory = null!;
 	private string accountsFile = null!;
@@ -35,10 +35,7 @@ public class AutoScanUnsavableAccountsTests
 		accountsFile = AudibleApiStorage.AccountsSettingsFile;
 
 		// The tokens are valid, but the account has no LastAmazonAccountId, so the first sign-in saves one
-		var account = new Account("jade@example.com") { AccountName = "Jade", LibraryScan = true, IdentityTokens = validTokens() };
-		var settings = new AccountsSettings();
-		settings.Add(account);
-		using (new AccountsSettingsPersister(settings, accountsFile)) { }
+		store(new Account("jade@example.com") { AccountName = "Jade", LibraryScan = true, IdentityTokens = validTokens() });
 	}
 
 	[TestCleanup]
@@ -69,6 +66,37 @@ public class AutoScanUnsavableAccountsTests
 		StringAssert.Contains(prompts[0].Body, Path.Combine(directory, "AccountsSettings.json"));
 		Assert.DoesNotContain("log in", prompts[0].Body);
 		Assert.DoesNotContain("login required", prompts[0].Caption);
+	}
+
+	/// <summary>The new login could not be kept, so asking for one would waste it.</summary>
+	[TestMethod]
+	[DataRow(false, DisplayName = "never signed in")]
+	[DataRow(true, DisplayName = "needs a new registration")]
+	public async Task manual_scan_blames_the_file_before_opening_a_login(bool requiresReRegistration)
+	{
+		var account = new Account("jade@example.com") { IdentityTokens = new Identity(Localization.Get("us")), RequiresReRegistration = requiresReRegistration };
+		store(account);
+		setSavable(false);
+		var loginsOpened = 0;
+		var previousFactory = ApiExtended.LoginChoiceFactory;
+		ApiExtended.LoginChoiceFactory = _ => { loginsOpened++; throw new OperationCanceledException(); };
+		try
+		{
+			await Assert.ThrowsExactlyAsync<AccountsFileException>(() => ApiExtended.CreateAsync(account));
+
+			Assert.AreEqual(0, loginsOpened);
+		}
+		finally
+		{
+			ApiExtended.LoginChoiceFactory = previousFactory;
+		}
+	}
+
+	private void store(Account account)
+	{
+		var settings = new AccountsSettings();
+		settings.Add(account);
+		using (new AccountsSettingsPersister(settings, accountsFile)) { }
 	}
 
 	/// <summary>Saving replaces the file, which needs a writable file on Windows and a writable folder elsewhere.</summary>

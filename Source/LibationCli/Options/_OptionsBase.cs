@@ -93,6 +93,13 @@ public abstract class OptionsBase
 				return;
 			}
 
+			if (AuthenticationExceptionHelper.FindAccountsFileError(ex) is { } fileException)
+			{
+				Console.Error.WriteLine(fileException.Message);
+				Serilog.Log.Logger.Error(ex, "Accounts file could not be updated");
+				return;
+			}
+
 			if (AuthenticationExceptionHelper.IsAuthenticationFailure(ex))
 			{
 				var authEx = AuthenticationExceptionHelper.FindAuthenticationRequired(ex)

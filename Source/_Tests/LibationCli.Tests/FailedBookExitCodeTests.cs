@@ -1,4 +1,5 @@
 using ApplicationServices;
+using AudibleUtilities;
 using DataLayer;
 using Dinah.Core.ErrorHandling;
 using FileLiberator;
@@ -60,6 +61,24 @@ public class FailedBookExitCodeTests
 	public async Task A_book_that_throws_fails_the_run()
 		=> Assert.AreEqual(ExitCode.RunTimeError, await RunAsync(() => throw new IOException("Disk error")));
 
+	/// <summary>Every book of the account would fail the same way, with the same long message.</summary>
+	[TestMethod]
+	public async Task An_accounts_file_that_cannot_be_saved_fails_the_run_after_one_book()
+	{
+		var attempts = 0;
+		StatusHandler fail()
+		{
+			attempts++;
+			throw AccountsFileException.From(new IOException("Access denied"), "AccountsSettings.json")!;
+		}
+		var processable = new FakeProcessable { Configuration = Configuration.Instance, BadBookResult = fail, GoodBookResult = fail };
+
+		await new TestableRun().Go(processable);
+
+		Assert.AreEqual(1, attempts);
+		Assert.AreEqual(ExitCode.RunTimeError, (ExitCode)Environment.ExitCode);
+	}
+
 	[TestMethod]
 	public async Task A_named_book_missing_from_the_library_fails_the_run()
 		=> Assert.AreEqual(ExitCode.RunTimeError, await RunAsync(() => new StatusHandler(), GoodBook, "B0NOTHERE1"));
@@ -117,11 +136,12 @@ public class FailedBookExitCodeTests
 	private sealed class FakeProcessable : Processable
 	{
 		public required Func<StatusHandler> BadBookResult { get; init; }
+		public Func<StatusHandler> GoodBookResult { get; init; } = () => new StatusHandler();
 		public bool IsValid { get; init; } = true;
 		public override string Name => nameof(FakeProcessable);
 		public override bool Validate(LibraryBook libraryBook) => IsValid;
 		public override Task<StatusHandler> ProcessAsync(LibraryBook libraryBook)
-			=> Task.FromResult(libraryBook.Book.AudibleProductId == BadBook ? BadBookResult() : new StatusHandler());
+			=> Task.FromResult(libraryBook.Book.AudibleProductId == BadBook ? BadBookResult() : GoodBookResult());
 	}
 
 	private sealed class TestableRun : ProcessableOptionsBase

@@ -5,7 +5,7 @@ using System.Net.Sockets;
 namespace AudibleUtilities;
 
 /// <summary>
-/// The accounts file could not be read or replaced, so the tokens in it could not be used or refreshed. Signing in
+/// The accounts file could not be replaced, so refreshed tokens or a new login could not be saved. Signing in
 /// again would fail the same way, which is why this is not an <see cref="AuthenticationRequiredException"/>.
 /// </summary>
 public sealed class AccountsFileException : Exception
@@ -21,7 +21,7 @@ public sealed class AccountsFileException : Exception
 			""", innerException) { }
 
 	/// <summary>Returns null if <paramref name="ex"/>, thrown while using stored tokens, has another cause.</summary>
-	internal static AccountsFileException? From(Exception ex, string accountsFile)
+	public static AccountsFileException? From(Exception ex, string accountsFile)
 	{
 		Exception? fileError = null;
 		for (var current = ex; current is not null; current = current.InnerException)
