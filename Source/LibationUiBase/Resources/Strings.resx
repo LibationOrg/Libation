@@ -2964,6 +2964,10 @@ Recommend not using a folder which is backed up real time. Eg: Dropbox, iCloud, 
     <value>Maximum file duration (seconds)</value>
     <comment>Configuration.MaximumFileDuration [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_MaximumFileSize" xml:space="preserve">
+    <value>Maximum file size (MB)</value>
+    <comment>Configuration.MaximumFileSize [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_MergeOpeningAndEndCredits" xml:space="preserve">
     <value>Merge Opening/End Credits into the following/preceding chapters</value>
     <comment>Configuration.MergeOpeningAndEndCredits [Description]. The English must match it.</comment>

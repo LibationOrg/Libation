@@ -286,23 +286,30 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 			converter.DownloadOptions is not DownloadOptions options)
 			return;
 
-		FitChaptersToAudio(options, aaxFile.Duration, splitIntoFiles: converter is AaxcDownloadMultiConverter);
+		FitChaptersToAudio(options, aaxFile.Duration, splitIntoFiles: converter is AaxcDownloadMultiConverter,
+			new DownloadOptions.SourceAudioFormat(aaxFile.AverageBitrate, aaxFile.TimeScale, aaxFile.AudioChannels));
 
 		if (options.Config.AllowLibationFixup)
 			FillMissingTags(tags, options.LibraryBook.Book, options.LibraryBookDto, options.ContentMetadata.ContentReference, options.DrmType, options.Config.UseBookDescriptionAsComment);
 	}
 
 	/// <summary>
-	/// Corrects the last chapter's end, then splits the chapters that are too long for one file. In that order,
-	/// because the correction can put the last chapter over the limit.
+	/// Corrects the last chapter's end, then splits the chapters that are too long for one file, then combines
+	/// chapters into files that fit the maximum file size. In that order, because the correction can put the last
+	/// chapter over the limit.
 	/// </summary>
-	internal static void FitChaptersToAudio(DownloadOptions options, TimeSpan fileDuration, bool splitIntoFiles)
+	internal static void FitChaptersToAudio(DownloadOptions options, TimeSpan fileDuration, bool splitIntoFiles, DownloadOptions.SourceAudioFormat? sourceAudio = null)
 	{
 		if (options.Config.AllowLibationFixup)
 			PadLastChapter(options, fileDuration);
 
 		if (splitIntoFiles)
+		{
 			options.SplitLongChapters();
+
+			if (sourceAudio is DownloadOptions.SourceAudioFormat sourceAudioFormat)
+				options.SplitChaptersBySize(sourceAudioFormat);
+		}
 	}
 
 	private static void PadLastChapter(DownloadOptions options, TimeSpan fileDuration)

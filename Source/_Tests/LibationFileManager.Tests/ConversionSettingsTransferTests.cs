@@ -53,6 +53,7 @@ public class ConversionSettingsTransferTests
 		config.SplitFilesByChapter = true;
 		config.MinimumFileDuration = 17;
 		config.MaximumFileDuration = 95;
+		config.MaximumFileSize = 190;
 		config.MergeOpeningAndEndCredits = true;
 		config.StripUnabridged = true;
 		config.UseBookDescriptionAsComment = true;
@@ -114,6 +115,7 @@ public class ConversionSettingsTransferTests
 		Assert.AreEqual(expected.SplitFilesByChapter, actual.SplitFilesByChapter);
 		Assert.AreEqual(expected.MinimumFileDuration, actual.MinimumFileDuration);
 		Assert.AreEqual(expected.MaximumFileDuration, actual.MaximumFileDuration);
+		Assert.AreEqual(expected.MaximumFileSize, actual.MaximumFileSize);
 		Assert.AreEqual(expected.MergeOpeningAndEndCredits, actual.MergeOpeningAndEndCredits);
 		Assert.AreEqual(expected.StripUnabridged, actual.StripUnabridged);
 		Assert.AreEqual(expected.UseBookDescriptionAsComment, actual.UseBookDescriptionAsComment);
@@ -298,6 +300,7 @@ public class ConversionSettingsTransferTests
 		Assert.IsNotNull(settings[nameof(Configuration.UseWidevine)]);
 		Assert.IsNotNull(settings[nameof(Configuration.Request_xHE_AAC)]);
 		Assert.IsNotNull(settings[nameof(Configuration.MaximumFileDuration)]);
+		Assert.IsNotNull(settings[nameof(Configuration.MaximumFileSize)]);
 	}
 
 	[TestMethod]
@@ -463,6 +466,8 @@ public class ConversionSettingsTransferTests
 	[DataRow("MinimumFileDuration", 121)]
 	[DataRow("MaximumFileDuration", -1)]
 	[DataRow("MaximumFileDuration", 7201)]
+	[DataRow("MaximumFileSize", -1)]
+	[DataRow("MaximumFileSize", 102401)]
 	public void Import_RejectsOutOfRangeNumbers(string settingName, int value)
 		=> AssertImportRejected($"Setting '{settingName}' must be between", root => ((JObject)root["settings"]!)[settingName] = value);
 
@@ -737,5 +742,16 @@ public class ConversionSettingsTransferTests
 		var root = ExportJObject(config);
 
 		Assert.AreEqual(7200, (int?)((JObject)root["settings"]!)["MaximumFileDuration"]);
+	}
+
+	[TestMethod]
+	public void Export_ClampsMaximumFileSizeToUiRange()
+	{
+		var config = Configuration.CreateMockInstance();
+		config.MaximumFileSize = 200_000;
+
+		var root = ExportJObject(config);
+
+		Assert.AreEqual(102400, (int?)((JObject)root["settings"]!)["MaximumFileSize"]);
 	}
 }
