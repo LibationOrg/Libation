@@ -3,12 +3,15 @@
 Removing a book from Libation does not throw it away. The book moves to a trash bin, where it stays until you
 restore it or delete it for good.
 
-Removing a book never touches your audio files. Everything on this page is about Libation's own record of a
-book, not the files it has downloaded.
+Removing a book in the GUI never touches your audio files, and neither does `libationcli remove` on its own. The one
+exception is the CLI's
+[`remove --delete-files`](/docs/advanced/command-line-interface#remove-books-from-the-library-remove) option,
+which you have to ask for. Everything else on this page is about Libation's own record of a book, not the files it
+has downloaded.
 
 ## Removing books
 
-Three ways, depending on how many books you mean:
+A few ways, depending on how many books you mean:
 
 - **Right-click one or more rows > Remove from library.** The usual way to remove a specific book.
 - **Visible Books > Remove from library...** Removes everything the current filter is showing, so you can
@@ -18,6 +21,8 @@ Three ways, depending on how many books you mean:
   Libation** and confirm, and the confirmation lists every title. If you have several accounts, **Remove Books
   from Some Accounts** only checks books from the accounts you pick. If the scan finds nothing at all in one
   account or marketplace but does in others, Libation tells you and leaves the books from there unchecked.
+- **CLI: `libationcli remove <ASIN>...`.** For Docker and headless installs, which have no grid to right-click.
+  See [Command Line Interface](/docs/advanced/command-line-interface#remove-books-from-the-library-remove).
 
 A removed book disappears from the grid, from search results, and from the counts in the status bar. That is
 the whole point, but it also means nothing about the main window will remind you the book exists.
@@ -57,6 +62,12 @@ The trash bin has its own search box, which is worth knowing if you have removed
 
 Podcast episodes are listed under their series, even when the series itself is not in the trash.
 
+There is no `restore` command in `libationcli` yet and the Trash Bin is a GUI window, so a headless install
+(LibationCli, Docker) currently has to restore a book from the GUI. A `restore` command may be added later.
+
+If you removed the book with [`remove --delete-files`](/docs/advanced/command-line-interface#remove-books-from-the-library-remove),
+its files are gone and it is marked **Download Pending** again, so the next `liberate` run downloads it once more.
+
 ## Removing a book for good
 
 **Permanently Delete from Libation**, in the same dialog, deletes Libation's record of the book instead of
@@ -66,8 +77,13 @@ This is worth understanding before you use it, because it does *less* to keep a 
 
 | | Book in the grid | Comes back on the next scan | Your audio files |
 |-|-|-|-|
-| **Removed** (in the trash) | No | No | Untouched |
+| **Removed** (in the trash) | No | No | Untouched, unless removed with `libationcli remove --delete-files` (then deleted) |
 | **Permanently deleted** | No, until the next scan | Yes, if it is still in your Audible account | Untouched |
+
+`remove --delete-files` deletes the files Libation finds for the removed books, except files shared with a book
+that stays in your library, and sets the books and PDFs back to **Download Pending**. If a book is marked
+**Downloaded** but none of its files can be found (for example because the drive is not mounted), it removes
+nothing and exits with an error. Without `--delete-files`, a removal only changes Libation's own record.
 
 Libation recognizes a removed book on the next scan and leaves it in the trash. A permanently deleted book is
 one it has never seen before, so it is imported again like any other new title.
