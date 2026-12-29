@@ -942,6 +942,15 @@ proximam perlustrationem bibliothecae</value>
   <data name="Enum_DownloadQuality_Normal" xml:space="preserve">
     <value>Ordinaria</value>
   </data>
+  <data name="Enum_EncoderQuality_Fast" xml:space="preserve">
+    <value>Celer</value>
+  </data>
+  <data name="Enum_EncoderQuality_High" xml:space="preserve">
+    <value>Altus</value>
+  </data>
+  <data name="Enum_EncoderQuality_Standard" xml:space="preserve">
+    <value>Usitatus</value>
+  </data>
   <data name="Enum_KnownDirectories_AppDir" xml:space="preserve">
     <value>Idem fasciculus unde Libation currit</value>
   </data>
@@ -972,14 +981,14 @@ proximam perlustrationem bibliothecae</value>
   <data name="Enum_Theme_System" xml:space="preserve">
     <value>Systema</value>
   </data>
-  <data name="ExceptionDisplay_InnerException" xml:space="preserve">
-    <value> exceptio interior</value>
-  </data>
   <data name="ExceptionDisplay_InnerException2" xml:space="preserve">
     <value>Exceptio interior: </value>
   </data>
-  <data name="ExceptionDisplay_Omitted" xml:space="preserve">
-    <value> omissa.</value>
+  <data name="ExceptionDisplay_OneOmitted" xml:space="preserve">
+    <value>{0} exceptio interior omissa est.</value>
+  </data>
+  <data name="ExceptionDisplay_SomeOmitted" xml:space="preserve">
+    <value>{0} exceptiones interiores omissae sunt.</value>
   </data>
   <data name="FindBetterQualityBooksDialog_ASIN" xml:space="preserve">
     <value>ASIN</value>
@@ -2017,6 +2026,20 @@ Nota ea quae in perscrutationes bibliothecae includantur.</value>
   <data name="MarketplacesUi_Titles" xml:space="preserve">
     <value>{0} - {1} tituli</value>
   </data>
+  <data name="MessageBoxAlertAdminDialog_GoToGithub" xml:space="preserve">
+    <value>Preme ut ad github eas</value>
+  </data>
+  <data name="MessageBoxAlertAdminDialog_OpenLogFilesFolder" xml:space="preserve">
+    <value>Preme ut fasciculum actorum aperias</value>
+  </data>
+  <data name="MessageBoxAlertAdminDialog_ReportSteps" xml:space="preserve">
+    <value>Si hunc errorem administratori nuntiare vis:
+
+Gradus 1: Ad paginam "issues" Libation in github i
+Gradus 2: Tabulas actorum tuas inveni
+Gradus 3: Pressionem "New issue" preme
+Gradus 4: Tabulas actorum tuas trahe et dimitte</value>
+  </data>
   <data name="MessageBoxViewModel_Abort" xml:space="preserve">
     <value>Desistere</value>
   </data>
@@ -2142,6 +2165,45 @@ Nota "In Praeceptis memini" ut optio tua in praeceptis Receptionis/Decryptionis 
   </data>
   <data name="ProcessBookViewModel_LicenseDeniedThrottled" xml:space="preserve">
     <value>Licentia negata (coercita)</value>
+  </data>
+  <data name="ProcessBookViewModel_LogAutomatedBackupError" xml:space="preserve">
+    <value>Conservatio automatica: error</value>
+  </data>
+  <data name="ProcessBookViewModel_LogCancelled" xml:space="preserve">
+    <value>{0}:  Processus abrogatus est - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogDiskFull" xml:space="preserve">
+    <value>{0}:  Discus plenus est. Spatium libera aut Libri / In cursu in Praeceptis muta. - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogError" xml:space="preserve">
+    <value>ERROR: {0}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogLicenseDenied" xml:space="preserve">
+    <value>{0}:  Licentia argumenti negata est. Rationem Audible tuam inspice num accessum ad hunc librum habeas. - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogPlusDenied" xml:space="preserve">
+    <value>{0}:  Licentia argumenti pro hoc libro catalogi Audible Plus negata est. Accessum in applicatione Audible inspice. Si luditur, recuperationem inscriptionis tenta: {2}. Usus gravis Plus etiam moram 24 ad 48 horarum, interdum aliquot dierum, postulare potest. - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogPossibleOutage" xml:space="preserve">
+    <value>{0}:  Licentia argumenti negata est. Intermissio temporaria officii fieri potest. Si applicatio Audible librum ludit, recuperationem inscriptionis tenta: {2}. Alioqui, exspectare 24 ad 48 horas, interdum aliquot dies, iuvare potest. - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogStepBegin" xml:space="preserve">
+    <value>{0} Gradus, Initium: {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogStepCompleted" xml:space="preserve">
+    <value>{0} Gradus, Perfectus: {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogThrottled" xml:space="preserve">
+    <value>{0}:  Audible cohibitionem nuntiat. Primum instrumenta Libation deinscribe et rationem iterum crea. Gradus recuperationis: {2}. Si perseverat, 24 ad 48 horas, interdum aliquot dies, exspecta. - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogThrottledRecovered" xml:space="preserve">
+    <value>{0}:  Audible cohibitionem in inscriptione vetere vel non-Widevine nuntiat. Libation praecepta ad Android + Widevine renovavit et rationem '{2}' ad reinscriptionem notavit. In proxima lustratione aut liberatione intra ut configurationem perficias. - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogValidationFailed" xml:space="preserve">
+    <value>{0}:  Comprobatio defecit - {1}</value>
+  </data>
+  <data name="ProcessBookViewModel_LogValidationFailedNoBook" xml:space="preserve">
+    <value>{0}:  Comprobatio defecit</value>
   </data>
   <data name="ProcessBookViewModel_NoAudioFilesToUpload" xml:space="preserve">
     <value>Nullae tabulae sonorae ad imponendum</value>
