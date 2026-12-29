@@ -282,6 +282,9 @@ To sign in with an Amazon account, close this window, open Settings &gt; Account
   <data name="AudiobookshelfSettingsVM_Connecting" xml:space="preserve">
     <value>Connecting...</value>
   </data>
+  <data name="AudiobookshelfSettingsVM_None" xml:space="preserve">
+    <value>(None)</value>
+  </data>
   <data name="AudiobookshelfSettingsVM_WarningTheAPITokenIsStored" xml:space="preserve">
     <value>Warning: The API token is stored as plaintext in Settings.json.</value>
   </data>
@@ -2769,6 +2772,14 @@ Order</value>
   <data name="Setting_AudiobookshelfLibraryId" xml:space="preserve">
     <value>Library</value>
     <comment>Configuration.AudiobookshelfLibraryId [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfPodcastFolderId" xml:space="preserve">
+    <value>Podcast Folder</value>
+    <comment>Configuration.AudiobookshelfPodcastFolderId [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfPodcastLibraryId" xml:space="preserve">
+    <value>Podcast Library</value>
+    <comment>Configuration.AudiobookshelfPodcastLibraryId [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_AudiobookshelfServerUrl" xml:space="preserve">
     <value>Server URL (base address only)</value>

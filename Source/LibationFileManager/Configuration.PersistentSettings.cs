@@ -411,6 +411,12 @@ public partial class Configuration
 
 	[Description("Folder")]
 	public string? AudiobookshelfFolderId { get => GetString(); set => SetString(value); }
+
+	[Description("Podcast Library")]
+	public string? AudiobookshelfPodcastLibraryId { get => GetString(); set => SetString(value); }
+
+	[Description("Podcast Folder")]
+	public string? AudiobookshelfPodcastFolderId { get => GetString(); set => SetString(value); }
 	#endregion
 
 	//[Description("Spatial audio codec:")]
