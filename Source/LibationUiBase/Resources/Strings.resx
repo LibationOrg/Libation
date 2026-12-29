@@ -2984,6 +2984,10 @@ Recommend not using a folder which is backed up real time. Eg: Dropbox, iCloud, 
     <value>Connection string for Postgresql</value>
     <comment>Configuration.PostgresqlConnectionString [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_ReplaceAccentedCharacters" xml:space="preserve">
+    <value>Replace accented characters with ASCII (ä→ae, ö→oe, ü→ue, ß→ss, é→e)</value>
+    <comment>Configuration.ReplaceAccentedCharacters [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_ReplacementCharacters" xml:space="preserve">
     <value>Edit how filename characters are replaced</value>
     <comment>Configuration.ReplacementCharacters [Description]. The English must match it.</comment>

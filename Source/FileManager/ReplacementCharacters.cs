@@ -169,6 +169,68 @@ public class ReplacementCharacters
 		}).ToArray();
 
 	public required IReadOnlyList<Replacement> Replacements { get; init; }
+
+	/// <summary>
+	/// When enabled, common accented Latin characters in file and folder names are transliterated
+	/// to plain ASCII letters (e.g. ä → ae, ö → oe, ü → ue, ß → ss, é → e). Off by default so
+	/// existing libraries keep their file names.
+	/// </summary>
+	public bool ReplaceAccentedCharacters { get; init; }
+
+	/// <summary>
+	/// Transliterations used when <see cref="ReplaceAccentedCharacters"/> is enabled. German umlauts
+	/// and ß use their common two-letter transliteration; other Latin letters with diacritics are
+	/// replaced with their unaccented base letter.
+	/// </summary>
+	public static IReadOnlyDictionary<char, string> AccentedCharacterReplacements { get; } = new Dictionary<char, string>
+	{
+		// German umlauts and sharp s
+		['ä'] = "ae", ['ö'] = "oe", ['ü'] = "ue", ['ß'] = "ss",
+		['Ä'] = "Ae", ['Ö'] = "Oe", ['Ü'] = "Ue", ['ẞ'] = "SS",
+		// Ligatures
+		['æ'] = "ae", ['Æ'] = "Ae",
+		['œ'] = "oe", ['Œ'] = "Oe",
+		// Other accented Latin letters, grouped by base letter
+		['á'] = "a", ['à'] = "a", ['â'] = "a", ['ã'] = "a", ['å'] = "a", ['ā'] = "a", ['ă'] = "a", ['ą'] = "a",
+		['Á'] = "A", ['À'] = "A", ['Â'] = "A", ['Ã'] = "A", ['Å'] = "A", ['Ā'] = "A", ['Ă'] = "A", ['Ą'] = "A",
+		['ç'] = "c", ['ć'] = "c", ['ĉ'] = "c", ['ċ'] = "c", ['č'] = "c",
+		['Ç'] = "C", ['Ć'] = "C", ['Ĉ'] = "C", ['Ċ'] = "C", ['Č'] = "C",
+		['ď'] = "d", ['đ'] = "d", ['ð'] = "d",
+		['Ď'] = "D", ['Đ'] = "D", ['Ð'] = "D",
+		['é'] = "e", ['è'] = "e", ['ê'] = "e", ['ë'] = "e", ['ē'] = "e", ['ĕ'] = "e", ['ė'] = "e", ['ę'] = "e", ['ě'] = "e",
+		['É'] = "E", ['È'] = "E", ['Ê'] = "E", ['Ë'] = "E", ['Ē'] = "E", ['Ĕ'] = "E", ['Ė'] = "E", ['Ę'] = "E", ['Ě'] = "E",
+		['ĝ'] = "g", ['ğ'] = "g", ['ġ'] = "g", ['ģ'] = "g",
+		['Ĝ'] = "G", ['Ğ'] = "G", ['Ġ'] = "G", ['Ģ'] = "G",
+		['ĥ'] = "h", ['ħ'] = "h",
+		['Ĥ'] = "H", ['Ħ'] = "H",
+		['í'] = "i", ['ì'] = "i", ['î'] = "i", ['ï'] = "i", ['ĩ'] = "i", ['ī'] = "i", ['ĭ'] = "i", ['į'] = "i", ['ı'] = "i",
+		['Í'] = "I", ['Ì'] = "I", ['Î'] = "I", ['Ï'] = "I", ['Ĩ'] = "I", ['Ī'] = "I", ['Ĭ'] = "I", ['Į'] = "I", ['İ'] = "I",
+		['ĵ'] = "j", ['Ĵ'] = "J",
+		['ķ'] = "k", ['Ķ'] = "K",
+		['ĺ'] = "l", ['ļ'] = "l", ['ľ'] = "l", ['ŀ'] = "l", ['ł'] = "l",
+		['Ĺ'] = "L", ['Ļ'] = "L", ['Ľ'] = "L", ['Ŀ'] = "L", ['Ł'] = "L",
+		['ñ'] = "n", ['ń'] = "n", ['ņ'] = "n", ['ň'] = "n", ['ŉ'] = "n", ['ŋ'] = "n",
+		['Ñ'] = "N", ['Ń'] = "N", ['Ņ'] = "N", ['Ň'] = "N", ['Ŋ'] = "N",
+		['ó'] = "o", ['ò'] = "o", ['ô'] = "o", ['õ'] = "o", ['ø'] = "o", ['ō'] = "o", ['ŏ'] = "o", ['ő'] = "o",
+		['Ó'] = "O", ['Ò'] = "O", ['Ô'] = "O", ['Õ'] = "O", ['Ø'] = "O", ['Ō'] = "O", ['Ŏ'] = "O", ['Ő'] = "O",
+		['ŕ'] = "r", ['ŗ'] = "r", ['ř'] = "r",
+		['Ŕ'] = "R", ['Ŗ'] = "R", ['Ř'] = "R",
+		['ś'] = "s", ['ŝ'] = "s", ['ş'] = "s", ['š'] = "s",
+		['Ś'] = "S", ['Ŝ'] = "S", ['Ş'] = "S", ['Š'] = "S",
+		['ţ'] = "t", ['ť'] = "t", ['ŧ'] = "t",
+		['Ţ'] = "T", ['Ť'] = "T", ['Ŧ'] = "T",
+		['þ'] = "th", ['Þ'] = "Th",
+		['ú'] = "u", ['ù'] = "u", ['û'] = "u", ['ũ'] = "u", ['ū'] = "u", ['ŭ'] = "u", ['ů'] = "u", ['ű'] = "u", ['ų'] = "u",
+		['Ú'] = "U", ['Ù'] = "U", ['Û'] = "U", ['Ũ'] = "U", ['Ū'] = "U", ['Ŭ'] = "U", ['Ů'] = "U", ['Ű'] = "U", ['Ų'] = "U",
+		['ý'] = "y", ['ÿ'] = "y", ['ŷ'] = "y",
+		['Ý'] = "Y", ['Ÿ'] = "Y", ['Ŷ'] = "Y",
+		['ź'] = "z", ['ż'] = "z", ['ž'] = "z",
+		['Ź'] = "Z", ['Ż'] = "Z", ['Ž'] = "Z"
+	};
+
+	public static bool TryGetAccentedReplacement(char character, out string replacement)
+		=> AccentedCharacterReplacements.TryGetValue(character, out replacement!);
+
 	private string DefaultReplacement => Replacements[0].ReplacementString;
 	private Replacement ForwardSlash => Replacements[1];
 	private Replacement BackSlash => Replacements[2];
@@ -220,6 +282,11 @@ public class ReplacementCharacters
 			if (r.CharacterToReplace == toReplace)
 				return r.ReplacementString;
 		}
+
+		//User-defined replacements take precedence over the optional accented-character transliterations.
+		if (ReplaceAccentedCharacters && TryGetAccentedReplacement(toReplace, out var accentedReplacement))
+			return accentedReplacement;
+
 		return DefaultReplacement;
 	}
 
@@ -241,7 +308,8 @@ public class ReplacementCharacters
 
 			if (CharIsPathInvalid(c)
 				|| invalidSlashes.Contains(c)
-				|| Replacements.Any(r => r.CharacterToReplace == c) /* Replace any other legal characters that the user wants. */)
+				|| Replacements.Any(r => r.CharacterToReplace == c) /* Replace any other legal characters that the user wants. */
+				|| (ReplaceAccentedCharacters && TryGetAccentedReplacement(c, out _)))
 			{
 				char preceding = i > 0 ? fileName[i - 1] : default;
 				char succeeding = i < fileName.Length - 1 ? fileName[i + 1] : default;
@@ -268,7 +336,8 @@ public class ReplacementCharacters
 					|| (    // Replace any other legal characters that the user wants.
 							c != Path.DirectorySeparatorChar
 							&& c != Path.AltDirectorySeparatorChar
-							&& Replacements.Any(r => r.CharacterToReplace == c)
+							&& (Replacements.Any(r => r.CharacterToReplace == c)
+								|| (ReplaceAccentedCharacters && TryGetAccentedReplacement(c, out _)))
 						)
 				)
 				&& !(   // replace all colons except drive letter designator on Windows

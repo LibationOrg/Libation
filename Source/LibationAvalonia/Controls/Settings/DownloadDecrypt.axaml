@@ -129,7 +129,7 @@
 			Label="{x:Static res:Strings.DownloadDecrypt_CustomFileNaming}">
 
 			<Grid
-				RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+				RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
 				ColumnDefinitions="*,Auto">
 
 				<Grid.Styles>
@@ -201,6 +201,15 @@
 					Margin="0"
 					Content="{Binding EditCharReplacementText}"
 					Click="EditCharReplacementButton_Click" />
+
+				<CheckBox
+					Grid.Row="7"
+					Grid.ColumnSpan="2"
+					Margin="0,5,0,0"
+					ToolTip.Tip="{Binding ReplaceAccentedCharactersTip}"
+					IsChecked="{Binding ReplaceAccentedCharacters, Mode=TwoWay}">
+					<TextBlock Text="{Binding ReplaceAccentedCharactersText}" />
+				</CheckBox>
 
 			</Grid>
 		</controls:GroupBox>
