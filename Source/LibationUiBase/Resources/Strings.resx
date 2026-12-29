@@ -3045,6 +3045,14 @@ Recommend not using a folder which is backed up real time. Eg: Dropbox, iCloud, 
     <value>Set cover art as the folder's icon.</value>
     <comment>Configuration.UseCoverAsFolderIcon [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_UseSeriesNameForPodcastAlbum" xml:space="preserve">
+    <value>Use series name as the Album tag for podcast episodes</value>
+    <comment>Configuration.UseSeriesNameForPodcastAlbum [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_UseSeriesNumberForPodcastTrack" xml:space="preserve">
+    <value>Use series number as the Track tag for podcast episodes</value>
+    <comment>Configuration.UseSeriesNumberForPodcastTrack [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_UseWebView" xml:space="preserve">
     <value>Use Libation's built-in web browser to log into Audible?</value>
     <comment>Configuration.UseWebView [Description]. The English must match it.</comment>

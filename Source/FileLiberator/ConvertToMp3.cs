@@ -1,4 +1,5 @@
 using AAXClean;
+using AaxDecrypter;
 using AAXClean.Codecs;
 using DataLayer;
 using Dinah.Core.ErrorHandling;
@@ -75,17 +76,23 @@ public class ConvertToMp3 : AudioDecodable, IProcessable<ConvertToMp3>
 
 				var lameConfig = DownloadOptions.GetLameOptions(Configuration);
 				var chapters = m4bBook.GetChaptersFromMetadata();
+				var podcastId3Tags = libraryBook.Book.GetPodcastId3Tags(Configuration);
+				// A split .m4b part already carries its own part number (e.g. 2/3), which must be kept
+				// instead of being replaced by the episode-wide series number.
+				if (m4bBook.MetadataItems.TrackNumber is { } sourceTrackNumber)
+					podcastId3Tags = WithoutTrackOverrideForSplitPart(podcastId3Tags, sourceTrackNumber.TotalTracks);
 				//Finishing configuring lame encoder.
 				AaxDecrypter.MpegUtil.ConfigureLameOptions(
 					m4bBook,
 					lameConfig,
 					Configuration.LameDownsampleMono,
 					Configuration.LameMatchSourceBR,
-					chapters);
+					chapters,
+					podcastId3Tags);
 
-				if (m4bBook.MetadataItems.TrackNumber is { } trackNum && lameConfig.ID3 is not null)
+				if (podcastId3Tags?.Track is null && m4bBook.MetadataItems.TrackNumber is { } trackNum && lameConfig.ID3 is not null)
 				{
-					lameConfig.ID3.Track = trackNum.TotalTracks > 0 ? $"{trackNum.Track}/{trackNum.TotalTracks}" : trackNum.Track.ToString();
+					lameConfig.ID3.Track = FormatTrackNumber(trackNum.Track, trackNum.TotalTracks);
 				}
 
 				long currentFileNumBytesProcessed = 0;
@@ -201,6 +208,18 @@ public class ConvertToMp3 : AudioDecodable, IProcessable<ConvertToMp3>
 				TotalBytesToReceive = totalInputSize
 			});
 	}
+	/// <summary>
+	/// A split .m4b part carries its own part number in its Track tag, so the podcast track override
+	/// only applies to an unsplit source file. The Album override still applies to every part.
+	/// </summary>
+	internal static PodcastId3Tags? WithoutTrackOverrideForSplitPart(PodcastId3Tags? podcastId3Tags, int totalTracks)
+		=> totalTracks > 1 && podcastId3Tags?.Track is not null
+			? podcastId3Tags with { Track = null }
+			: podcastId3Tags;
+
+	internal static string FormatTrackNumber(int trackNumber, int totalTracks)
+		=> totalTracks > 0 ? $"{trackNumber}/{totalTracks}" : trackNumber.ToString();
+
 	public static ConvertToMp3 Create(Configuration config) => new() { Configuration = config };
 	private ConvertToMp3() { }
 }
