@@ -787,11 +787,29 @@ Please attach that file when reporting this issue.</value>
   <data name="DownloadDecryptSettingsVM_Rolling24HoursNotACalendar" xml:space="preserve">
     <value>Rolling 24 hours, not a calendar day. Only downloads Libation completes are counted; books you download from the Audible app or website are not.</value>
   </data>
+  <data name="DownloadDecrypt_AllFiles" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="DownloadDecrypt_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="DownloadDecrypt_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
   <data name="DownloadDecrypt_CustomFileNaming" xml:space="preserve">
     <value>Custom File Naming</value>
   </data>
   <data name="DownloadDecrypt_Edit" xml:space="preserve">
     <value>Edit</value>
+  </data>
+  <data name="DownloadDecrypt_PostProcessingScript" xml:space="preserve">
+    <value>Post-processing script</value>
+  </data>
+  <data name="DownloadDecrypt_ScriptsAndPrograms" xml:space="preserve">
+    <value>Scripts and programs</value>
+  </data>
+  <data name="DownloadDecrypt_SelectPostProcessingScript" xml:space="preserve">
+    <value>Select post-processing script</value>
   </data>
   <data name="DownloadDecrypt_TemporaryFilesLocation" xml:space="preserve">
     <value>Temporary Files Location</value>
@@ -2979,6 +2997,10 @@ Recommend not using a folder which is backed up real time. Eg: Dropbox, iCloud, 
   <data name="Setting_OverwriteExisting" xml:space="preserve">
     <value>Overwrite existing files if they already exist?</value>
     <comment>Configuration.OverwriteExisting [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_PostProcessingScript" xml:space="preserve">
+    <value>Optional script to run after each audiobook finishes downloading. Leave blank to disable.</value>
+    <comment>Configuration.PostProcessingScript [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_PostgresqlConnectionString" xml:space="preserve">
     <value>Connection string for Postgresql</value>

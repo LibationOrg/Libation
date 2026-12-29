@@ -29,6 +29,7 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 		InProgressDirectory = config.InProgress;
 		UseCoverAsFolderIcon = config.UseCoverAsFolderIcon;
 		SaveMetadataToFile = config.SaveMetadataToFile;
+		PostProcessingScript = config.PostProcessingScript ?? "";
 
 		_dailyDownloadLimit = DailyDownloadLimitScopes.SingleOrDefault(s => s.Value == config.DailyDownloadLimit) ?? DailyDownloadLimitScopes[0];
 		_dailyDownloadLimitQuantity = config.DailyDownloadLimitQuantity;
@@ -60,6 +61,7 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 
 		config.UseCoverAsFolderIcon = UseCoverAsFolderIcon;
 		config.SaveMetadataToFile = SaveMetadataToFile;
+		config.PostProcessingScript = string.IsNullOrWhiteSpace(PostProcessingScript) ? null : PostProcessingScript.Trim();
 
 		config.DailyDownloadLimit = DailyDownloadLimit?.Value ?? config.DailyDownloadLimit;
 		config.DailyDownloadLimitQuantity = DailyDownloadLimitQuantity;
@@ -127,6 +129,8 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 		? Strings.DownloadDecryptSettingsVM_CoverAsFolderIconOnLinuxTip
 		: null;
 	public string SaveMetadataToFileText { get; } = SettingsText.Label(nameof(Configuration.SaveMetadataToFile));
+	public string PostProcessingScriptText { get; } = SettingsText.Label(nameof(Configuration.PostProcessingScript));
+	public string PostProcessingScriptTip { get; } = Configuration.GetHelpText(nameof(Configuration.PostProcessingScript));
 	public string BadBookGroupboxText { get; } = SettingsText.Label(nameof(Configuration.BadBook));
 	public string BadBookAskText { get; } = SettingsText.Of(Configuration.BadBookAction.Ask);
 	public string BadBookAbortText { get; } = SettingsText.Of(Configuration.BadBookAction.Abort);
@@ -155,6 +159,7 @@ public class DownloadDecryptSettingsVM : ViewModelBase
 		SaveMetadataToFile = config.SaveMetadataToFile;
 	}
 	public bool SaveMetadataToFile { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+	public string PostProcessingScript { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 
 	public bool BadBookAsk { get; set; }
 	public bool BadBookAbort { get; set; }
