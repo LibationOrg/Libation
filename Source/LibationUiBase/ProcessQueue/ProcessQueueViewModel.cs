@@ -238,6 +238,42 @@ public class ProcessQueueViewModel : ReactiveObject
 		return false;
 	}
 
+	/// <summary>
+	/// Queues wishlist and unavailable Plus preview saves on the same process queue as downloads.
+	/// A book that is already queued is left alone.
+	/// </summary>
+	public async Task<bool> QueueSaveWishlistAsync(IList<LibraryBook> libraryBooks, Configuration? config = null)
+	{
+		config ??= Configuration.Instance;
+		if (!await IsBooksDirectoryValidAsync(config))
+			return false;
+
+		try
+		{
+			WishlistBookSaver.EnsurePreviewFolderAvailable();
+		}
+		catch (Exception ex)
+		{
+			Serilog.Log.Logger.Error(ex, "Preview save not queued: the preview folder is not available.");
+			await MessageBoxBase.Show(
+				ex.Message,
+				Strings.ProcessQueueViewModel_PreviewFolderUnavailable,
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Error);
+			return false;
+		}
+
+		var unsaved = WishlistBookSaver.GetUnsavedWishlistBooks(libraryBooks)
+			.Where(lb => WishlistBookSaver.ShouldSavePreviewNow(lb))
+			.ToArray();
+		if (unsaved.Length == 0)
+			return false;
+
+		var queued = 0;
+		RunOnQueueUiThread(() => queued = addSaveWishlistCore(unsaved, config));
+		return queued > 0;
+	}
+
 	public async Task<bool> QueueConvertToMp3Async(IList<LibraryBook> libraryBooks, Configuration? config = null)
 	{
 		config ??= Configuration.Instance;
@@ -379,6 +415,16 @@ public class ProcessQueueViewModel : ReactiveObject
 		{
 			var item = libraryBooks[0];
 
+			if (item.IsWishList)
+			{
+				Serilog.Log.Logger.Warning("Download not queued: {libraryBook} is a wishlist title.", item.LogFriendly());
+				await MessageBoxBase.Show(
+					Strings.ProcessQueueViewModel_ThisTitleIsOnYourAudibleWishlist,
+					Strings.ProcessQueueViewModel_WishlistTitle,
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Information);
+				return false;
+			}
 			if (item.AbsentFromLastScan)
 			{
 				Serilog.Log.Logger.Warning("Download not queued: {libraryBook} is absent from the last library scan.", item.LogFriendly());
@@ -573,6 +619,20 @@ public class ProcessQueueViewModel : ReactiveObject
 
 		ProcessBookViewModel Create(LibraryBook entry)
 			=> new ProcessBookViewModel(entry, config, _badBookSession).AddDownloadDecryptBook().AddDownloadPdf().AddUploadToAudiobookshelf();
+	}
+
+	private int addSaveWishlistCore(IList<LibraryBook> entries, Configuration config)
+	{
+		var procs = entries.Where(e => !IsBookInQueue(e)).Select(Create).ToArray();
+		Serilog.Log.Logger.Information("Queueing {count} books to save preview info", procs.Length);
+		if (procs.Length < entries.Count)
+			Serilog.Log.Logger.Information("{count} of the requested preview saves are already in the queue and were not added again", entries.Count - procs.Length);
+		if (procs.Length > 0)
+			AddToQueue(procs);
+		return procs.Length;
+
+		ProcessBookViewModel Create(LibraryBook entry)
+			=> new ProcessBookViewModel(entry, config, _badBookSession).AddSaveWishlistInfo();
 	}
 
 	private void AddConvertMp3(IList<LibraryBook> entries, Configuration config)
@@ -902,7 +962,7 @@ public class ProcessQueueViewModel : ReactiveObject
 								MessageBoxButtons.OK,
 								MessageBoxIcon.Warning);
 					}
-					else if (result == ProcessBookResult.FailedSkip)
+					else if (result == ProcessBookResult.FailedSkip && !book.IsWishlistSave)
 					{
 						await book.LibraryBook.UpdateBookStatusAsync(LiberatedStatus.Error);
 					}
@@ -981,8 +1041,23 @@ public class ProcessQueueViewModel : ReactiveObject
 					continue;
 				}
 
+				// A wishlist save and a real download must never run at the same time. While a
+				// preview save is in flight, hold the rest of the queue until it finishes.
+				if (Queue.GetActive().OfType<ProcessBookViewModel>().Any(book => book.IsWishlistSave))
+				{
+					if (activeTasks.Count > 0)
+						await Task.WhenAny(activeTasks);
+					continue;
+				}
+
 				if (Queue.TryDequeueNext(out var nextBook))
 				{
+					// Preview saves take the queue exclusively: wait for any in-flight downloads
+					// before starting one, and the check above keeps later books from starting
+					// until the save finishes.
+					if (nextBook.IsWishlistSave && activeTasks.Count > 0)
+						await Task.WhenAll(activeTasks);
+
 					// Checked as a book is about to start rather than at queueing time, so the queue keeps
 					// its contents and the user can raise or turn off the limit mid-run. It belongs in this
 					// single dispatch loop and not inside the book task: the gate decides whether a book may

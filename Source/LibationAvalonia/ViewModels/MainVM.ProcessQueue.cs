@@ -1,6 +1,8 @@
 ﻿using DataLayer;
 using Dinah.Core;
+using FileLiberator;
 using LibationFileManager;
+using LibationUiBase.Forms;
 using LibationUiBase.GridView;
 using ReactiveUI;
 using System;
@@ -29,12 +31,25 @@ partial class MainVM
 	{
 		var collapseState = !Configuration.Instance.GetNonString(defaultValue: true, nameof(QueueOpen));
 		setQueueCollapseState(collapseState);
+		ProcessQueue.ProcessEnd += (_, book) =>
+		{
+			if (!book.IsWishlistSave)
+				return;
+			RefreshWishlistEntry(book.LibraryBook);
+			RefreshWishlistSaveMenu();
+		};
 	}
 
 	public async void LiberateClicked(System.Collections.Generic.IList<LibraryBook> libraryBooks, Configuration config)
 	{
 		try
 		{
+			if (libraryBooks.Count == 1 && WishlistBookSaver.CanSavePreview(libraryBooks[0]))
+			{
+				await HandleWishlistClickAsync(libraryBooks[0], config);
+				return;
+			}
+
 			if (await ProcessQueue.QueueDownloadDecryptAsync(libraryBooks, config))
 				setQueueCollapseState(false);
 			else if (libraryBooks.Count == 1 && libraryBooks[0].Book.AudioExists)
@@ -103,4 +118,38 @@ partial class MainVM
 	}
 
 	public void ToggleQueueHideBtn() => setQueueCollapseState(QueueOpen);
+
+	private async Task HandleWishlistClickAsync(LibraryBook libraryBook, Configuration config)
+	{
+		try
+		{
+			libraryBook = WishlistBookSaver.RefreshLibraryBook(libraryBook);
+			if (WishlistBookSaver.IsSaved(libraryBook) || WishlistBookSaver.FolderHasFullAudiobook(WishlistBookSaver.GetSavedDirectory(libraryBook)))
+			{
+				var (openFolder, directory) = await WishlistBookSaver.HandleClickAsync(libraryBook);
+				RefreshWishlistEntry(libraryBook);
+
+				if (openFolder && (string.IsNullOrWhiteSpace(directory) || !Go.To.Folder(directory)))
+				{
+					var suffix = string.IsNullOrWhiteSpace(directory) ? "" : $":\r\n{directory}";
+					await MessageBox.Show(string.Format(Strings.MainVM_WishlistFolderNotFound, suffix));
+				}
+				return;
+			}
+
+			if (await ProcessQueue.QueueSaveWishlistAsync([libraryBook], config))
+				setQueueCollapseState(false);
+		}
+		catch (Exception ex)
+		{
+			Serilog.Log.Logger.Error(ex, "Could not save wishlist files for {libraryBook}", libraryBook);
+			await MessageBox.Show(string.Format(Strings.MainVM_CouldNotSaveWishlistFiles, ex.Message), Strings.MainVM_Wishlist, MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
+	}
+
+	private void RefreshWishlistEntry(LibraryBook libraryBook)
+	{
+		var entry = ProductsDisplay.FindBookEntry(libraryBook.Book.AudibleProductId);
+		entry?.Liberate?.Invalidate(nameof(LibationUiBase.GridView.EntryStatus.ButtonImage), nameof(LibationUiBase.GridView.EntryStatus.ToolTip));
+	}
 }

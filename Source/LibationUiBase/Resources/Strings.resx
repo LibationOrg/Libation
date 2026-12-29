@@ -938,6 +938,30 @@ PDF downloaded</value>
 because it wasn&apos;t found during
 the most recent library scan</value>
   </data>
+  <data name="EntryStatus_UnavailablePlusMetadataSaved" xml:space="preserve">
+    <value>Unavailable Plus metadata saved&#xD;
+Click to open folder</value>
+  </data>
+  <data name="EntryStatus_UnavailablePlusTitle" xml:space="preserve">
+    <value>Unavailable Plus title&#xD;
+Click to save metadata and preview</value>
+  </data>
+  <data name="EntryStatus_Wishlist" xml:space="preserve">
+    <value>Wishlist&#xD;
+Click to save metadata</value>
+  </data>
+  <data name="EntryStatus_WishlistMetadataSaved" xml:space="preserve">
+    <value>Wishlist metadata saved&#xD;
+Click to open folder</value>
+  </data>
+  <data name="EntryStatus_WishlistPlus" xml:space="preserve">
+    <value>Wishlist (Plus)&#xD;
+Click to save metadata</value>
+  </data>
+  <data name="EntryStatus_WishlistPlusMetadataSaved" xml:space="preserve">
+    <value>Wishlist (Plus) metadata saved&#xD;
+Click to open folder</value>
+  </data>
   <data name="Enum_BadBookAction_Abort" xml:space="preserve">
     <value>Stop processing books.</value>
     <comment>Configuration.BadBookAction.Abort. The English must match its [Description], or its name if it has none.</comment>
@@ -1659,6 +1683,9 @@ Copy the current url from your browser&apos;s address bar and paste it here: </v
   <data name="MainVM_AllPDFsHaveBeenDownloaded" xml:space="preserve">
     <value>All PDFs have been downloaded</value>
   </data>
+  <data name="MainVM_AllPreviewInfoHasBeenSaved" xml:space="preserve">
+    <value>All preview info has been saved</value>
+  </data>
   <data name="MainVM_AllVisibleBooksAreLiberated" xml:space="preserve">
     <value>All visible books are liberated</value>
   </data>
@@ -1717,6 +1744,16 @@ Copy the current url from your browser&apos;s address bar and paste it here: </v
   </data>
   <data name="MainVM_ConvertAllM4bMp3" xml:space="preserve">
     <value>Convert all M4b =&gt; Mp3?</value>
+  </data>
+  <data name="MainVM_CouldNotSavePreviewInfo" xml:space="preserve">
+    <value>Could not save preview info.&#xD;
+{0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="MainVM_CouldNotSaveWishlistFiles" xml:space="preserve">
+    <value>Could not save wishlist files.&#xD;
+{0}</value>
+    <comment>{0} = error message</comment>
   </data>
   <data name="MainVM_EditQuickFilters" xml:space="preserve">
     <value>_Edit quick filters...</value>
@@ -1788,6 +1825,9 @@ Copy the current url from your browser&apos;s address bar and paste it here: </v
     <value>PDF Only Backups: {0} remaining</value>
     <comment>{0} = count</comment>
   </data>
+  <data name="MainVM_PreviewInfo" xml:space="preserve">
+    <value>Preview info</value>
+  </data>
   <data name="MainVM_Remove1BookFromLibation" xml:space="preserve">
     <value>Remove 1 Book from Libation</value>
   </data>
@@ -1815,6 +1855,13 @@ Copy the current url from your browser&apos;s address bar and paste it here: </v
   </data>
   <data name="MainVM_ReplaceTags" xml:space="preserve">
     <value>Replace tags?</value>
+  </data>
+  <data name="MainVM_SaveAllPreviewInfo0" xml:space="preserve">
+    <value>Save all preview info: 0</value>
+  </data>
+  <data name="MainVM_SaveAllPreviewInfoRemaining" xml:space="preserve">
+    <value>Save all preview info: {0} remaining</value>
+    <comment>{0} = count</comment>
   </data>
   <data name="MainVM_ScanLibrary" xml:space="preserve">
     <value>Scan Library</value>
@@ -1865,6 +1912,13 @@ New: {1}</value>
   </data>
   <data name="MainVM_WhereToExportLibrary" xml:space="preserve">
     <value>Where to export Library</value>
+  </data>
+  <data name="MainVM_Wishlist" xml:space="preserve">
+    <value>Wishlist</value>
+  </data>
+  <data name="MainVM_WishlistFolderNotFound" xml:space="preserve">
+    <value>Wishlist folder not found{0}</value>
+    <comment>{0} = suffix</comment>
   </data>
   <data name="MainWindow_About" xml:space="preserve">
     <value>About...</value>
@@ -2460,10 +2514,18 @@ Only books already downloaded to the Books folder can be uploaded to Audiobooksh
   <data name="ProcessQueueViewModel_PleaseChooseABooksLocationFolder" xml:space="preserve">
     <value>Please choose a &quot;Books location&quot; folder in the Settings menu.</value>
   </data>
+  <data name="ProcessQueueViewModel_PreviewFolderUnavailable" xml:space="preserve">
+    <value>Preview folder unavailable</value>
+  </data>
   <data name="ProcessQueueViewModel_ThisTitleIsMarkedAbsentFrom" xml:space="preserve">
     <value>This title is marked absent from your last library scan.
 
 Run Scan (or `libationcli scan`) so Libation can refresh your library, then try again.</value>
+  </data>
+  <data name="ProcessQueueViewModel_ThisTitleIsOnYourAudibleWishlist" xml:space="preserve">
+    <value>This title is on your Audible wishlist and is not in your library.
+
+Click the wishlist button to save its folder, metadata, cover, and sample.</value>
   </data>
   <data name="ProcessQueueViewModel_UnableToReadBooksDirectory" xml:space="preserve">
     <value>Unable to Read Books Directory</value>
@@ -2472,6 +2534,9 @@ Run Scan (or `libationcli scan`) so Libation can refresh your library, then try 
     <value>The downloaded books you selected are already in the queue.
 
 Wait for them to finish, or cancel the current queue, then try the upload again.</value>
+  </data>
+  <data name="ProcessQueueViewModel_WishlistTitle" xml:space="preserve">
+    <value>Wishlist title</value>
   </data>
   <data name="ProductsDisplayViewModel_AreYouSureYouWantTo" xml:space="preserve">
     <value>Are you sure you want to remove {0} from Libation&apos;s library?</value>
@@ -2774,6 +2839,10 @@ Order</value>
     <value>Server URL (base address only)</value>
     <comment>Configuration.AudiobookshelfServerUrl [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_AutoAddPlusWishlistBooks" xml:space="preserve">
+    <value>Automatically add Audible Plus wishlist titles to your library? When checked, Plus titles on your wishlist are added so they can be downloaded like other Plus books. Titles that cannot be added stay on the wishlist.</value>
+    <comment>Configuration.AutoAddPlusWishlistBooks [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_AutoDownloadEpisodes" xml:space="preserve">
     <value>Auto download books? After scan, download new books in 'checked' accounts.</value>
     <comment>Configuration.AutoDownloadEpisodes [Description]. The English must match it.</comment>
@@ -3003,6 +3072,10 @@ Recommend not using a folder which is backed up real time. Eg: Dropbox, iCloud, 
   <data name="Setting_SavePodcastsToParentFolder" xml:space="preserve">
     <value>Save all podcast episodes in a series to the series parent folder?</value>
     <comment>Configuration.SavePodcastsToParentFolder [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ScanWishlist" xml:space="preserve">
+    <value>Include Audible wishlist titles when scanning? When checked, wishlist titles appear in your library and can be filtered separately.</value>
+    <comment>Configuration.ScanWishlist [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_ShowImportedStats" xml:space="preserve">
     <value>Show number of newly imported titles? When unchecked, no pop-up will appear after library scan.</value>

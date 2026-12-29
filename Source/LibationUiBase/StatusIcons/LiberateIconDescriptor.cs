@@ -13,7 +13,9 @@ public enum LiberateIconKind
 	/// <summary>A series row which can be collapsed.</summary>
 	SeriesExpanded,
 	/// <summary>A book whose download errored.</summary>
-	Error
+	Error,
+	/// <summary>A title imported from the Audible wishlist.</summary>
+	Wishlist
 }
 
 /// <summary>Which of the stoplight's three lamps is lit.</summary>
@@ -34,7 +36,7 @@ public enum PdfOverlay { None, Downloaded, NotDownloaded }
 /// shares one cache entry instead of one per lamp/PDF/Plus combination.
 /// </para>
 /// </remarks>
-public readonly record struct LiberateIconDescriptor(LiberateIconKind Kind, StoplightLamp Lamp, PdfOverlay Pdf, bool IsPlus, bool IsDark)
+public readonly record struct LiberateIconDescriptor(LiberateIconKind Kind, StoplightLamp Lamp, PdfOverlay Pdf, bool IsPlus, bool IsDark, bool IsSaved = false)
 {
 	public static LiberateIconDescriptor ForBook(StoplightLamp lamp, PdfOverlay pdf, bool isPlus, bool isDark)
 		=> new(LiberateIconKind.Book, lamp, pdf, isPlus, isDark);
@@ -44,6 +46,9 @@ public readonly record struct LiberateIconDescriptor(LiberateIconKind Kind, Stop
 
 	public static LiberateIconDescriptor ForError(bool isDark)
 		=> new(LiberateIconKind.Error, default, default, default, isDark);
+
+	public static LiberateIconDescriptor ForWishlist(bool isPlus, bool isSaved, bool isDark)
+		=> new(LiberateIconKind.Wishlist, default, default, isPlus, isDark, isSaved);
 
 	/// <summary>Every icon the Liberate column can display.</summary>
 	public static IEnumerable<LiberateIconDescriptor> All()
@@ -58,6 +63,10 @@ public readonly record struct LiberateIconDescriptor(LiberateIconKind Kind, Stop
 			yield return ForSeries(expanded: false, isDark);
 			yield return ForSeries(expanded: true, isDark);
 			yield return ForError(isDark);
+			yield return ForWishlist(isPlus: false, isSaved: false, isDark);
+			yield return ForWishlist(isPlus: true, isSaved: false, isDark);
+			yield return ForWishlist(isPlus: false, isSaved: true, isDark);
+			yield return ForWishlist(isPlus: true, isSaved: true, isDark);
 		}
 	}
 }

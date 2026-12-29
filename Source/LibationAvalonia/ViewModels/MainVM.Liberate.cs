@@ -1,8 +1,10 @@
 ﻿using ApplicationServices;
 using Avalonia.Threading;
 using DataLayer;
+using FileLiberator;
 using LibationFileManager;
 using LibationUiBase.Forms;
+using ReactiveUI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,6 +46,41 @@ partial class MainVM
 		var books = await Task.Run(() => DbContexts.GetLibrary_Flat_NoTracking());
 		if (await ProcessQueue.QueueDownloadPdfAsync(books))
 			setQueueCollapseState(false);
+	}
+
+	public string WishlistSaveToolStripText { get; private set; } = Strings.MainVM_SaveAllPreviewInfo0;
+	public bool AnyUnsavedWishlistBooks { get; private set; }
+
+	public async Task SaveAllWishlistMetadataAsync()
+	{
+		try
+		{
+			var library = await Task.Run(() => DbContexts.GetLibrary_Flat_NoTracking());
+			var unsaved = WishlistBookSaver.GetUnsavedWishlistBooks(library);
+			RefreshWishlistSaveMenu(library);
+			if (unsaved.Count == 0)
+				return;
+
+			if (await ProcessQueue.QueueSaveWishlistAsync(unsaved.ToArray()))
+				setQueueCollapseState(false);
+		}
+		catch (Exception ex)
+		{
+			Serilog.Log.Logger.Error(ex, "Could not save wishlist info for the library");
+			await MessageBox.Show(string.Format(Strings.MainVM_CouldNotSavePreviewInfo, ex.Message), Strings.MainVM_PreviewInfo, MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
+	}
+
+	internal void RefreshWishlistSaveMenu(IEnumerable<LibraryBook>? libraryBooks = null)
+	{
+		var books = libraryBooks ?? DbContexts.GetLibrary_Flat_NoTracking();
+		var remaining = WishlistBookSaver.GetUnsavedWishlistBooks(books).Count;
+		AnyUnsavedWishlistBooks = remaining > 0;
+		WishlistSaveToolStripText = remaining > 0
+			? string.Format(Strings.MainVM_SaveAllPreviewInfoRemaining, remaining)
+			: Strings.MainVM_AllPreviewInfoHasBeenSaved;
+		this.RaisePropertyChanged(nameof(AnyUnsavedWishlistBooks));
+		this.RaisePropertyChanged(nameof(WishlistSaveToolStripText));
 	}
 
 	public async Task ConvertAllToMp3Async()

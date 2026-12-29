@@ -490,6 +490,12 @@ public partial class ProductsDisplay : UserControl
 
 	internal List<LibraryBook> GetVisible() => productsGrid.GetVisibleBookEntries().ToList();
 
+	internal void RefreshWishlistEntry(LibraryBook libraryBook)
+	{
+		var entry = productsGrid.GetAllBookEntries().FirstOrDefault(e => e.LibraryBook.Book.AudibleProductId == libraryBook.Book.AudibleProductId);
+		entry?.Liberate?.Invalidate(nameof(EntryStatus.ButtonImage), nameof(EntryStatus.ToolTip));
+	}
+
 	private void productsGrid_VisibleCountChanged(object sender, int count)
 	{
 		VisibleCountChanged?.Invoke(this, count);
@@ -497,8 +503,9 @@ public partial class ProductsDisplay : UserControl
 
 	private void productsGrid_LiberateClicked(LibraryBookEntry liveGridEntry)
 	{
-		if (liveGridEntry.LibraryBook.Book.UserDefinedItem.BookStatus is not LiberatedStatus.Error
-			&& liveGridEntry.Liberate?.IsUnavailable is false)
+		if (WishlistBookSaver.CanSavePreview(liveGridEntry.LibraryBook)
+			|| (liveGridEntry.LibraryBook.Book.UserDefinedItem.BookStatus is not LiberatedStatus.Error
+				&& liveGridEntry.Liberate?.IsUnavailable is false))
 			LiberateClicked?.Invoke(this, [liveGridEntry.LibraryBook], Configuration.Instance);
 	}
 

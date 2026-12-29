@@ -1,6 +1,7 @@
 ﻿using ApplicationServices;
 using DataLayer;
 using Dinah.Core;
+using FileLiberator;
 using LibationFileManager;
 using LibationUiBase.StatusIcons;
 using System;
@@ -59,18 +60,24 @@ public class EntryStatus : ReactiveObject, IComparable
 	public object? ButtonImage => GetAndCacheIcon(GetLiberateIconDescriptor());
 	public string ToolTip => GetTooltip();
 	private Book Book { get; }
+	private LibraryBook LibraryBook { get; }
 
 	private DateTime lastBookUpdate;
 	private LiberatedStatus bookStatus;
+	private DateTime lastWishlistSaveCheck;
+	private bool wishlistSaved;
 	private readonly bool isAbsent;
 	private readonly bool isAudiblePlus;
+	private readonly bool isWishList;
 	private static readonly Dictionary<LiberateIconDescriptor, object?> iconCache = [];
 
 	internal EntryStatus(LibraryBook libraryBook)
 	{
-		Book = ArgumentValidator.EnsureNotNull(libraryBook, nameof(libraryBook)).Book;
+		LibraryBook = ArgumentValidator.EnsureNotNull(libraryBook, nameof(libraryBook));
+		Book = libraryBook.Book;
 		isAbsent = libraryBook.AbsentFromLastScan is true;
 		isAudiblePlus = libraryBook.IsAudiblePlus;
+		isWishList = libraryBook.IsWishList;
 		IsEpisode = Book.ContentType is ContentType.Episode;
 		IsSeries = Book.ContentType is ContentType.Parent;
 	}
@@ -79,6 +86,7 @@ public class EntryStatus : ReactiveObject, IComparable
 	public void Invalidate(params string[] properties)
 	{
 		lastBookUpdate = default;
+		lastWishlistSaveCheck = default;
 		foreach (var property in properties)
 			RaisePropertyChanged(property);
 	}
@@ -104,12 +112,15 @@ public class EntryStatus : ReactiveObject, IComparable
 		else return PdfStatus.Value.CompareTo(second.PdfStatus.Value);
 	}
 
-	private LiberateIconDescriptor GetLiberateIconDescriptor()
+	internal LiberateIconDescriptor GetLiberateIconDescriptor()
 	{
 		var isDark = BaseUtil.IsDarkMode();
 
 		if (IsSeries)
 			return LiberateIconDescriptor.ForSeries(Expanded, isDark);
+
+		if (CanSavePreview())
+			return LiberateIconDescriptor.ForWishlist(isAudiblePlus, IsWishlistSaved(), isDark);
 
 		if (BookStatus == LiberatedStatus.Error)
 			return LiberateIconDescriptor.ForError(isDark);
@@ -138,6 +149,22 @@ public class EntryStatus : ReactiveObject, IComparable
 	{
 		if (IsSeries)
 			return Expanded ? Strings.EntryStatus_ClickToCollapse : Strings.EntryStatus_ClickToExpand;
+
+		if (CanSavePreview())
+		{
+			if (IsWishlistSaved())
+				return isWishList
+					? (isAudiblePlus
+						? Strings.EntryStatus_WishlistPlusMetadataSaved
+						: Strings.EntryStatus_WishlistMetadataSaved)
+					: Strings.EntryStatus_UnavailablePlusMetadataSaved;
+
+			return isWishList
+				? (isAudiblePlus
+					? Strings.EntryStatus_WishlistPlus
+					: Strings.EntryStatus_Wishlist)
+				: Strings.EntryStatus_UnavailablePlusTitle;
+		}
 
 		if (IsUnavailable)
 			return Strings.EntryStatus_ThisBookCannotBeDownloadedBecause;
@@ -174,6 +201,19 @@ public class EntryStatus : ReactiveObject, IComparable
 			mouseoverText += Strings.EntryStatus_ClickToDownload;
 
 		return mouseoverText;
+	}
+
+	public bool CanSavePreview() => WishlistBookSaver.CanSavePreview(LibraryBook);
+
+	private bool IsWishlistSaved()
+	{
+		if ((DateTime.Now - lastWishlistSaveCheck).TotalSeconds > 2)
+		{
+			wishlistSaved = WishlistBookSaver.IsSaved(LibraryBook);
+			lastWishlistSaveCheck = DateTime.Now;
+		}
+
+		return wishlistSaved;
 	}
 
 	/// <summary>

@@ -3,7 +3,9 @@ using DataLayer;
 using LibationFileManager;
 using LibationFileManager.Templates;
 using System;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace FileLiberator;
 
@@ -20,6 +22,74 @@ public static class AudioFileStorageExt
 		if (AudibleFileStorage.BooksDirectory is not { } books)
 			throw new InvalidOperationException("Books directory is not set.");
 
+		return GetDestinationDirectory(libraryBook, books, config, isPreviewSave: false);
+	}
+
+	/// <summary>
+	/// Folder for wishlist and unavailable Plus preview files. When the folder template uses
+	/// <c>&lt;if wishlist-&gt;</c>, the path is resolved under Books with that condition true.
+	/// Otherwise previews go to a <c>Wishlist</c> folder next to Books.
+	/// </summary>
+	public static string GetPreviewDestinationDirectory(this AudioFileStorage storage, LibraryBook libraryBook, Configuration? config = null)
+	{
+		config ??= Configuration.Instance;
+		if (FolderTemplateUsesWishlistCondition(config))
+		{
+			if (AudibleFileStorage.BooksDirectory is not { } books)
+				throw new InvalidOperationException("Books directory is not set.");
+			return GetDestinationDirectory(libraryBook, books, config, isPreviewSave: true);
+		}
+
+		return GetDestinationDirectory(libraryBook, GetPreviewRootDirectory(), config, isPreviewSave: true);
+	}
+
+	public static bool FolderTemplateUsesWishlistCondition(Configuration? config = null)
+		=> WishlistConditionRegex.IsMatch((config ?? Configuration.Instance).FolderTemplate);
+
+	private static readonly Regex WishlistConditionRegex = new(@"<\s*!?if\s*wishlist\s*->", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+	/// <summary>
+	/// Root used when tidying preview folders. With the wishlist template tag, that is the Books
+	/// folder. Otherwise it is the <c>Wishlist</c> folder beside Books.
+	/// </summary>
+	public static string GetPreviewRootDirectory()
+	{
+		if (AudibleFileStorage.BooksDirectory is not { } books)
+			throw new InvalidOperationException("Books directory is not set.");
+
+		if (FolderTemplateUsesWishlistCondition())
+			return books;
+
+		var previewRoot = ResolvePreviewRootPath(books);
+		try
+		{
+			if (FileManager.DirectoryCreator.IsNotResponding(previewRoot))
+				throw new IOException($"The Wishlist folder is not responding: {previewRoot}");
+
+			return FileManager.DirectoryCreator.Create(previewRoot);
+		}
+		catch (Exception ex) when (ex is not InvalidOperationException)
+		{
+			throw new InvalidOperationException($"The Wishlist folder is not available: {previewRoot}", ex);
+		}
+	}
+
+	/// <summary>
+	/// Preview root for a Books path, without creating the folder. A drive-root Books folder has
+	/// no sibling, so Wishlist is placed inside Books in that case.
+	/// </summary>
+	internal static string ResolvePreviewRootPath(string booksDirectory)
+	{
+		var booksPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(booksDirectory));
+		var parent = Path.GetDirectoryName(booksPath);
+		if (string.IsNullOrEmpty(parent) || string.Equals(parent, booksPath, StringComparison.OrdinalIgnoreCase))
+			return Path.Combine(booksPath, "Wishlist");
+
+		return Path.Combine(parent, "Wishlist");
+	}
+
+	private static string GetDestinationDirectory(LibraryBook libraryBook, string rootDirectory, Configuration? config, bool isPreviewSave)
+	{
 		config ??= Configuration.Instance;
 		if (libraryBook.Book.IsEpisodeChild() && config.SavePodcastsToParentFolder)
 		{
@@ -31,12 +101,20 @@ public static class AudioFileStorageExt
 					account: libraryBook.Account);
 				if (seriesParent is not null)
 				{
-					return Templates.Folder.GetFilename(seriesParent.ToDto(), books, "");
+					var parentDto = seriesParent.ToDto();
+					parentDto.IsPreviewSave = isPreviewSave;
+					return GetFolderTemplate(config).GetFilename(parentDto, rootDirectory, "");
 				}
 			}
 		}
-		return Templates.Folder.GetFilename(libraryBook.ToDto(), books, "");
+
+		var dto = libraryBook.ToDto();
+		dto.IsPreviewSave = isPreviewSave;
+		return GetFolderTemplate(config).GetFilename(dto, rootDirectory, "");
 	}
+
+	private static Templates.FolderTemplate GetFolderTemplate(Configuration config)
+		=> Templates.GetTemplate<Templates.FolderTemplate>(config.FolderTemplate);
 
 	/// <summary>
 	/// A file name from the file template, directly under the Books directory rather than in the book's own

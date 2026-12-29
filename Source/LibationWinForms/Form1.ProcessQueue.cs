@@ -1,5 +1,6 @@
 ﻿using DataLayer;
 using Dinah.Core;
+using FileLiberator;
 using LibationFileManager;
 using LibationUiBase.GridView;
 using LibationWinForms.ProcessQueue;
@@ -21,12 +22,26 @@ public partial class Form1
 		var coppalseState = Configuration.Instance.GetNonString(defaultValue: false, nameof(splitContainer1.Panel2Collapsed));
 		SetQueueCollapseState(coppalseState);
 		this.Width = width;
+
+		processBookQueue1.ViewModel.ProcessEnd += (_, book) =>
+		{
+			if (!book.IsWishlistSave)
+				return;
+			productsDisplay.RefreshWishlistEntry(book.LibraryBook);
+			RefreshWishlistSaveMenu();
+		};
 	}
 
 	private async void ProductsDisplay_LiberateClicked(object sender, System.Collections.Generic.IList<LibraryBook> libraryBooks, Configuration config)
 	{
 		try
 		{
+			if (libraryBooks.Count == 1 && WishlistBookSaver.CanSavePreview(libraryBooks[0]))
+			{
+				await HandleWishlistClickAsync(libraryBooks[0], config);
+				return;
+			}
+
 			if (await processBookQueue1.ViewModel.QueueDownloadDecryptAsync(libraryBooks, config))
 				SetQueueCollapseState(false);
 			else if (libraryBooks.Count == 1 && libraryBooks[0].Book.AudioExists)
@@ -156,6 +171,31 @@ public partial class Form1
 			int deltax = filterBtn.Margin.Right + toggleQueueHideBtn.Width + toggleQueueHideBtn.Margin.Left;
 			filterBtn.Location = new System.Drawing.Point(filterBtn.Location.X - deltax, filterBtn.Location.Y);
 			filterSearchTb.Location = new System.Drawing.Point(filterSearchTb.Location.X - deltax, filterSearchTb.Location.Y);
+		}
+	}
+
+	private async Task HandleWishlistClickAsync(LibraryBook libraryBook, Configuration config)
+	{
+		try
+		{
+			libraryBook = WishlistBookSaver.RefreshLibraryBook(libraryBook);
+			if (WishlistBookSaver.IsSaved(libraryBook) || WishlistBookSaver.FolderHasFullAudiobook(WishlistBookSaver.GetSavedDirectory(libraryBook)))
+			{
+				var (openFolder, directory) = await WishlistBookSaver.HandleClickAsync(libraryBook);
+				productsDisplay.RefreshWishlistEntry(libraryBook);
+
+				if (openFolder && (string.IsNullOrWhiteSpace(directory) || !Go.To.Folder(directory)))
+					MessageBox.Show("Wishlist folder not found" + (string.IsNullOrWhiteSpace(directory) ? "" : $":\r\n{directory}"));
+				return;
+			}
+
+			if (await processBookQueue1.ViewModel.QueueSaveWishlistAsync([libraryBook], config))
+				SetQueueCollapseState(false);
+		}
+		catch (Exception ex)
+		{
+			Serilog.Log.Logger.Error(ex, "Could not save wishlist files for {libraryBook}", libraryBook);
+			MessageBox.Show($"Could not save wishlist files.\r\n{ex.Message}", "Wishlist", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 }

@@ -131,6 +131,7 @@ partial class MainVM
 		if (e.Result is not LibraryCommands.LibraryStats stats)
 			return;
 		LibraryStats = stats;
+		RefreshWishlistSaveMenu(stats.GetLibraryBooks());
 
 		if (Configuration.Instance.AutoDownloadEpisodes
 			&& stats.PendingBooks + stats.pdfsNotDownloaded > 0)

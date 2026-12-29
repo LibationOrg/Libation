@@ -12,6 +12,8 @@ public class ImportSettingsVM
 		ShowRemoveToTrashNotice = config.ShowRemoveToTrashNotice;
 		ImportEpisodes = config.ImportEpisodes;
 		ImportPlusTitles = config.ImportPlusTitles;
+		ScanWishlist = config.ScanWishlist;
+		AutoAddPlusWishlistBooks = config.AutoAddPlusWishlistBooks;
 		DownloadEpisodes = config.DownloadEpisodes;
 		AutoDownloadEpisodes = config.AutoDownloadEpisodes;
 	}
@@ -23,6 +25,8 @@ public class ImportSettingsVM
 		config.ShowRemoveToTrashNotice = ShowRemoveToTrashNotice;
 		config.ImportEpisodes = ImportEpisodes;
 		config.ImportPlusTitles = ImportPlusTitles;
+		config.ScanWishlist = ScanWishlist;
+		config.AutoAddPlusWishlistBooks = AutoAddPlusWishlistBooks;
 		config.DownloadEpisodes = DownloadEpisodes;
 		config.AutoDownloadEpisodes = AutoDownloadEpisodes;
 	}
@@ -34,6 +38,8 @@ public class ImportSettingsVM
 	public string ImportEpisodesText { get; } = SettingsText.Label(nameof(Configuration.ImportEpisodes));
 	public string ImportPlusTitlesText { get; } = SettingsText.Label(nameof(Configuration.ImportPlusTitles));
 	public string ImportPlusTitlesTip => Configuration.ImportPlusTitlesToolTip;
+	public string ScanWishlistText { get; } = SettingsText.Label(nameof(Configuration.ScanWishlist));
+	public string AutoAddPlusWishlistBooksText { get; } = SettingsText.Label(nameof(Configuration.AutoAddPlusWishlistBooks));
 	public string DownloadEpisodesText { get; } = SettingsText.Label(nameof(Configuration.DownloadEpisodes));
 	public string AutoDownloadEpisodesText { get; } = SettingsText.Label(nameof(Configuration.AutoDownloadEpisodes));
 
@@ -42,6 +48,8 @@ public class ImportSettingsVM
 	public bool ShowRemoveToTrashNotice { get; set; }
 	public bool ImportEpisodes { get; set; }
 	public bool ImportPlusTitles { get; set; }
+	public bool ScanWishlist { get; set; }
+	public bool AutoAddPlusWishlistBooks { get; set; }
 	public bool DownloadEpisodes { get; set; }
 	public bool AutoDownloadEpisodes { get; set; }
 }
