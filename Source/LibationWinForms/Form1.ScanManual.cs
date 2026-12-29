@@ -19,6 +19,7 @@ public partial class Form1
 		this.Load += refreshImportMenu;
 		AccountsSettingsPersister.Saved += (_, _) => Invoke(refreshImportMenu, null, null);
 		locateAudiobooksToolStripMenuItem.ToolTipText = Configuration.GetHelpText("LocateAudiobooks");
+		verifyLocalLibraryToolStripMenuItem.ToolTipText = Configuration.GetHelpText("VerifyLocalLibrary");
 	}
 
 	private void refreshImportMenu(object? _, EventArgs? __)
@@ -139,5 +140,35 @@ public partial class Form1
 
 		if (result is DialogResult.OK)
 			new LocateAudiobooksDialog().ShowDialog();
+	}
+
+	private async void verifyLocalLibraryToolStripMenuItem_Click(object sender, EventArgs e)
+	{
+		try
+		{
+			var verification = await Task.Run(LocalLibraryVerification.FindMissing);
+
+			if (verification.HasMissingFiles)
+			{
+				var confirmation = MessageBox.Show(
+					this,
+					LocalLibraryVerificationUi.GetConfirmation(verification),
+					LocalLibraryVerificationUi.Caption,
+					MessageBoxButtons.YesNo,
+					MessageBoxIcon.Question,
+					MessageBoxDefaultButton.Button1);
+
+				if (confirmation is not DialogResult.Yes)
+					return;
+
+				await LocalLibraryVerification.ApplyAsync(verification);
+			}
+
+			MessageBox.Show(this, LocalLibraryVerificationUi.GetSummary(verification), LocalLibraryVerificationUi.Caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
+		}
+		catch (Exception ex)
+		{
+			MessageBoxLib.ShowAdminAlert(this, "Error verifying your local library.", "Error verifying local library", ex);
+		}
 	}
 }

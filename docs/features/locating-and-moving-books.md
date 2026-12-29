@@ -19,6 +19,24 @@ Libation does **not** store rigid per-book paths inside its main library databas
 
 Because lookup relies on the ASIN in the path, keep `<id>` in your folder or file naming template if you want Libation to match files back up after moving or scanning them.
 
+## Verifying downloaded books are still on disk
+
+If a file was deleted or moved outside Libation and the book still shows as **Downloaded**, run **Import > Verify Local Library...**. Libation looks for each **Downloaded** book's audio file, and its PDF if that is marked **Downloaded**, the same way it does everywhere else (the recorded file path, then an ASIN search of your **Books** folder).
+
+- Libation finds the missing files first and tells you how many books are missing out of how many are marked **Downloaded**. Only after you confirm does it mark those books, and the missing PDFs, **Download Pending**, so the next **Liberate** downloads them again.
+- Books in the Trash Bin and books with an **Error** status are never changed.
+- Books marked **Downloaded** manually are included if Libation can't find their file; nothing is changed until you confirm.
+- If the Books folder is missing, offline or holds no audio files, or the naming template doesn't give Libation a way to match files to books (no `<id>` in the folder template, or in the file template and chapter file template when splitting by chapter), nothing is changed and Libation says why instead. Adding `<id>` to a template only names new downloads: it does not rename files you already have. **Import > Locate Audiobooks...** can find existing files again.
+
+### Verify Local Library and Locate Audiobooks
+
+The two actions approach the same files from opposite sides and share the same file lookup:
+
+- **Import > Locate Audiobooks...** starts from the files. Each run scans one folder you pick (including its subfolders), so you can run it once per drive or archive folder; it reads the ASIN from each audio file's tags, records its path, and marks the matching books **Downloaded**. It cannot tell you that a downloaded book's file is gone.
+- **Import > Verify Local Library...** starts from the books. It checks every book marked **Downloaded** against the recorded paths and the **Books** folder, reports the ones whose file cannot be found, and marks them **Download Pending** only after you confirm.
+
+If you moved files to another folder, run **Locate Audiobooks** on the new folder first: a recorded path that exists counts as found, so those books are not reported as missing. Locate Audiobooks records audio files only; PDFs are looked up in the **Books** folder or through a recorded PDF path.
+
 ## Moving your Books folder (`C:\` → `E:\`)
 
 If you are moving your entire Books directory to a larger drive:

@@ -68,6 +68,7 @@
 			this.openTrashBinToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.launchHangoverToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.locateAudiobooksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.verifyLocalLibraryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.accountsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.basicSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -171,7 +172,8 @@
             this.scanLibraryOfSomeAccountsToolStripMenuItem,
             this.removeLibraryBooksToolStripMenuItem,
             this.toolStripSeparator3,
-            this.locateAudiobooksToolStripMenuItem});
+            this.locateAudiobooksToolStripMenuItem,
+            this.verifyLocalLibraryToolStripMenuItem});
             this.importToolStripMenuItem.Name = "importToolStripMenuItem";
             this.importToolStripMenuItem.Size = new System.Drawing.Size(55, 20);
             this.importToolStripMenuItem.Text = "&Import";
@@ -710,6 +712,13 @@
 			this.locateAudiobooksToolStripMenuItem.Size = new System.Drawing.Size(247, 22);
 			this.locateAudiobooksToolStripMenuItem.Text = "L&ocate Audiobooks";
 			this.locateAudiobooksToolStripMenuItem.Click += new System.EventHandler(this.locateAudiobooksToolStripMenuItem_Click);
+			//
+			// verifyLocalLibraryToolStripMenuItem
+			//
+			this.verifyLocalLibraryToolStripMenuItem.Name = "verifyLocalLibraryToolStripMenuItem";
+			this.verifyLocalLibraryToolStripMenuItem.Size = new System.Drawing.Size(247, 22);
+			this.verifyLocalLibraryToolStripMenuItem.Text = "&Verify Local Library";
+			this.verifyLocalLibraryToolStripMenuItem.Click += new System.EventHandler(this.verifyLocalLibraryToolStripMenuItem_Click);
 			// 
 			// openTrashBinToolStripMenuItem
 			// 
@@ -805,6 +814,7 @@
         private System.Windows.Forms.ToolStripMenuItem removeToolStripMenuItem;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
 		private System.Windows.Forms.ToolStripMenuItem locateAudiobooksToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem verifyLocalLibraryToolStripMenuItem;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
 		private System.Windows.Forms.ToolStripMenuItem openTrashBinToolStripMenuItem;
