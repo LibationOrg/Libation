@@ -1,0 +1,3369 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutDialog_AboutLibation" xml:space="preserve">
+    <value>De Libation</value>
+  </data>
+  <data name="AboutDialog_Acknowledgements" xml:space="preserve">
+    <value>Gratiae</value>
+  </data>
+  <data name="AboutDialog_AdditionalContributionsBy" xml:space="preserve">
+    <value>Additamenta ab:</value>
+  </data>
+  <data name="AboutDialog_CheckForUpgrade" xml:space="preserve">
+    <value>Renovationem quaerere</value>
+  </data>
+  <data name="AboutDialog_Donate" xml:space="preserve">
+    <value>Donare</value>
+  </data>
+  <data name="AboutDialog_IncludePreReleases" xml:space="preserve">
+    <value>Prae-editiones includere</value>
+  </data>
+  <data name="AboutDialog_IncludePreReleasesTip" xml:space="preserve">
+    <value>Prae-editiones (alpha, beta, et candidatas editionis) in hac inquisitione includere sine praeceptis mutandis.</value>
+  </data>
+  <data name="AboutDialog_LibationIsUpToDateCheck" xml:space="preserve">
+    <value>Libation novissimum est. Iterum quaerere.</value>
+  </data>
+  <data name="AboutDialog_LibationV" xml:space="preserve">
+    <value>Libation {0} v{1}</value>
+  </data>
+  <data name="AboutDialog_NewerPreReleaseAvailable" xml:space="preserve">
+    <value>Prae-editio recentior (v{0}) praesto est. "{1}" nota et iterum quaere ut eam videas.</value>
+  </data>
+  <data name="AboutDialog_UnableToCheckForUpdatesTry" xml:space="preserve">
+    <value>Renovationes quaeri non possunt. Postea iterum tempta.</value>
+  </data>
+  <data name="AboutDialog_VersionIsAvailable" xml:space="preserve">
+    <value>Versio {0:3} praesto est</value>
+  </data>
+  <data name="AboutDialog_ViewReleaseNotes" xml:space="preserve">
+    <value>Notas editionis inspicere</value>
+  </data>
+  <data name="AccountsDialog_AccountHasNotBeenAuthenticatedYet" xml:space="preserve">
+    <value>Ratio nondum comprobata est. Lustrationem age ut ingrediaris.</value>
+  </data>
+  <data name="AccountsDialog_AccountIdCannotBeBlankPlease" xml:space="preserve">
+    <value>Identificator rationis vacuus esse non potest. Identificatorem omnibus rationibus inscribe.</value>
+  </data>
+  <data name="AccountsDialog_AccountIsSignedInWithCurrent" xml:space="preserve">
+    <value>Ratio cum tesseris hodiernis ingressa est. Notam remove et serva ut novus ingressus in proxima lustratione vel liberatione exigatur.</value>
+  </data>
+  <data name="AccountsDialog_AccountIsSignedInWithLegacy" xml:space="preserve">
+    <value>Ratio cum tesseris vetustis ingressa est. Notam remove et serva ut ad tesseras recentes in proxima lustratione vel liberatione renoventur.</value>
+  </data>
+  <data name="AccountsDialog_AccountNicknameOptional" xml:space="preserve">
+    <value>Cognomen rationis
+(ad libitum)</value>
+  </data>
+  <data name="AccountsDialog_AccountNotAuthenticated" xml:space="preserve">
+    <value>Ratio non comprobata</value>
+  </data>
+  <data name="AccountsDialog_AccountRequiresAFreshSignIn" xml:space="preserve">
+    <value>Ratio novum ingressum requirit. Nota et serva ut adscriptio exsistens retineatur.</value>
+  </data>
+  <data name="AccountsDialog_AnErrorOccurredWhileExportingAccount" xml:space="preserve">
+    <value>Error accidit dum ratio exportabatur:
+{0}</value>
+  </data>
+  <data name="AccountsDialog_AnErrorOccurredWhileImportingAn" xml:space="preserve">
+    <value>Error accidit dum ratio importabatur ex:
+{0}
+
+Estne tabula occultata?</value>
+  </data>
+  <data name="AccountsDialog_AudibleAccounts" xml:space="preserve">
+    <value>Rationes Audible</value>
+  </data>
+  <data name="AccountsDialog_AudibleEmailLogin" xml:space="preserve">
+    <value>Audible
+inscriptio/ingressus</value>
+  </data>
+  <data name="AccountsDialog_AuthenticateThisAccountEGLibrary" xml:space="preserve">
+    <value>Hanc rationem comproba (exempli gratia per lustrationem bibliothecae) antequam ad audible-cli exportes.</value>
+  </data>
+  <data name="AccountsDialog_BlankAccount" xml:space="preserve">
+    <value>Ratio vacua</value>
+  </data>
+  <data name="AccountsDialog_BlankRegion" xml:space="preserve">
+    <value>Regio vacua</value>
+  </data>
+  <data name="AccountsDialog_CannotAddDuplicateAccount" xml:space="preserve">
+    <value>Ratio gemina addi non potest</value>
+  </data>
+  <data name="AccountsDialog_Delete" xml:space="preserve">
+    <value>Delere</value>
+  </data>
+  <data name="AccountsDialog_ErrorAttemptingToSaveAccounts" xml:space="preserve">
+    <value>Error dum rationes servabantur</value>
+  </data>
+  <data name="AccountsDialog_ErrorExportingAccount" xml:space="preserve">
+    <value>Error in rationem exportando</value>
+  </data>
+  <data name="AccountsDialog_ErrorImportingAccount" xml:space="preserve">
+    <value>Error in rationem importando</value>
+  </data>
+  <data name="AccountsDialog_ErrorSavingAccounts" xml:space="preserve">
+    <value>Error in rationes servando</value>
+  </data>
+  <data name="AccountsDialog_Export" xml:space="preserve">
+    <value>Exportare</value>
+  </data>
+  <data name="AccountsDialog_ExportAccountAuthorizationToAudibleCli" xml:space="preserve">
+    <value>Auctoritatem rationis ad audible-cli exportare</value>
+  </data>
+  <data name="AccountsDialog_ImportFromAudibleCli" xml:space="preserve">
+    <value>Ex audible-cli importare</value>
+  </data>
+  <data name="AccountsDialog_IncludeInLibraryScan" xml:space="preserve">
+    <value>In lustratione
+bibliothecae includere?</value>
+  </data>
+  <data name="AccountsDialog_InvalidImportFile" xml:space="preserve">
+    <value>Tabula importationis irrita.</value>
+  </data>
+  <data name="AccountsDialog_JSONFilesJson" xml:space="preserve">
+    <value>Tabulae JSON (*.json)</value>
+  </data>
+  <data name="AccountsDialog_Locale" xml:space="preserve">
+    <value>Locus</value>
+  </data>
+  <data name="AccountsDialog_Marketplaces" xml:space="preserve">
+    <value>Fora</value>
+  </data>
+  <data name="AccountsDialog_PleaseSelectALocaleIE" xml:space="preserve">
+    <value>Locum (id est civitatem vel regionem) omnibus rationibus elige.</value>
+  </data>
+  <data name="AccountsDialog_Save" xml:space="preserve">
+    <value>Servare</value>
+  </data>
+  <data name="AccountsDialog_SaveSoverImage" xml:space="preserve">
+    <value>Imaginem tegumenti servare</value>
+  </data>
+  <data name="AccountsDialog_SelectTheAudibleCliAccountJson" xml:space="preserve">
+    <value>Tabulam audible-cli [account].json elige</value>
+  </data>
+  <data name="AccountsDialog_SignedIn" xml:space="preserve">
+    <value>Ingressus?</value>
+  </data>
+  <data name="AccountsDialog_Success" xml:space="preserve">
+    <value>Successus!</value>
+  </data>
+  <data name="AccountsDialog_SuccessfullyExportedTo" xml:space="preserve">
+    <value>{0} feliciter exportata est ad
+
+{1}</value>
+  </data>
+  <data name="AccountsDialog_ThisAccountHasnTBeenAuthenticated" xml:space="preserve">
+    <value>Haec ratio nondum comprobata est. Primum bibliothecam lustra ut in rationem ingrediaris, deinde exportationem iterum tempta.</value>
+  </data>
+  <data name="AccountsDialog_UnsavedChanges" xml:space="preserve">
+    <value>Mutationes non servatae</value>
+  </data>
+  <data name="AccountsDialog_YouHaveUnsavedChangesCloseWithout" xml:space="preserve">
+    <value>Mutationes non servatas habes. Claudere sine servando?</value>
+  </data>
+  <data name="App_AboutLibation" xml:space="preserve">
+    <value>De Libation</value>
+  </data>
+  <data name="App_Cancelled" xml:space="preserve">
+    <value>Abrogatum</value>
+  </data>
+  <data name="App_ErrorLoadingLibrary" xml:space="preserve">
+    <value>Error in bibliotheca oneranda</value>
+  </data>
+  <data name="App_InitialSetUpCancelled" xml:space="preserve">
+    <value>Prima institutio abrogata est.</value>
+  </data>
+  <data name="App_LibationCouldNotLoadYourLibrary" xml:space="preserve">
+    <value>Libation bibliothecam tuam onerare non potuit, itaque aspectus bibliothecae hac sessione vacuus erit. Libation denuo incohare rem solvere potest. Si hoc perseverat, basis datorum bibliothecae vel memoria aut discus computatri tui corruptus esse potest.</value>
+  </data>
+  <data name="App_LibationIsAlreadyRunning" xml:space="preserve">
+    <value>Libation iam currit</value>
+  </data>
+  <data name="App_LibationIsAlreadyRunningPleaseUse" xml:space="preserve">
+    <value>Libation iam currit.
+
+Utere fenestra Libation iam aperta. Plura exemplaria Libation contra eundem fasciculum simul agere bibliothecam tuam corrumpere potest.</value>
+  </data>
+  <data name="AudibleAppLinkMessage_AudibleUsernamesCantSignIn" xml:space="preserve">
+    <value>Nomina usoris Audible in hac pagina ingredi non possunt. Solum rationes Amazon accipit.
+
+Hanc fenestram claude, aperi Praecepta &gt; Rationes, et locum huius rationis constitue ad locum congruentem pre-amazon (pre-amazon - us, pre-amazon - uk aut pre-amazon - germany). Nomen usoris Audible in "Audible inscriptio/ingressus" inscribe. Deinde bibliothecam iterum lustra.</value>
+  </data>
+  <data name="AudibleAppLinkMessage_ChangeTheAccountsLocaleTo" xml:space="preserve">
+    <value>Locum rationis muta ut ingressum commutes</value>
+  </data>
+  <data name="AudibleAppLinkMessage_ThisPageOnlyAcceptsAudible" xml:space="preserve">
+    <value>Haec pagina solum nomina usoris Audible accipit.
+
+Ut cum ratione Amazon ingrediaris, hanc fenestram claude, aperi Praecepta &gt; Rationes, et locum huius rationis constitue ad eum qui non incipit ab pre-amazon. Deinde bibliothecam iterum lustra.</value>
+  </data>
+  <data name="AudioSettingsVM_Hz" xml:space="preserve">
+    <value>{0:N0} Hz</value>
+  </data>
+  <data name="Audio_AudiobookFixUps" xml:space="preserve">
+    <value>Emendationes audiolibrorum</value>
+  </data>
+  <data name="Audio_Bitrate" xml:space="preserve">
+    <value>Velocitas datorum</value>
+  </data>
+  <data name="Audio_DownloadClipsNotesAndBookmarksAs" xml:space="preserve">
+    <value>Excerpta, notas et signacula depromere ut</value>
+  </data>
+  <data name="Audio_DownloadMyBooksAsMP3Files" xml:space="preserve">
+    <value>Libros meos ut tabulas .MP3 depromere (transcodere si necesse est)</value>
+  </data>
+  <data name="Audio_DownloadMyBooksInTheOriginal" xml:space="preserve">
+    <value>Libros meos in forma soni originali depromere (sine damno)</value>
+  </data>
+  <data name="Audio_DownsampleToMonoRecommended" xml:space="preserve">
+    <value>Ad sonum unicum redigere? (Suadetur)</value>
+  </data>
+  <data name="Audio_Edit" xml:space="preserve">
+    <value>Recensere</value>
+  </data>
+  <data name="Audio_EncoderQuality" xml:space="preserve">
+    <value>Qualitas codificatoris:</value>
+  </data>
+  <data name="Audio_Higher" xml:space="preserve">
+    <value>Altior</value>
+  </data>
+  <data name="Audio_Kbps" xml:space="preserve">
+    <value> Kbps</value>
+  </data>
+  <data name="Audio_Lower" xml:space="preserve">
+    <value>Inferior</value>
+  </data>
+  <data name="Audio_MatchSourceBitrate" xml:space="preserve">
+    <value>Velocitatem fontis adaequare?</value>
+  </data>
+  <data name="Audio_MaxAudioSampleRate" xml:space="preserve">
+    <value>Maxima frequentia exemplorum soni:</value>
+  </data>
+  <data name="Audio_Mp3EncodingOptions" xml:space="preserve">
+    <value>Optiones codificationis MP3</value>
+  </data>
+  <data name="Audio_Quality" xml:space="preserve">
+    <value>Qualitas</value>
+  </data>
+  <data name="Audio_RestrictEncoderToConstantBitrate" xml:space="preserve">
+    <value>Codificatorem ad velocitatem constantem restringere?</value>
+  </data>
+  <data name="Audio_Target" xml:space="preserve">
+    <value>Scopus</value>
+  </data>
+  <data name="Audio_UsingLAMEEncoding" xml:space="preserve">
+    <value>Machina codificationis L.A.M.E adhibetur</value>
+  </data>
+  <data name="AudiobookshelfSettingsVM_ConnectRefresh" xml:space="preserve">
+    <value>Coniungere / Renovare</value>
+  </data>
+  <data name="AudiobookshelfSettingsVM_Connecting" xml:space="preserve">
+    <value>Coniungitur...</value>
+  </data>
+  <data name="AudiobookshelfSettingsVM_WarningTheAPITokenIsStored" xml:space="preserve">
+    <value>Monitum: Tessera API ut textus planus in Settings.json servatur.</value>
+  </data>
+  <data name="Audiobookshelf_YourABSAPIToken" xml:space="preserve">
+    <value>Tessera tua API ABS</value>
+  </data>
+  <data name="AutoScanAuthPrompt_AnAudibleAccount" xml:space="preserve">
+    <value>ratio Audible</value>
+  </data>
+  <data name="AutoScanAuthPrompt_AutoScanPausedLoginRequired" xml:space="preserve">
+    <value>Lustratio automatica intermissa - ingressus requiritur</value>
+  </data>
+  <data name="AutoScanAuthPrompt_LibationCouldNotRefreshTheAudible" xml:space="preserve">
+    <value>Libation bibliothecam Audible pro {0} renovare non potuit quia {1}.
+
+Lustratio automatica in recessu intermissa est. Utere Importare &gt; Bibliothecam lustrare ut pro illa ratione ingrediaris et lustrationes periodicas resumas.</value>
+  </data>
+  <data name="AutoScanAuthPrompt_ThatAccountHasNeverBeenLogged" xml:space="preserve">
+    <value>illa ratio numquam ingressa est, aut tesserae eius servatae desunt</value>
+  </data>
+  <data name="AutoScanAuthPrompt_ThatAccountRequiresAFreshLogin" xml:space="preserve">
+    <value>illa ratio novum ingressum et adscriptionem machinae requirit</value>
+  </data>
+  <data name="AutoScanAuthPrompt_TheStoredLoginForThatAccount" xml:space="preserve">
+    <value>ingressus servatus illius rationis exspiravit</value>
+  </data>
+  <data name="AvaloniaLoginChoiceEager_AudibleLogin" xml:space="preserve">
+    <value>Ingressus Audible</value>
+  </data>
+  <data name="AyceButton_FREEAddToLibrary" xml:space="preserve">
+    <value>GRATIS
+
+Adde ad
+Bibliothecam</value>
+  </data>
+  <data name="AyceButton_RemoveFromLibrary" xml:space="preserve">
+    <value>Remove
+ex
+Bibliotheca</value>
+  </data>
+  <data name="BackupRequest_AlreadyDownloaded" xml:space="preserve">
+    <value>Iam depromptum</value>
+  </data>
+  <data name="BackupRequest_DeferredGroupNextAttempt" xml:space="preserve">
+    <value>- {0} ({1}). Proximus conatus {2}.</value>
+  </data>
+  <data name="BackupRequest_DownloadATitleOnItsOwn" xml:space="preserve">
+    <value>titulum per se deprome ut nunc temptes</value>
+  </data>
+  <data name="BackupRequest_DownloadNotQueued" xml:space="preserve">
+    <value>Receptio non in ordine posita</value>
+  </data>
+  <data name="BackupRequest_LibationFoundNoTitlesThatNeed" xml:space="preserve">
+    <value>Libation nullos titulos invenit qui depromendi sint.
+
+Tituli qui iam deprompti sunt, et tituli qui ex ultima lustratione bibliothecae aberant, in ordine non ponuntur.</value>
+  </data>
+  <data name="BackupRequest_MarkItDownloadPendingToTry" xml:space="preserve">
+    <value>nota eum 'Receptio pendens' ut iterum temptes</value>
+  </data>
+  <data name="BackupRequest_None" xml:space="preserve">
+    <value>nihil</value>
+  </data>
+  <data name="BackupRequest_NoneOfTheCouldBeQueued" xml:space="preserve">
+    <value>Nullus ex {0} ad receptionem in ordine poni potuit.</value>
+  </data>
+  <data name="BackupRequest_PreviouslyFailedToDownload" xml:space="preserve">
+    <value>Antea depromi defecerunt</value>
+  </data>
+  <data name="BackupRequest_TitlesWaitingToRetryAfterA" xml:space="preserve">
+    <value>Tituli exspectantes ut post recentem defectum iterum temptentur</value>
+  </data>
+  <data name="BackupRequest_WhyLibationIsWaiting" xml:space="preserve">
+    <value>Cur Libation exspectat:</value>
+  </data>
+  <data name="BadBookActionDialog_Abort" xml:space="preserve">
+    <value>Abrupte desinere</value>
+  </data>
+  <data name="BadBookActionDialog_ApplyToAllRemainingBooksIn" xml:space="preserve">
+    <value>Omnibus reliquis libris in hoc ordine adhibere</value>
+  </data>
+  <data name="BadBookActionDialog_Ignore" xml:space="preserve">
+    <value>Neglegere</value>
+  </data>
+  <data name="BadBookActionDialog_RememberThisChoiceInSettings" xml:space="preserve">
+    <value>Hanc electionem in Praeceptis meminisse</value>
+  </data>
+  <data name="BadBookActionDialog_Retry" xml:space="preserve">
+    <value>Iterum temptare</value>
+  </data>
+  <data name="BookDataViewModel_Kbps" xml:space="preserve">
+    <value>{0} kbps</value>
+  </data>
+  <data name="BookDetailsDialog_Book" xml:space="preserve">
+    <value>Liber</value>
+  </data>
+  <data name="BookDetailsDialog_BookDetails" xml:space="preserve">
+    <value>Singula libri</value>
+  </data>
+  <data name="BookDetailsDialog_BookRating" xml:space="preserve">
+    <value>
+Aestimatio libri:
+{0}</value>
+  </data>
+  <data name="BookDetailsDialog_Details" xml:space="preserve">
+    <value>Titulus: {0}
+Auctor(es): {1}
+Narrator(es): {2}
+Longitudo: {3}
+Categoria: {4}
+Dies emptionis: {5:d}
+Lingua: {6}
+ID Audible: {7}</value>
+  </data>
+  <data name="BookDetailsDialog_DownloadPending" xml:space="preserve">
+    <value>Receptio pendens</value>
+  </data>
+  <data name="BookDetailsDialog_Downloaded" xml:space="preserve">
+    <value>Depromptus</value>
+  </data>
+  <data name="BookDetailsDialog_EditTags" xml:space="preserve">
+    <value>Nota-verba recensere</value>
+  </data>
+  <data name="BookDetailsDialog_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="BookDetailsDialog_HrMin" xml:space="preserve">
+    <value>{0} hor {1} min</value>
+  </data>
+  <data name="BookDetailsDialog_LiberatedStatusWhetherTheBookPdf" xml:space="preserve">
+    <value>Status liberationis: Utrum liber/PDF depromptus sit</value>
+  </data>
+  <data name="BookDetailsDialog_MyRating" xml:space="preserve">
+    <value>
+Aestimatio mea:
+{0}</value>
+  </data>
+  <data name="BookDetailsDialog_OpenInAudibleBrowser" xml:space="preserve">
+    <value>Aperire in
+Audible
+(Navigatore)</value>
+  </data>
+  <data name="BookDetailsDialog_PDF" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="BookDetailsDialog_Save" xml:space="preserve">
+    <value>Servare</value>
+  </data>
+  <data name="BookDetailsDialog_Series" xml:space="preserve">
+    <value>
+Series: {0}</value>
+  </data>
+  <data name="BookDetailsDialog_TagsAreSeparatedByASpace" xml:space="preserve">
+    <value>Nota-verba spatio separantur. Quodque nota-verbum litteras, numeros et lineas inferiores continere potest</value>
+  </data>
+  <data name="BookDetailsDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
+    <value>Ut proxime iterum depromatur: muta ad Receptio pendens
+Ut non depromatur: muta ad Depromptus</value>
+  </data>
+  <data name="BookRecordsDialog_AllFiles" xml:space="preserve">
+    <value>Omnes tabulae (*.*)</value>
+  </data>
+  <data name="BookRecordsDialog_BookRecordsDialog" xml:space="preserve">
+    <value>BookRecordsDialog</value>
+  </data>
+  <data name="BookRecordsDialog_CSVFilesCsv" xml:space="preserve">
+    <value>Tabulae CSV (*.csv)</value>
+  </data>
+  <data name="BookRecordsDialog_CheckAll" xml:space="preserve">
+    <value>Omnia notare</value>
+  </data>
+  <data name="BookRecordsDialog_Checked" xml:space="preserve">
+    <value>Notatum</value>
+  </data>
+  <data name="BookRecordsDialog_ClipsAndBookmarks" xml:space="preserve">
+    <value>{0} - Excerpta et signacula</value>
+  </data>
+  <data name="BookRecordsDialog_Created" xml:space="preserve">
+    <value>Creatum</value>
+  </data>
+  <data name="BookRecordsDialog_DeleteChecked" xml:space="preserve">
+    <value>Notata delere</value>
+  </data>
+  <data name="BookRecordsDialog_DeletionFailed" xml:space="preserve">
+    <value>Deletio defecit</value>
+  </data>
+  <data name="BookRecordsDialog_End" xml:space="preserve">
+    <value>Finis</value>
+  </data>
+  <data name="BookRecordsDialog_ErrorAttemptingToExportYourLibrary" xml:space="preserve">
+    <value>Error dum bibliotheca tua exportabatur.</value>
+  </data>
+  <data name="BookRecordsDialog_ErrorExporting" xml:space="preserve">
+    <value>Error in exportando</value>
+  </data>
+  <data name="BookRecordsDialog_ExcelWorkbookXlsx" xml:space="preserve">
+    <value>Liber Excel (*.xlsx)</value>
+  </data>
+  <data name="BookRecordsDialog_ExportAll" xml:space="preserve">
+    <value>Omnia exportare</value>
+  </data>
+  <data name="BookRecordsDialog_ExportChecked" xml:space="preserve">
+    <value>Notata exportare</value>
+  </data>
+  <data name="BookRecordsDialog_JSONFilesJson" xml:space="preserve">
+    <value>Tabulae JSON (*.json)</value>
+  </data>
+  <data name="BookRecordsDialog_LibationWasUnableToDeleteThe" xml:space="preserve">
+    <value>Libation {0} acta selecta delere non potuit</value>
+  </data>
+  <data name="BookRecordsDialog_LibationWasUnableToReloadRecords" xml:space="preserve">
+    <value>Libation acta denuo onerare non potuit</value>
+  </data>
+  <data name="BookRecordsDialog_Modified" xml:space="preserve">
+    <value>Mutatum</value>
+  </data>
+  <data name="BookRecordsDialog_Note" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="BookRecordsDialog_Records" xml:space="preserve">
+    <value>{0} - Acta</value>
+  </data>
+  <data name="BookRecordsDialog_ReloadAll" xml:space="preserve">
+    <value>Omnia denuo onerare</value>
+  </data>
+  <data name="BookRecordsDialog_ReloadFailed" xml:space="preserve">
+    <value>Renovatio defecit</value>
+  </data>
+  <data name="BookRecordsDialog_ReplaceFile" xml:space="preserve">
+    <value>Tabulam substituere</value>
+  </data>
+  <data name="BookRecordsDialog_Start" xml:space="preserve">
+    <value>Initium</value>
+  </data>
+  <data name="BookRecordsDialog_ThisFileAlreadyExistsReplaceIt" xml:space="preserve">
+    <value>Haec tabula iam exstat. Substituere?
+{0}</value>
+  </data>
+  <data name="BookRecordsDialog_Title" xml:space="preserve">
+    <value>Titulus</value>
+  </data>
+  <data name="BookRecordsDialog_Type" xml:space="preserve">
+    <value>Genus</value>
+  </data>
+  <data name="BookRecordsDialog_UncheckAll" xml:space="preserve">
+    <value>Omnium notas removere</value>
+  </data>
+  <data name="BookRecordsDialog_WhereToExportBookRecords" xml:space="preserve">
+    <value>Ubi acta libri exportentur</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_AudibleSaysThisAccountIsBeing" xml:space="preserve">
+    <value>Audible dicit hanc rationem coerceri. Hoc etiam cum vetere adscriptione machinae accidere potest. Hos gradus recuperationis primum tempta.</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_ContentLicenseDenied" xml:space="preserve">
+    <value>Licentia argumenti negata</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_ThisMayBeATemporaryInterruption" xml:space="preserve">
+    <value>Haec fortasse interruptio temporaria servitii est. Si applicatio Audible titulum reddere potest, hos gradus recuperationis adscriptionis tempta.</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_ThisTitleIsFromTheAudible" xml:space="preserve">
+    <value>Hic titulus est ex catalogo Audible Plus. Fortasse ex Plus recessit, aut Audible receptiones limitat. Accessum tuum in applicatione Audible verifica; si sonat, hos gradus recuperationis tempta.</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_YouWereDeniedAContentLicense" xml:space="preserve">
+    <value>Licentia argumenti pro {0} tibi negata est
+
+Audible coercitionem in vetere adscriptione machinae rationis tuae nuntiavit.
+
+Libation praecepta tua sponte ad aemulatorem Android et Widevine DRM renovavit, et rationem tuam ad novum ingressum notavit.
+
+Nullae rationes delendae sunt. Proxima vice cum Lustrabis vel Liberabis, rogaberis ut semel ingrediaris ad novam adscriptionem machinae constituendam.</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_YouWereDeniedAContentLicense2" xml:space="preserve">
+    <value>Licentia argumenti pro {0} tibi negata est
+
+{1}
+
+{2}
+
+{3}
+
+{4}{5}</value>
+  </data>
+  <data name="ConversionSettingsUi_CouldNotExport" xml:space="preserve">
+    <value>Praecepta conversionis exportari non potuerunt:
+{0}</value>
+  </data>
+  <data name="ConversionSettingsUi_CouldNotImport" xml:space="preserve">
+    <value>Praecepta conversionis importari non potuerunt. Nihil mutatum est.
+
+{0}</value>
+  </data>
+  <data name="ConversionSettingsUi_CouldNotReadFile" xml:space="preserve">
+    <value>Tabula praeceptorum conversionis legi non potuit. Nihil mutatum est.
+
+{0}</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportButtonText" xml:space="preserve">
+    <value>Praecepta conversionis exportare...</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportButtonToolTip" xml:space="preserve">
+    <value>Primum hoc dialogum praeceptorum serva, deinde praecepta conversionis tabulae in tabulam JSON serva quae ab alio usore Libation vel computatro importari potest.</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportCaption" xml:space="preserve">
+    <value>Praecepta conversionis exportare</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportFailedCaption" xml:space="preserve">
+    <value>Exportatio defecit</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportSucceeded" xml:space="preserve">
+    <value>Praecepta conversionis scripta sunt ad:
+{0}
+
+Hanc tabulam cum grege tuo communica, vel in alio computatro importa.</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportSucceededCaption" xml:space="preserve">
+    <value>Praecepta conversionis exportata</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportButtonText" xml:space="preserve">
+    <value>Praecepta conversionis importare...</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportButtonToolTip" xml:space="preserve">
+    <value>Praecepta conversionis tabulae ex tabula JSON ab alio usore Libation vel computatro exportata onera. Primum hoc dialogum praeceptorum serva ne mutationes non servatae deleantur.</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportCaption" xml:space="preserve">
+    <value>Praecepta conversionis importare</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportConfirmBody" xml:space="preserve">
+    <value>Praecepta conversionis ex hac tabula importare?
+
+Hoc exemplaria nominationis, litteras substituendas, qualitatem soni et optiones emendationis renovat. Praecepta quae in tabula non sunt et omnia alia praecepta immutata manent.</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportFailedCaption" xml:space="preserve">
+    <value>Importatio defecit</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportSucceeded" xml:space="preserve">
+    <value>Praecepta conversionis importata sunt ex:
+{0}
+
+Praecepta importata iam servata sunt et proximo libro quem liberabis adhibentur.</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportSucceededCaption" xml:space="preserve">
+    <value>Praecepta conversionis importata</value>
+  </data>
+  <data name="ConversionSettingsUi_Notes" xml:space="preserve">
+    <value>Notae:</value>
+  </data>
+  <data name="ConversionSettingsUi_SectionDescription" xml:space="preserve">
+    <value>Exemplaria nominationis, litteras substituendas, qualitatem soni et optiones emendationis ut tabulam JSON communica. Viae, rationes, tesserae, credentialia Audiobookshelf et dispositio fenestrae numquam includuntur. Exportatio praeceptis servatis utitur, itaque hoc dialogum ante exportationem serva.</value>
+  </data>
+  <data name="ConversionSettingsUi_SectionLabel" xml:space="preserve">
+    <value>Praecepta conversionis tabulae</value>
+  </data>
+  <data name="ConversionSettingsUi_Warnings" xml:space="preserve">
+    <value>Monita:</value>
+  </data>
+  <data name="Counted_Books" xml:space="preserve">
+    <value>{0} libri</value>
+  </data>
+  <data name="Counted_OneBook" xml:space="preserve">
+    <value>{0} liber</value>
+  </data>
+  <data name="Counted_OneTitle" xml:space="preserve">
+    <value>{0} titulus</value>
+  </data>
+  <data name="Counted_Titles" xml:space="preserve">
+    <value>{0} tituli</value>
+  </data>
+  <data name="CrashLogMessage_LibationCouldNotConfirmThatThis" xml:space="preserve">
+    <value>Libation confirmare non potuit hunc errorem servatum esse.
+Textum infra include cum hanc rem nuntiabis.</value>
+  </data>
+  <data name="CrashLogMessage_TheErrorWasSubmittedToLibation" xml:space="preserve">
+    <value>Error ad actarium Libation missus est.
+Actarium Libation hodiernum adiunge et textum infra include.</value>
+  </data>
+  <data name="CrashLogMessage_TheErrorWasSubmittedToLibation2" xml:space="preserve">
+    <value>Error ad actarium Libation missus est.
+Actarium hodiernum adiunge:
+{0}
+Textum infra quoque include.</value>
+  </data>
+  <data name="CrashLogMessage_TheErrorWasWrittenToPlease" xml:space="preserve">
+    <value>Error scriptus est ad:
+{0}
+Illam tabulam adiunge cum hanc rem nuntiabis.</value>
+  </data>
+  <data name="DataGridMyRatingColumn_ClickToChangeRatings" xml:space="preserve">
+    <value>Preme ut aestimationes mutes</value>
+  </data>
+  <data name="DescriptionDisplayDialog_DescriptionDisplay" xml:space="preserve">
+    <value>DescriptionDisplay</value>
+  </data>
+  <data name="DeviceRegistrationSettingsUi_ChangingThisDoesNotConvertExisting" xml:space="preserve">
+    <value>Hoc mutare rationes exsistentes non convertit. Rationem remove, dialogum Rationum serva vel claude, deinde rationem iterum adde (vel login-external age) ut denuo adscribatur.</value>
+  </data>
+  <data name="DeviceRegistrationSettingsUi_DeviceRegistrationExperimental" xml:space="preserve">
+    <value>Adscriptio machinae (experimentalis)</value>
+  </data>
+  <data name="DeviceRegistrationSettingsUi_RemoveTheAccountSaveOrClose" xml:space="preserve">
+    <value>Rationem remove, dialogum Rationum serva vel claude, deinde rationem iterum adde.</value>
+  </data>
+  <data name="DirectoryOrCustomSelectControl_SelectKnownDirectory" xml:space="preserve">
+    <value>Directorium notum elige:</value>
+  </data>
+  <data name="DiskFullUserMessage_ADriveRanOutOfSpace" xml:space="preserve">
+    <value>Libation ordinem subsidii substitit quia discus quo utitur spatium vacuum amisit.</value>
+  </data>
+  <data name="DiskFullUserMessage_Books" xml:space="preserve">
+    <value>Libri</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksAndInProgressCanBe" xml:space="preserve">
+    <value>Libri et In cursu in discis diversis esse possunt. Monitum infra pro disco tuo In cursu non necessario significat locum tuum Librorum plenum esse.</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksAndInProgressEachNeedSpace" xml:space="preserve">
+    <value>Libri est locus ubi audiolibri perfecti servantur. In cursu tabulas temporarias tenet dum titulus depromitur et occultatione solvitur. In discis diversis esse possunt, et uterque satis spatii vacui requirit.</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksInProgress" xml:space="preserve">
+    <value>Libri + In cursu</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksIsWhereFinishedAudiobooksAre" xml:space="preserve">
+    <value>In fasciculo Libri audiolibri perfecti servantur. In fasciculo In cursu tabulae temporariae tenentur dum unus titulus depromitur et dissolvitur (fere unus liber simul, saepe in alio disco quam Libri).</value>
+  </data>
+  <data name="DiskFullUserMessage_ContinueAnyway" xml:space="preserve">
+    <value>Pergere nihilominus?</value>
+  </data>
+  <data name="DiskFullUserMessage_Free" xml:space="preserve">
+    <value>{0}  ({1})  Liberum: {2}</value>
+  </data>
+  <data name="DiskFullUserMessage_FreeEstimatedNeeded" xml:space="preserve">
+    <value>{0}  ({1})  Liberum: {2}  Aestimatum necessarium: {3}</value>
+  </data>
+  <data name="DiskFullUserMessage_FreeSpaceNow" xml:space="preserve">
+    <value>Spatium liberum nunc (fortasse Libation nonnullas tabulas temporarias removit postquam transcriptio restitit, et discus cum limite deficere potest dum spatium liberum adhuc ostendit):</value>
+  </data>
+  <data name="DiskFullUserMessage_FreeSpaceOnTheFullDrive" xml:space="preserve">
+    <value>Libera spatium in disco pleno, aut move illum fasciculum ad discum maiorem in Praeceptis, deinde iterum tempta transcriptiones tuas in minoribus fascibus. Potes etiam tabulas imperfectas sub fasciculo In cursu delere.</value>
+  </data>
+  <data name="DiskFullUserMessage_FreeSpaceOrChangeTheBooks" xml:space="preserve">
+    <value>Libera spatium aut muta loca Libri et In cursu in Praeceptis, deinde iterum tempta.</value>
+  </data>
+  <data name="DiskFullUserMessage_InProgress" xml:space="preserve">
+    <value>In cursu</value>
+  </data>
+  <data name="DiskFullUserMessage_LibationPaths" xml:space="preserve">
+    <value>Semitae Libation</value>
+  </data>
+  <data name="DiskFullUserMessage_NotEnoughDiskSpace" xml:space="preserve">
+    <value>Non satis spatii in disco</value>
+  </data>
+  <data name="DiskFullUserMessage_Unknown" xml:space="preserve">
+    <value>ignotum</value>
+  </data>
+  <data name="DiskFullUserMessage_YouAreAboutToBackUp" xml:space="preserve">
+    <value>Iamiam {0} libros in subsidium servaturus es, sed discus quo Libation utitur non habet satis spatii liberi ut tuto pergat.</value>
+  </data>
+  <data name="DiskFullUserMessage_YouAreAboutToBackUp2" xml:space="preserve">
+    <value>Iamiam {0} libros in subsidium servaturus es. Libation aestimat tibi forte opus esse circiter {1} in disco Libri pro tabulis perfectis, et praeterea circiter {2} liberi in disco In cursu simul pro tabulis temporariis receptionis ac dissolutionis.</value>
+  </data>
+  <data name="DownloadDecryptSettingsVM_CoverAsFolderIconOnLinux" xml:space="preserve">
+    <value>{0} (Windows/SMB)</value>
+  </data>
+  <data name="DownloadDecryptSettingsVM_CoverAsFolderIconOnLinuxTip" xml:space="preserve">
+    <value>In Linux hoc scribit tabulas iconis fasciculi Windows Explorer (Icon.ico + desktop.ini) pro bibliotheca per SMB communicata. Attributa occulta/systematis solum valent cum Libation in ipso servo Samba currit, in systemate tabularum quod attributa extensa usoris sustinet; clientes Samba per iuncturam SMB scribentes ea ponere non possunt.</value>
+  </data>
+  <data name="DownloadDecryptSettingsVM_MBAndGBAreApproximateLibation" xml:space="preserve">
+    <value>MB et GB proxima sunt: Libation non exacte scit quam magnus audioliber sit antequam eum depromat, itaque circiter 400 MB per librum sumit cum decernit num alia receptio limitem superet.</value>
+  </data>
+  <data name="DownloadDecryptSettingsVM_Rolling24HoursNotACalendar" xml:space="preserve">
+    <value>24 horae volventes, non dies calendarii. Solae receptiones quas Libation perficit numerantur; libri quos ex applicatione vel situ interretiali Audible depromis non numerantur.</value>
+  </data>
+  <data name="DownloadDecrypt_CustomFileNaming" xml:space="preserve">
+    <value>Nominatio tabularum propria</value>
+  </data>
+  <data name="DownloadDecrypt_Edit" xml:space="preserve">
+    <value>Recensere</value>
+  </data>
+  <data name="DownloadDecrypt_TemporaryFilesLocation" xml:space="preserve">
+    <value>Locus tabularum temporariarum</value>
+  </data>
+  <data name="EditQuickFilters_Delete" xml:space="preserve">
+    <value>Delere</value>
+  </data>
+  <data name="EditQuickFilters_EditQuickFilters" xml:space="preserve">
+    <value>Recensere celeres filtros</value>
+  </data>
+  <data name="EditQuickFilters_Filter" xml:space="preserve">
+    <value>Filtrum</value>
+  </data>
+  <data name="EditQuickFilters_MoveDown" xml:space="preserve">
+    <value>Movere
+deorsum</value>
+  </data>
+  <data name="EditQuickFilters_MoveUp" xml:space="preserve">
+    <value>Movere
+sursum</value>
+  </data>
+  <data name="EditQuickFilters_Name" xml:space="preserve">
+    <value>Nomen</value>
+  </data>
+  <data name="EditQuickFilters_Save" xml:space="preserve">
+    <value>Servare</value>
+  </data>
+  <data name="EditReplacementChars_Barebones" xml:space="preserve">
+    <value>Minimalia</value>
+  </data>
+  <data name="EditReplacementChars_Cancel" xml:space="preserve">
+    <value>Abrogare</value>
+  </data>
+  <data name="EditReplacementChars_CharToReplace" xml:space="preserve">
+    <value>Littera
+mutanda</value>
+  </data>
+  <data name="EditReplacementChars_Defaults" xml:space="preserve">
+    <value>Solita</value>
+  </data>
+  <data name="EditReplacementChars_Description" xml:space="preserve">
+    <value>Descriptio</value>
+  </data>
+  <data name="EditReplacementChars_FilePathCharacterReplacement" xml:space="preserve">
+    <value>Substitutio litterarum semitae tabulae</value>
+  </data>
+  <data name="EditReplacementChars_LoFiDefaults" xml:space="preserve">
+    <value>Solita LoFi</value>
+  </data>
+  <data name="EditReplacementChars_NTFS" xml:space="preserve">
+    <value>NTFS:</value>
+  </data>
+  <data name="EditReplacementChars_ReplacementText" xml:space="preserve">
+    <value>Textus
+substitutus</value>
+  </data>
+  <data name="EditReplacementChars_Save" xml:space="preserve">
+    <value>Servare</value>
+  </data>
+  <data name="EditReplacementChars_ThisSystem" xml:space="preserve">
+    <value>Hoc
+systema:</value>
+  </data>
+  <data name="EditTemplateDialog_Description" xml:space="preserve">
+    <value>Descriptio</value>
+  </data>
+  <data name="EditTemplateDialog_Edit" xml:space="preserve">
+    <value>Recensere {0}</value>
+  </data>
+  <data name="EditTemplateDialog_EditTemplateDialog" xml:space="preserve">
+    <value>EditTemplateDialog</value>
+  </data>
+  <data name="EditTemplateDialog_Example" xml:space="preserve">
+    <value>Exemplum:</value>
+  </data>
+  <data name="EditTemplateDialog_Invalid" xml:space="preserve">
+    <value>Irritum</value>
+  </data>
+  <data name="EditTemplateDialog_ReadAboutNamingTemplatesOnThe" xml:space="preserve">
+    <value>Lege de formis nominationis in Wiki</value>
+  </data>
+  <data name="EditTemplateDialog_ResetToDefault" xml:space="preserve">
+    <value>Restituere ad solitum</value>
+  </data>
+  <data name="EditTemplateDialog_Save" xml:space="preserve">
+    <value>Servare</value>
+  </data>
+  <data name="EditTemplateDialog_Tag" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="EditTemplateDialog_ThisTemplateTextIsNotValid" xml:space="preserve">
+    <value>Hic textus formae non est validus. Errores:
+{0}</value>
+  </data>
+  <data name="EditTemplateDialog_Warning" xml:space="preserve">
+    <value>Monitum:
+{0}</value>
+  </data>
+  <data name="EntryStatus_AudiblePlusTitle" xml:space="preserve">
+    <value>
+Titulus Audible Plus</value>
+  </data>
+  <data name="EntryStatus_BookDownloadPending" xml:space="preserve">
+    <value>Receptio libri pendet</value>
+  </data>
+  <data name="EntryStatus_BookDownloadedERROR" xml:space="preserve">
+    <value>Liber depromptus ERROR</value>
+  </data>
+  <data name="EntryStatus_ClickToCollapse" xml:space="preserve">
+    <value>Preme ut contrahas</value>
+  </data>
+  <data name="EntryStatus_ClickToDownload" xml:space="preserve">
+    <value>
+Preme ut depromas</value>
+  </data>
+  <data name="EntryStatus_ClickToExpand" xml:space="preserve">
+    <value>Preme ut dilates</value>
+  </data>
+  <data name="EntryStatus_FileHasBeenAtLeastPartially" xml:space="preserve">
+    <value>Tabula saltem ex parte
+deprompta est</value>
+  </data>
+  <data name="EntryStatus_Liberated" xml:space="preserve">
+    <value>Liberatus</value>
+  </data>
+  <data name="EntryStatus_PDFCouldNotBeDownloadedAnd" xml:space="preserve">
+    <value>
+PDF depromi non potuit
+neque iterum temptabitur</value>
+  </data>
+  <data name="EntryStatus_PDFDownloadPending" xml:space="preserve">
+    <value>
+Receptio PDF pendet</value>
+  </data>
+  <data name="EntryStatus_PDFDownloaded" xml:space="preserve">
+    <value>
+PDF depromptus</value>
+  </data>
+  <data name="EntryStatus_ThisBookCannotBeDownloadedBecause" xml:space="preserve">
+    <value>Hic liber depromi non potest
+quia non inventus est inter
+proximam perlustrationem bibliothecae</value>
+  </data>
+  <data name="Enum_BadBookAction_Abort" xml:space="preserve">
+    <value>Cessare libros tractare.</value>
+  </data>
+  <data name="Enum_BadBookAction_Ask" xml:space="preserve">
+    <value>Quoque tempore rogare quid agendum sit.</value>
+  </data>
+  <data name="Enum_BadBookAction_Ignore" xml:space="preserve">
+    <value>Librum perpetuo neglegere. Pergere libros tractare. Non iterum librum temptare.</value>
+  </data>
+  <data name="Enum_BadBookAction_Retry" xml:space="preserve">
+    <value>Librum postea iterum temptare. Nunc praeterire. Pergere libros tractare.</value>
+  </data>
+  <data name="Enum_DailyLimitScope_AllBooks" xml:space="preserve">
+    <value>Omnes libri</value>
+  </data>
+  <data name="Enum_DailyLimitScope_NoLimit" xml:space="preserve">
+    <value>Nullus limes</value>
+  </data>
+  <data name="Enum_DailyLimitScope_PlusOnly" xml:space="preserve">
+    <value>Soli tituli Plus</value>
+  </data>
+  <data name="Enum_DailyLimitUnit_Books" xml:space="preserve">
+    <value>libri</value>
+  </data>
+  <data name="Enum_DailyLimitUnit_GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Enum_DailyLimitUnit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Enum_DateTimeSource_Added" xml:space="preserve">
+    <value>Dies quo liber rationi tuae Audible additus est</value>
+  </data>
+  <data name="Enum_DateTimeSource_File" xml:space="preserve">
+    <value>Dies et hora creationis tabulae</value>
+  </data>
+  <data name="Enum_DateTimeSource_Published" xml:space="preserve">
+    <value>Dies editionis audiolibri</value>
+  </data>
+  <data name="Enum_DeviceRegistrationKind_CurrentAndroid" xml:space="preserve">
+    <value>Emulator Android (solitum)</value>
+  </data>
+  <data name="Enum_DeviceRegistrationKind_Mkb79IPhone" xml:space="preserve">
+    <value>iPhone / audible-cli (experimentale; sine Widevine)</value>
+  </data>
+  <data name="Enum_DownloadQuality_High" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="Enum_DownloadQuality_Normal" xml:space="preserve">
+    <value>Ordinaria</value>
+  </data>
+  <data name="Enum_KnownDirectories_AppDir" xml:space="preserve">
+    <value>Idem fasciculus unde Libation currit</value>
+  </data>
+  <data name="Enum_KnownDirectories_ApplicationData" xml:space="preserve">
+    <value>Fasciculus datorum applicationis usoris</value>
+  </data>
+  <data name="Enum_KnownDirectories_LibationFiles" xml:space="preserve">
+    <value>Fasciculus praeceptorum tuorum (alias: Libation Files)</value>
+  </data>
+  <data name="Enum_KnownDirectories_MyDocs" xml:space="preserve">
+    <value>Documenta mea</value>
+  </data>
+  <data name="Enum_KnownDirectories_MyMusic" xml:space="preserve">
+    <value>Musica mea</value>
+  </data>
+  <data name="Enum_KnownDirectories_UserProfile" xml:space="preserve">
+    <value>Fasciculus usorum meorum</value>
+  </data>
+  <data name="Enum_KnownDirectories_WinTemp" xml:space="preserve">
+    <value>Fasciculus temporarius systematis</value>
+  </data>
+  <data name="Enum_Theme_Dark" xml:space="preserve">
+    <value>Obscurum</value>
+  </data>
+  <data name="Enum_Theme_Light" xml:space="preserve">
+    <value>Clarum</value>
+  </data>
+  <data name="Enum_Theme_System" xml:space="preserve">
+    <value>Systema</value>
+  </data>
+  <data name="ExceptionDisplay_InnerException" xml:space="preserve">
+    <value> exceptio interior</value>
+  </data>
+  <data name="ExceptionDisplay_InnerException2" xml:space="preserve">
+    <value>Exceptio interior: </value>
+  </data>
+  <data name="ExceptionDisplay_Omitted" xml:space="preserve">
+    <value> omissa.</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ASIN" xml:space="preserve">
+    <value>ASIN</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AnErrorOccurredWhileMarkingBooks" xml:space="preserve">
+    <value>Error accidit dum libri ut Receptio pendens notabantur. Vide commentarios pro pluri informatione.</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AnErrorOccurredWhileScanningFor" xml:space="preserve">
+    <value>Error accidit dum libri melioris qualitatis perlustrabantur. Vide commentarios pro pluri informatione.</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AvailableBitrate" xml:space="preserve">
+    <value>Bitrata
+parabilis</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AvailableCodec" xml:space="preserve">
+    <value>Codec
+parabilis</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_BestFoundFile" xml:space="preserve">
+    <value>Optima tabula inventa</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_BooksMarkedForDownload" xml:space="preserve">
+    <value>Libri ad receptionem notati</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ErrorMarkingBooks" xml:space="preserve">
+    <value>Error in libris notandis</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ErrorScanningBooks" xml:space="preserve">
+    <value>Error in libris perlustrandis</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ExistingBitrate" xml:space="preserve">
+    <value>Bitrata
+exsistens</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ExistingCodec" xml:space="preserve">
+    <value>Codec
+exsistens</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ScanAudibleForBetterQualityAudiobooks" xml:space="preserve">
+    <value>Perlustra Audible pro audiolibris melioris qualitatis</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_SignificantlyGreater" xml:space="preserve">
+    <value>Insigniter
+maior?</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_Title" xml:space="preserve">
+    <value>Titulus</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_0OfScanned" xml:space="preserve">
+    <value>0 ex {0:N0} perlustratis</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_Error" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_FileNotFoundAndNoLast" xml:space="preserve">
+    <value>Tabula non inventa et nulla forma 'Novissime deprompta' inventa est.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_FileNotFoundUsingLastDownloaded" xml:space="preserve">
+    <value>Tabula non inventa. Forma 'Novissime deprompta' adhibetur.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_LibationHasAutomaticallyConfiguredYourDownload" xml:space="preserve">
+    <value>
+
+Libation praecepta tua receptionis pro sono altioris qualitatis automatice composuit et rationes tuas ad novum ingressum in proxima perlustratione vel receptione notavit ut sonus altioris qualitatis obtineri possit.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_LibationHasAutomaticallyEnabledXHEAAC" xml:space="preserve">
+    <value>
+
+Libation petitiones soni xHE-AAC in praeceptis tuis automatice excitavit.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_Mark1BookAsDownloadPending" xml:space="preserve">
+    <value>Nota 1 librum ut 'Receptio pendet'</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_MarkBooksAsDownloadPending" xml:space="preserve">
+    <value>Nota {0} libros ut 'Receptio pendet'</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_Marked1BookAsDownloadPending" xml:space="preserve">
+    <value>1 liber ut Receptio pendet notatus est.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_MarkedBooksAsDownloadPending" xml:space="preserve">
+    <value>{0} libri ut Receptio pendet notati sunt.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_OfScanned" xml:space="preserve">
+    <value>{0:N0} ex {1:N0} perlustratis</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_ScanAudibleForHigherQualityAudio" xml:space="preserve">
+    <value>Perlustra Audible pro sono altioris qualitatis</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_StopScanning" xml:space="preserve">
+    <value>Cessa perlustrare</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_ThisToolWillScanYourLiberated" xml:space="preserve">
+    <value>Hoc instrumentum audiolibros tuos liberatos perlustrabit ut videat num Audible
+versionem altioris qualitatis habeat.
+
+Pro quoque audiolibro liberato in bibliotheca tua, temptabit tabulam soni exsistentem legere ut eius codec et bitratam inveniat. Si nulla tabula localis invenitur, informatione formae 'Novissime depromptae' in datorum basi servata utetur.
+
+Deinde API Audible interrogabit ut formam optimae qualitatis nunc pro illo audiolibro parabilem obtineat.
+
+Si optionem 'Uti Widevine' notaveris, formas Widevine munitas interrogabit, quae fortasse xHE-AAC sunt aut non sunt. Si non notata est, formas Audible DRM munitas interrogabit, quae plerumque AAC-LC sunt.
+
+Preme 'Perlustra Audible pro sono altioris qualitatis' ut incipias.
+
+Ubi perfectum erit, preme 'Nota X libros ut Receptio pendet' ut Libation illos libros in forma altioris qualitatis iterum depromere sinas.
+
+Notatio librorum praecepta Widevine et xHE-AAC automatice componet et novum ingressum rationis si opus erit postulabit, curans ut flumina soni renovata depromantur.
+
+Nota: Si magnam bibliothecam habes, receptio multorum audiolibrorum altioris qualitatis celeriter continua limites receptionis cotidianos Audible movere potest. Limitem receptionis cotidianum vel moram receptionis in Praecepta &gt; Rete si opus est componere potes.
+
+Ostendere hunc nuntium auxilii iterum in futuro?</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_UseWidevine" xml:space="preserve">
+    <value>Uti Widevine?</value>
+  </data>
+  <data name="GridContextMenu_AboutToRemoveManyFromAudible" xml:space="preserve">
+    <value>Libation iamiam {0} ex ratione tua Audible remoturum est. Sola via eos recuperandi
+est eos iterum Bibliothecae tuae Audible per situm interretialem vel applicationem Audible addere.
+
+Certone vis hos {0} removere?
+
+{1}</value>
+  </data>
+  <data name="GridContextMenu_AboutToRemoveOneFromAudible" xml:space="preserve">
+    <value>Libation iamiam {0} ex ratione tua Audible remoturum est. Sola via eum recuperandi
+est eum iterum Bibliothecae tuae Audible per situm interretialem vel applicationem Audible addere.
+
+Certone vis hunc {0} removere?
+
+{1}</value>
+  </data>
+  <data name="GridContextMenu_ConfirmRemoveFromAudibleLibrary" xml:space="preserve">
+    <value>Confirma remotionem ex bibliotheca Audible</value>
+  </data>
+  <data name="GridContextMenu_ConvertToMp3" xml:space="preserve">
+    <value>{0}Convertere ad Mp3</value>
+  </data>
+  <data name="GridContextMenu_CopyCellContents" xml:space="preserve">
+    <value>{0}Exscribere contenta cellae</value>
+  </data>
+  <data name="GridContextMenu_DownloadSelectedAudiobooks" xml:space="preserve">
+    <value>Depromere audiolibros selectos</value>
+  </data>
+  <data name="GridContextMenu_DownloadSplitByChapters" xml:space="preserve">
+    <value>Depromere {0}per capitula divisum</value>
+  </data>
+  <data name="GridContextMenu_DownloadThisAudiobook" xml:space="preserve">
+    <value>Depromere hunc audiolibrum</value>
+  </data>
+  <data name="GridContextMenu_EditTemplates" xml:space="preserve">
+    <value>Recensere formas</value>
+  </data>
+  <data name="GridContextMenu_ErrorSavingBookSLocation" xml:space="preserve">
+    <value>Error in loco libri servando</value>
+  </data>
+  <data name="GridContextMenu_FailedToDeleteFromLibation" xml:space="preserve">
+    <value>Defecit delere {0} ex Libation.
+
+{1}</value>
+  </data>
+  <data name="GridContextMenu_FailedToDeleteFromLibation2" xml:space="preserve">
+    <value>Defecit delere {0} ex Libation</value>
+  </data>
+  <data name="GridContextMenu_FailedToRemoveFromAudible" xml:space="preserve">
+    <value>Defecit removere {0} ex Audible.
+
+{1}</value>
+  </data>
+  <data name="GridContextMenu_FailedToRemoveFromAudible2" xml:space="preserve">
+    <value>Defecit removere {0} ex Audible</value>
+  </data>
+  <data name="GridContextMenu_FileTemplate" xml:space="preserve">
+    <value>Forma tabulae</value>
+  </data>
+  <data name="GridContextMenu_FolderTemplate" xml:space="preserve">
+    <value>Forma fasciculi</value>
+  </data>
+  <data name="GridContextMenu_LiberateAllEpisodes" xml:space="preserve">
+    <value>{0}Liberare omnia episodia</value>
+  </data>
+  <data name="GridContextMenu_LocateFile" xml:space="preserve">
+    <value>{0}Invenire tabulam...</value>
+  </data>
+  <data name="GridContextMenu_LocateTheAudioFileFor" xml:space="preserve">
+    <value>Inveni tabulam soni pro '{0}'</value>
+  </data>
+  <data name="GridContextMenu_MarkAsDownloadPending" xml:space="preserve">
+    <value>Notare ut 'Receptio {0}pendet'</value>
+  </data>
+  <data name="GridContextMenu_MarkAsDownloaded" xml:space="preserve">
+    <value>Notare ut '{0}Depromptus'</value>
+  </data>
+  <data name="GridContextMenu_MarkPDFAsDownloadPending" xml:space="preserve">
+    <value>Notare PDF ut 'Receptio pendet'</value>
+  </data>
+  <data name="GridContextMenu_MarkPDFAsDownloaded" xml:space="preserve">
+    <value>Notare PDF ut 'Depromptus'</value>
+  </data>
+  <data name="GridContextMenu_MultipartFileTemplate" xml:space="preserve">
+    <value>Forma tabulae multipartitae</value>
+  </data>
+  <data name="GridContextMenu_ReDownloadThisAudiobook" xml:space="preserve">
+    <value>Iterum depromere hunc audiolibrum</value>
+  </data>
+  <data name="GridContextMenu_RemoveFromLibrary" xml:space="preserve">
+    <value>{0}Removere ex bibliotheca</value>
+  </data>
+  <data name="GridContextMenu_RemovePlusBookFromAudible" xml:space="preserve">
+    <value>Removere librum Plus ex bibliotheca Audible</value>
+  </data>
+  <data name="GridContextMenu_RemovePlusBooksFromAudible" xml:space="preserve">
+    <value>Removere libros Plus ex bibliotheca Audible</value>
+  </data>
+  <data name="GridContextMenu_UploadToAudiobookshelf" xml:space="preserve">
+    <value>{0}Transferre ad Audiobookshelf</value>
+  </data>
+  <data name="GridContextMenu_ViewAllBooksInSeries" xml:space="preserve">
+    <value>Videre omnes libros in serie</value>
+  </data>
+  <data name="GridContextMenu_ViewAllEpisodesInSeries" xml:space="preserve">
+    <value>Videre omnia episodia in serie</value>
+  </data>
+  <data name="GridContextMenu_ViewBookmarksClips" xml:space="preserve">
+    <value>Videre {0}signa librorum/fragmenta</value>
+  </data>
+  <data name="GridEmptyStateUi_1BookIsInTheTrash" xml:space="preserve">
+    <value>1 liber in receptaculo purgamentorum est.</value>
+  </data>
+  <data name="GridEmptyStateUi_1MatchingBookIsInThe" xml:space="preserve">
+    <value>1 liber congruens in receptaculo purgamentorum est.</value>
+  </data>
+  <data name="GridEmptyStateUi_AddAccount" xml:space="preserve">
+    <value>Addere rationem</value>
+  </data>
+  <data name="GridEmptyStateUi_AddYourAudibleAccountThenScan" xml:space="preserve">
+    <value>Adde rationem tuam Audible, deinde bibliothecam tuam perlustra ut libros tuos inducas.</value>
+  </data>
+  <data name="GridEmptyStateUi_BooksAreInTheTrash" xml:space="preserve">
+    <value>{0} libri in receptaculo purgamentorum sunt.</value>
+  </data>
+  <data name="GridEmptyStateUi_LibationIsEmpty" xml:space="preserve">
+    <value>Libation vacuum est.</value>
+  </data>
+  <data name="GridEmptyStateUi_MatchingBooksAreInTheTrash" xml:space="preserve">
+    <value>{0} libri congruentes in receptaculo purgamentorum sunt.</value>
+  </data>
+  <data name="GridEmptyStateUi_NoBooksInYourLibraryYet" xml:space="preserve">
+    <value>Nulli libri in bibliotheca tua adhuc.</value>
+  </data>
+  <data name="GridEmptyStateUi_NoBooksMatch" xml:space="preserve">
+    <value>Nulli libri congruunt cum "{0}".</value>
+  </data>
+  <data name="GridEmptyStateUi_NoBooksMatchTheCurrentFilter" xml:space="preserve">
+    <value>Nulli libri cum filtro praesenti congruunt.</value>
+  </data>
+  <data name="GridEmptyStateUi_OpenTrashBin" xml:space="preserve">
+    <value>Aperire receptaculum purgamentorum</value>
+  </data>
+  <data name="GridEmptyStateUi_ScanLibrary" xml:space="preserve">
+    <value>Perlustrare bibliothecam</value>
+  </data>
+  <data name="GridEmptyStateUi_ScanYourAudibleAccountToBring" xml:space="preserve">
+    <value>Perlustra rationem tuam Audible ut libros tuos inducas.</value>
+  </data>
+  <data name="GridEmptyStateUi_TakeAGuidedTour" xml:space="preserve">
+    <value>Ire in iter ductum</value>
+  </data>
+  <data name="GridEntry_Abridged" xml:space="preserve">
+    <value>Contractus</value>
+  </data>
+  <data name="GridEntry_Account" xml:space="preserve">
+    <value>Ratio: {0} - {1}</value>
+  </data>
+  <data name="GridEntry_DatePubD" xml:space="preserve">
+    <value>Dies editionis: {0:MM/dd/yyyy}</value>
+  </data>
+  <data name="GridEntry_DetailsNotImported" xml:space="preserve">
+    <value>[singula non importata]</value>
+  </data>
+  <data name="GridEntry_HasPDF" xml:space="preserve">
+    <value>Habet PDF</value>
+  </data>
+  <data name="GridEntry_HrMin" xml:space="preserve">
+    <value>{0} hor {1} min</value>
+  </data>
+  <data name="GridEntry_Pub" xml:space="preserve">
+    <value>Ed: {0}</value>
+  </data>
+  <data name="GridEntry_Unknown" xml:space="preserve">
+    <value>[ignotum]</value>
+  </data>
+  <data name="GroupBox_ThisIsAGroupboxLabel" xml:space="preserve">
+    <value>Haec est inscriptio cistae coetus</value>
+  </data>
+  <data name="ImageDisplayDialog_AnErrorWasEncounteredWhileTrying" xml:space="preserve">
+    <value>Error inventus est dum imago servabatur
+
+{0}</value>
+  </data>
+  <data name="ImageDisplayDialog_Cover" xml:space="preserve">
+    <value>Tegmen</value>
+  </data>
+  <data name="ImageDisplayDialog_FailedToSavePicture" xml:space="preserve">
+    <value>Defecit servare imaginem</value>
+  </data>
+  <data name="ImageDisplayDialog_JpegJpg" xml:space="preserve">
+    <value>Jpeg (*.jpg)</value>
+  </data>
+  <data name="ImageDisplayDialog_SavePictureToFile" xml:space="preserve">
+    <value>Servare imaginem in tabulam</value>
+  </data>
+  <data name="ImageDisplayDialog_SaveSoverImage" xml:space="preserve">
+    <value>Servare imaginem tegminis</value>
+  </data>
+  <data name="ImportantSettingsVM_DisabledWhenRunningAsAFlatpak" xml:space="preserve">
+    <value>Impeditum cum ut Flatpak currit (vitat casum ingressus). Utere navigatro externo potius.</value>
+  </data>
+  <data name="ImportantSettingsVM_DisabledWhenRunningInLinuxSnap" xml:space="preserve">
+    <value>Impeditum cum in Linux Snap currit (vitat casum ingressus). Utere navigatro externo potius.</value>
+  </data>
+  <data name="Important_AllFiles" xml:space="preserve">
+    <value>Omnes tabulae (*.*)</value>
+  </data>
+  <data name="Important_ApplyDisplaySettings" xml:space="preserve">
+    <value>Adhibere praecepta aspectus</value>
+  </data>
+  <data name="Important_AuthenticationTokens" xml:space="preserve">
+    <value>Signa authenticationis</value>
+  </data>
+  <data name="Important_BooksLocation" xml:space="preserve">
+    <value>Locus librorum</value>
+  </data>
+  <data name="Important_DisplaySettings" xml:space="preserve">
+    <value>Praecepta aspectus</value>
+  </data>
+  <data name="Important_EditThemeColors" xml:space="preserve">
+    <value>Recensere colores argumenti</value>
+  </data>
+  <data name="Important_JSON" xml:space="preserve">
+    <value>JSON (*.json)</value>
+  </data>
+  <data name="Important_Language" xml:space="preserve">
+    <value>Lingua:</value>
+  </data>
+  <data name="Important_LanguageTip" xml:space="preserve">
+    <value>Valet cum Libation proximo incipiet.</value>
+  </data>
+  <data name="Important_LoggingLevel" xml:space="preserve">
+    <value>Gradus commentariorum</value>
+  </data>
+  <data name="Important_MasterKeyKey" xml:space="preserve">
+    <value>Clavis princeps (*.key)</value>
+  </data>
+  <data name="Important_OpenLogFolder" xml:space="preserve">
+    <value>Aperire fasciculum commentariorum</value>
+  </data>
+  <data name="Important_Theme" xml:space="preserve">
+    <value>Argumentum:</value>
+  </data>
+  <data name="LastDownloadStatus_DoubleClickToOpenVRelease" xml:space="preserve">
+    <value>Bis preme ut notas editionis v{0} aperias</value>
+  </data>
+  <data name="LastDownloadStatus_FileV" xml:space="preserve">
+    <value>(Tabula v.{0})</value>
+  </data>
+  <data name="LastDownloadStatus_LibationV" xml:space="preserve">
+    <value>{0} {1}
+{2}
+Libation v{3}</value>
+  </data>
+  <data name="LastDownloadStatus_Text" xml:space="preserve">
+    <value>{0} {1:HH:mm}</value>
+  </data>
+  <data name="LibationFilesDialog_BookDetails" xml:space="preserve">
+    <value>Res libri</value>
+  </data>
+  <data name="LibationFilesDialog_FlatpakDoesNotKeepFilesInThisFolder" xml:space="preserve">
+    <value>Flatpak tabulas in hoc fasciculo non conservat. Praecepta et bibliotheca Libation delebuntur cum Libation clauditur:
+{0}
+
+Elige fasciculum intra unum ex his:
+
+{1}</value>
+  </data>
+  <data name="LibationFilesDialog_FolderDoesNotExist" xml:space="preserve">
+    <value>Fasciculus non exstat</value>
+  </data>
+  <data name="LibationFilesDialog_FolderIsNotKeptByFlatpak" xml:space="preserve">
+    <value>Fasciculus a Flatpak non conservatur</value>
+  </data>
+  <data name="LibationFilesDialog_NotSavingChangeToLibationFiles" xml:space="preserve">
+    <value>Mutatio loci tabulorum Libation non servatur. Hic fasciculus non exstat:
+{0}</value>
+  </data>
+  <data name="LibationFilesDialog_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="LibationSetup_AnErrorOccurredWhileCreatingDefault" xml:space="preserve">
+    <value>Error accidit dum fasciculus praeceptorum solitus creabatur:
+{0}</value>
+  </data>
+  <data name="LibationSetup_AnErrorOccurredWhileCreatingDefault2" xml:space="preserve">
+    <value>Error accidit dum tabula praeceptorum solita creabatur in:
+{0}</value>
+  </data>
+  <data name="LibationSetup_CouldNotCreateTheLibationSettings" xml:space="preserve">
+    <value>Fasciculus praeceptorum Libation creari non potuit apud:
+{0}
+
+Visne praecepta novae institutionis in hoc fasciculo creare?
+{1}</value>
+  </data>
+  <data name="LibationSetup_CouldNotCreateTheLibationSettings2" xml:space="preserve">
+    <value>Tabula praeceptorum Libation creari non potuit apud:
+{0}
+
+Visne praecepta novae institutionis in hoc fasciculo creare?
+{1}</value>
+  </data>
+  <data name="LibationSetup_ErrorCreatingLibationSettings" xml:space="preserve">
+    <value>Error in praeceptis Libation creandis</value>
+  </data>
+  <data name="LibationSetup_NewInstall" xml:space="preserve">
+    <value>Novane institutio?</value>
+  </data>
+  <data name="LibationSetup_NoValidSettingsWereFoundAt" xml:space="preserve">
+    <value>Nulla praecepta rata hoc loco inventa sunt.				
+Visne praecepta novae institutionis in hoc fasciculo creare?
+
+{0}</value>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_IfTheAudioFileCanBe" xml:space="preserve">
+    <value>Si tabula soni inveniri potest, nota librum 'Depromptus'</value>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_IfTheAudioFileCannotBe" xml:space="preserve">
+    <value>Si tabula soni inveniri non potest, nota librum 'Depromptio pendet'</value>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_LiberatedStatusWhetherTheBookHas" xml:space="preserve">
+    <value>Status liberationis: utrum liber depromptus sit</value>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_Book" xml:space="preserve">
+    <value>Liber</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_DownloadPending" xml:space="preserve">
+    <value>Depromptio pendet</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_Downloaded" xml:space="preserve">
+    <value>Depromptus</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_LiberatedStatusWhetherTheBookHas" xml:space="preserve">
+    <value>Status liberationis: utrum liber depromptus sit</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_LiberatedStatusWhetherThePdfHas" xml:space="preserve">
+    <value>Status liberationis: utrum PDF depromptum sit</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
+    <value>Ad iterum proxime depromendum: muta ad Depromptio pendet
+Ne depromatur: muta ad Depromptus</value>
+  </data>
+  <data name="LibraryStatsText_AllBooksBackedUp" xml:space="preserve">
+    <value>Omnes {0} in tuto servati</value>
+  </data>
+  <data name="LibraryStatsText_AllPdfsDownloaded" xml:space="preserve">
+    <value>Omnes {0} PDF deprompti</value>
+  </data>
+  <data name="LibraryStatsText_Backups" xml:space="preserve">
+    <value>COPIAE: Sine progressu: {0}  In opere: {1}  Plene servati: {2}</value>
+  </data>
+  <data name="LibraryStatsText_Errors" xml:space="preserve">
+    <value>  Errores: {0}</value>
+  </data>
+  <data name="LibraryStatsText_NoBooks" xml:space="preserve">
+    <value>Nulli libri. Incipe bibliothecam tuam importando</value>
+  </data>
+  <data name="LibraryStatsText_Pdfs" xml:space="preserve">
+    <value>PDF: NON deprompti: {0}  Deprompti: {1}</value>
+  </data>
+  <data name="LibraryStatsText_Unavailable" xml:space="preserve">
+    <value>  Non praesto: {0}</value>
+  </data>
+  <data name="LocateAudiobooksDialog_DoubleClickToOpenContainingFolder" xml:space="preserve">
+    <value>Bis deprime ut fasciculum continentem aperias.</value>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundAudiobooks" xml:space="preserve">
+    <value>Inventi sunt {0} libri audibiles</value>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundAudiobooks2" xml:space="preserve">
+    <value>Libri audibiles inventi</value>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundFile" xml:space="preserve">
+    <value>Tabula inventa</value>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundID" xml:space="preserve">
+    <value>ID inventum</value>
+  </data>
+  <data name="LocateAudiobooksDialog_IDsFound" xml:space="preserve">
+    <value>ID inventa: </value>
+  </data>
+  <data name="LocateAudiobooksDialog_LibationHasFoundUniqueAudiobooksAnd" xml:space="preserve">
+    <value>Libation {0} libros audibiles singulares invenit et eos in suam basin datorum addidit. </value>
+  </data>
+  <data name="LocateAudiobooksDialog_LocateAudiobooks" xml:space="preserve">
+    <value>Reperi libros audibiles</value>
+  </data>
+  <data name="LocateAudiobooksDialog_SelectTheFolderToSearchFor" xml:space="preserve">
+    <value>Elige fasciculum in quo libri audibiles quaerantur</value>
+  </data>
+  <data name="LoginExternalDialog_AudibleLoginExternal" xml:space="preserve">
+    <value>Ingressus externus Audible</value>
+  </data>
+  <data name="LoginExternalDialog_CopyURLToClipboard" xml:space="preserve">
+    <value>Exscribe URL in tabulam</value>
+  </data>
+  <data name="LoginExternalDialog_InvalidResponseURL" xml:space="preserve">
+    <value>URL responsi irrita</value>
+  </data>
+  <data name="LoginExternalDialog_LaunchInBrowser" xml:space="preserve">
+    <value>Aperi in navigatro</value>
+  </data>
+  <data name="LoginExternalDialog_Locale" xml:space="preserve">
+    <value>Regio: </value>
+  </data>
+  <data name="LoginExternalDialog_LoginWithYourAmazonAudibleCredentials" xml:space="preserve">
+    <value>Ingredere cum tuis Amazon/Audible nominibus et tesseris. 
+Post ingressum perfectum, navigatrum tuum paginam erroris huic similem ostendet: 
+     Aliquidne quaeris? 
+     Dolemus. Inscriptio interretialis quam inseruisti non est pagina operans in situ nostro 
+Noli sollicitari -- hoc RE VERA INGRESSUS FELIX EST. 
+Exscribe URL praesentem e vecte inscriptionum navigatri tui et hic insere: </value>
+  </data>
+  <data name="LoginExternalDialog_PasteThisURLIntoYourBrowser" xml:space="preserve">
+    <value>Insere hanc URL in navigatrum tuum:</value>
+  </data>
+  <data name="LoginExternalDialog_Submit" xml:space="preserve">
+    <value>Mitte</value>
+  </data>
+  <data name="LoginExternalDialog_TlDrAnERROROnAmazon" xml:space="preserve">
+    <value>Breviter: ERROR in Amazon BONUM est. Ignosce, ingressum eorum mirum moderari non possum</value>
+  </data>
+  <data name="LoginExternalDialog_Username" xml:space="preserve">
+    <value>Nomen usoris: </value>
+  </data>
+  <data name="MainVM_AllBooksHaveBeenLiberated" xml:space="preserve">
+    <value>Omnes libri liberati sunt</value>
+  </data>
+  <data name="MainVM_AllFiles" xml:space="preserve">
+    <value>Omnes tabulae (*.*)</value>
+  </data>
+  <data name="MainVM_AllPDFsHaveBeenDownloaded" xml:space="preserve">
+    <value>Omnes PDF deprompti sunt</value>
+  </data>
+  <data name="MainVM_AllVisibleBooksAreLiberated" xml:space="preserve">
+    <value>Omnes libri conspicui liberati sunt</value>
+  </data>
+  <data name="MainVM_AnErrorOccurredWhileUpdatingThe" xml:space="preserve">
+    <value>Error accidit dum bibliotheca renovabatur.</value>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Certusne es te velle notas in {0} substituere?</value>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo2" xml:space="preserve">
+    <value>Certusne es te velle statum libri deprompti in {0} substituere?</value>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo3" xml:space="preserve">
+    <value>Certusne es te velle statum PDF deprompti in {0} substituere?</value>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo4" xml:space="preserve">
+    <value>Certusne es te velle {0} e bibliotheca Libation removere?</value>
+  </data>
+  <data name="MainVM_BadFilterString" xml:space="preserve">
+    <value>Catena coli prava: "{0}"
+
+{1}</value>
+  </data>
+  <data name="MainVM_BadFilterString2" xml:space="preserve">
+    <value>Catena coli prava</value>
+  </data>
+  <data name="MainVM_BeginBookAndPDFBackups0" xml:space="preserve">
+    <value>Incipe copias librorum et PDF: 0</value>
+  </data>
+  <data name="MainVM_BeginMenu" xml:space="preserve">
+    <value>Incipe {0}</value>
+  </data>
+  <data name="MainVM_BeginPDFOnlyBackups0" xml:space="preserve">
+    <value>Incipe copias solius PDF: 0</value>
+  </data>
+  <data name="MainVM_BookAndPDFBackupsRemaining" xml:space="preserve">
+    <value>Copiae librorum et PDF: {0} reliquae</value>
+  </data>
+  <data name="MainVM_BooksLocationUnavailable" xml:space="preserve">
+    <value>Locus librorum non praesto</value>
+  </data>
+  <data name="MainVM_CSVFilesCsv" xml:space="preserve">
+    <value>Tabulae CSV (*.csv)</value>
+  </data>
+  <data name="MainVM_CantOpenTheBooksLocation" xml:space="preserve">
+    <value>Libation locum librorum aperire non potest, itaque qui libri desint dignoscere nequit:
+{0}</value>
+  </data>
+  <data name="MainVM_ConvertAllM4bMp3" xml:space="preserve">
+    <value>Convertene omnes M4b =&gt; Mp3?</value>
+  </data>
+  <data name="MainVM_EditQuickFilters" xml:space="preserve">
+    <value>_Recense cola celeria...</value>
+  </data>
+  <data name="MainVM_ErrorAttemptingToExportYourLibrary" xml:space="preserve">
+    <value>Error in conatu bibliothecae tuae exportandae.</value>
+  </data>
+  <data name="MainVM_ErrorExporting" xml:space="preserve">
+    <value>Error exportando</value>
+  </data>
+  <data name="MainVM_ErrorImportingLibrary" xml:space="preserve">
+    <value>Error bibliothecam importando</value>
+  </data>
+  <data name="MainVM_ErrorImportingLibraryPleaseTryAgain" xml:space="preserve">
+    <value>Error bibliothecam importando. Quaeso iterum tenta. Si hoc etiam post 2 vel 3 conatus accidit, desine et administratorem consule</value>
+  </data>
+  <data name="MainVM_ExcelWorkbookXlsx" xml:space="preserve">
+    <value>Liber Excel (*.xlsx)</value>
+  </data>
+  <data name="MainVM_FileNotFound" xml:space="preserve">
+    <value>Tabula non inventa{0}</value>
+  </data>
+  <data name="MainVM_JSONFilesJson" xml:space="preserve">
+    <value>Tabulae JSON (*.json)</value>
+  </data>
+  <data name="MainVM_LaunchHangover" xml:space="preserve">
+    <value>Aperi Hangover</value>
+  </data>
+  <data name="MainVM_LibationLibraryExport" xml:space="preserve">
+    <value>Exportatio bibliothecae Libation {0:yyyy-MM-dd}</value>
+  </data>
+  <data name="MainVM_Liberate" xml:space="preserve">
+    <value>Libera: {0}</value>
+  </data>
+  <data name="MainVM_Liberate0" xml:space="preserve">
+    <value>Libera: 0</value>
+  </data>
+  <data name="MainVM_LiberateMenu" xml:space="preserve">
+    <value>Libera {0}</value>
+  </data>
+  <data name="MainVM_LiberateVisibleBooks0" xml:space="preserve">
+    <value>Libera libros _conspicuos: 0</value>
+  </data>
+  <data name="MainVM_LibraryExported" xml:space="preserve">
+    <value>Bibliotheca exportata</value>
+  </data>
+  <data name="MainVM_LibraryExportedTo" xml:space="preserve">
+    <value>Bibliotheca exportata ad:
+{0}</value>
+  </data>
+  <data name="MainVM_LibrarySizeChangeError" xml:space="preserve">
+    <value>Error mutationis magnitudinis bibliothecae</value>
+  </data>
+  <data name="MainVM_LocateAudiobooks" xml:space="preserve">
+    <value>Reperi libros audibiles...</value>
+  </data>
+  <data name="MainVM_LocatePreviouslyLiberatedAudiobookFiles" xml:space="preserve">
+    <value>Reperi tabulas librorum audibilium antea liberatorum</value>
+  </data>
+  <data name="MainVM_NoAccountsYetAddAccount" xml:space="preserve">
+    <value>Nullae rationes adhuc. Adde rationem...</value>
+  </data>
+  <data name="MainVM_PDFOnlyBackupsRemaining" xml:space="preserve">
+    <value>Copiae solius PDF: {0} reliquae</value>
+  </data>
+  <data name="MainVM_Remove1BookFromLibation" xml:space="preserve">
+    <value>Remove 1 librum e Libation</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromAllAccounts" xml:space="preserve">
+    <value>Remove libros ex omnibus rationibus</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromLibation" xml:space="preserve">
+    <value>Remove # libros e Libation</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromLibation2" xml:space="preserve">
+    <value>Removene libros e Libation?</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromLibation3" xml:space="preserve">
+    <value>Remove {0} libros e Libation</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromSomeAccounts" xml:space="preserve">
+    <value>Remove libros e quibusdam rationibus</value>
+  </data>
+  <data name="MainVM_RemoveLibraryBooks" xml:space="preserve">
+    <value>Remove libros bibliothecae</value>
+  </data>
+  <data name="MainVM_ReplaceDownloadedStatus" xml:space="preserve">
+    <value>Substituene statum depromptum?</value>
+  </data>
+  <data name="MainVM_ReplaceTags" xml:space="preserve">
+    <value>Substituene notas?</value>
+  </data>
+  <data name="MainVM_ScanLibrary" xml:space="preserve">
+    <value>Perscrutare bibliothecam</value>
+  </data>
+  <data name="MainVM_ScanLibraryOfAllAccounts" xml:space="preserve">
+    <value>Perscrutare bibliothecam omnium rationum</value>
+  </data>
+  <data name="MainVM_ScanLibraryOfSomeAccounts" xml:space="preserve">
+    <value>Perscrutare bibliothecam quarundam rationum</value>
+  </data>
+  <data name="MainVM_Scanning" xml:space="preserve">
+    <value>Perscrutatio...</value>
+  </data>
+  <data name="MainVM_ScanningAccounts" xml:space="preserve">
+    <value>Perscrutatio {0} rationum...</value>
+  </data>
+  <data name="MainVM_StartLibationWith1stFilterDefault" xml:space="preserve">
+    <value>Incipe Libation cum 1o colo _solito</value>
+  </data>
+  <data name="MainVM_ThisConvertsAllM4bTitlesIn" xml:space="preserve">
+    <value>Hoc omnes titulos m4b in bibliotheca tua ad tabulas mp3 convertit. Tabulae originales non delentur.
+In magnis bibliothecis hoc diu durabit et plus spatii in disco occupabit.
+
+Pergisne?
+
+(Ut tituli semper tamquam mp3 pro m4b depromantur, adi Praecepta: Deprome libros meos ut tabulas .MP3)</value>
+  </data>
+  <data name="MainVM_ToLoadYourAudibleLibraryCome" xml:space="preserve">
+    <value>Ad bibliothecam tuam Audible onerandam, huc ad indicem Importationis redi postquam rationem tuam addideris</value>
+  </data>
+  <data name="MainVM_TotalProcessedNew" xml:space="preserve">
+    <value>Summa tractata: {0}
+Novi: {1}</value>
+  </data>
+  <data name="MainVM_Visible" xml:space="preserve">
+    <value>Conspicui: {0}</value>
+  </data>
+  <data name="MainVM_VisibleBooks" xml:space="preserve">
+    <value>Libri conspicui {0}</value>
+  </data>
+  <data name="MainVM_VisibleBooksCount" xml:space="preserve">
+    <value>Libri conspicui: {0}</value>
+  </data>
+  <data name="MainVM_WhereToExportLibrary" xml:space="preserve">
+    <value>Ubi bibliotheca exportetur</value>
+  </data>
+  <data name="MainWindow_About" xml:space="preserve">
+    <value>De...</value>
+  </data>
+  <data name="MainWindow_About2" xml:space="preserve">
+    <value>_De...</value>
+  </data>
+  <data name="MainWindow_Accounts" xml:space="preserve">
+    <value>Rationes...</value>
+  </data>
+  <data name="MainWindow_Accounts2" xml:space="preserve">
+    <value>_Rationes...</value>
+  </data>
+  <data name="MainWindow_AddAccount" xml:space="preserve">
+    <value>Adde rationem</value>
+  </data>
+  <data name="MainWindow_AddToQuickFilters" xml:space="preserve">
+    <value>Adde ad cola celeria</value>
+  </data>
+  <data name="MainWindow_AutoScanLibrary" xml:space="preserve">
+    <value>Perscrutare bibliothecam sponte</value>
+  </data>
+  <data name="MainWindow_AutoScanLibrary2" xml:space="preserve">
+    <value>Perscrutare bibliothecam _sponte</value>
+  </data>
+  <data name="MainWindow_BooksDirectoryNotSet" xml:space="preserve">
+    <value>Directorium librorum non statutum</value>
+  </data>
+  <data name="MainWindow_ClearFilter" xml:space="preserve">
+    <value>Purga colum</value>
+  </data>
+  <data name="MainWindow_ConvertAllM4bToMp3Long" xml:space="preserve">
+    <value>Converte omnes M4b ad Mp3 [Diu]...</value>
+  </data>
+  <data name="MainWindow_ConvertAllM4bToMp3Long2" xml:space="preserve">
+    <value>Converte omnes _M4b ad Mp3 [Diu]...</value>
+  </data>
+  <data name="MainWindow_DoneRemovingBooks" xml:space="preserve">
+    <value>Libri remoti sunt</value>
+  </data>
+  <data name="MainWindow_EditQuickFilters" xml:space="preserve">
+    <value>Recense cola celeria...</value>
+  </data>
+  <data name="MainWindow_ErrorLoadingAccountSettings" xml:space="preserve">
+    <value>Error praecepta rationis onerando</value>
+  </data>
+  <data name="MainWindow_Export" xml:space="preserve">
+    <value>Exporta</value>
+  </data>
+  <data name="MainWindow_Export2" xml:space="preserve">
+    <value>E_xporta</value>
+  </data>
+  <data name="MainWindow_ExportLibrary" xml:space="preserve">
+    <value>Exporta bibliothecam</value>
+  </data>
+  <data name="MainWindow_ExportLibrary2" xml:space="preserve">
+    <value>E_xporta bibliothecam</value>
+  </data>
+  <data name="MainWindow_Filter" xml:space="preserve">
+    <value>Colum</value>
+  </data>
+  <data name="MainWindow_Import" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="MainWindow_Import2" xml:space="preserve">
+    <value>_Importa</value>
+  </data>
+  <data name="MainWindow_LaunchHangover" xml:space="preserve">
+    <value>Aperi Hangover</value>
+  </data>
+  <data name="MainWindow_LaunchHangover2" xml:space="preserve">
+    <value>Aperi _Hangover</value>
+  </data>
+  <data name="MainWindow_LibationCouldNotLoadYourAccount" xml:space="preserve">
+    <value>Libation praecepta rationis tuae onerare non potuit, itaque novam et vacuam tabulam praeceptorum rationis creavit.
+
+Tibi necesse erit rationem tuam (vel rationes) Audible iterum addere ante perscrutationem aut depromptionem.
+
+Vetus tabula praeceptorum rationis in archivo servata est apud '{0}'
+
+{1}</value>
+  </data>
+  <data name="MainWindow_LibationCouldNotLoadYourAccount2" xml:space="preserve">
+    <value>Libation praecepta rationis tuae onerare non potuit. Tabula fortasse corrupta est, sed Libation eam delere non potest.
+
+Quaeso move vel dele tabulam praeceptorum rationis '{0}'
+
+{1}</value>
+  </data>
+  <data name="MainWindow_LibationLiberateYourLibrary" xml:space="preserve">
+    <value>Libation: Libera bibliothecam tuam</value>
+  </data>
+  <data name="MainWindow_LibationWalkthrough" xml:space="preserve">
+    <value>Percursio Libation</value>
+  </data>
+  <data name="MainWindow_Liberate" xml:space="preserve">
+    <value>Libera</value>
+  </data>
+  <data name="MainWindow_Liberate2" xml:space="preserve">
+    <value>_Libera</value>
+  </data>
+  <data name="MainWindow_LocateAudiobooks" xml:space="preserve">
+    <value>_Reperi libros audibiles...</value>
+  </data>
+  <data name="MainWindow_NoAccountsYetAddAccount" xml:space="preserve">
+    <value>Nullae rationes adhuc. _Adde rationem...</value>
+  </data>
+  <data name="MainWindow_OpenTrashBin" xml:space="preserve">
+    <value>Aperi receptaculum quisquiliarum</value>
+  </data>
+  <data name="MainWindow_PleaseSetAValidBooksLocation" xml:space="preserve">
+    <value>Quaeso statue ratum locum librorum in dialogo praeceptorum.</value>
+  </data>
+  <data name="MainWindow_QuickFilters" xml:space="preserve">
+    <value>Cola celeria</value>
+  </data>
+  <data name="MainWindow_QuickFilters2" xml:space="preserve">
+    <value>Cola _celeria</value>
+  </data>
+  <data name="MainWindow_RemoveBooksFromAllAccounts" xml:space="preserve">
+    <value>_Remove libros ex omnibus rationibus</value>
+  </data>
+  <data name="MainWindow_RemoveBooksFromSomeAccounts" xml:space="preserve">
+    <value>_Remove libros e quibusdam rationibus</value>
+  </data>
+  <data name="MainWindow_RemoveFromLibrary" xml:space="preserve">
+    <value>Remove e bibliotheca...</value>
+  </data>
+  <data name="MainWindow_RemoveFromLibrary2" xml:space="preserve">
+    <value>_Remove e bibliotheca...</value>
+  </data>
+  <data name="MainWindow_RemoveLibraryBooks" xml:space="preserve">
+    <value>_Remove libros bibliothecae</value>
+  </data>
+  <data name="MainWindow_ReplaceTags" xml:space="preserve">
+    <value>Substitue notas...</value>
+  </data>
+  <data name="MainWindow_ReplaceTags2" xml:space="preserve">
+    <value>Substitue _notas...</value>
+  </data>
+  <data name="MainWindow_ScanForBetterQualityAudiobooks" xml:space="preserve">
+    <value>Perscrutare pro libris audibilibus melioris qualitatis</value>
+  </data>
+  <data name="MainWindow_ScanLibrary" xml:space="preserve">
+    <value>Perscrutare _bibliothecam</value>
+  </data>
+  <data name="MainWindow_ScanLibrary2" xml:space="preserve">
+    <value>Perscrutare bibliothecam</value>
+  </data>
+  <data name="MainWindow_ScanLibraryOfAllAccounts" xml:space="preserve">
+    <value>Perscrutare bibliothecam _omnium rationum</value>
+  </data>
+  <data name="MainWindow_ScanLibraryOfSomeAccounts" xml:space="preserve">
+    <value>Perscrutare bibliothecam _quarundam rationum</value>
+  </data>
+  <data name="MainWindow_SetBookDownloadedStatusManually" xml:space="preserve">
+    <value>Statue statum libri 'Depromptus' manu...</value>
+  </data>
+  <data name="MainWindow_SetBookDownloadedStatusManually2" xml:space="preserve">
+    <value>Statue statum libri '_Depromptus' manu...</value>
+  </data>
+  <data name="MainWindow_SetDownloadedStatusAutomatically" xml:space="preserve">
+    <value>Statue statum 'Depromptus' sponte...</value>
+  </data>
+  <data name="MainWindow_SetDownloadedStatusAutomatically2" xml:space="preserve">
+    <value>Statue statum '_Depromptus' sponte...</value>
+  </data>
+  <data name="MainWindow_SetPDFDownloadedStatusManually" xml:space="preserve">
+    <value>Statue statum PDF 'Depromptus' manu...</value>
+  </data>
+  <data name="MainWindow_SetPDFDownloadedStatusManually2" xml:space="preserve">
+    <value>Statue statum _PDF 'Depromptus' manu...</value>
+  </data>
+  <data name="MainWindow_Settings" xml:space="preserve">
+    <value>Praecepta</value>
+  </data>
+  <data name="MainWindow_Settings2" xml:space="preserve">
+    <value>Praecepta...</value>
+  </data>
+  <data name="MainWindow_Settings3" xml:space="preserve">
+    <value>_Praecepta</value>
+  </data>
+  <data name="MainWindow_Settings4" xml:space="preserve">
+    <value>_Praecepta...</value>
+  </data>
+  <data name="MainWindow_StartLibationWith1stFilterDefault" xml:space="preserve">
+    <value>Incipe Libation cum 1o colo solito</value>
+  </data>
+  <data name="MainWindow_TakeAGuidedTour" xml:space="preserve">
+    <value>Suscipe visitationem ductam</value>
+  </data>
+  <data name="MainWindow_TakeAGuidedTourOfLibation" xml:space="preserve">
+    <value>Suscipe visitationem ductam Libation</value>
+  </data>
+  <data name="MainWindow_TakeAGuidedTourOfLibation2" xml:space="preserve">
+    <value>Suscipe visitationem _ductam Libation</value>
+  </data>
+  <data name="MainWindow_TrySigningInAgain" xml:space="preserve">
+    <value>{0}
+
+Tentasne iterum ingredi?</value>
+  </data>
+  <data name="MainWindow_UpgradeFailed" xml:space="preserve">
+    <value>Renovatio defecit</value>
+  </data>
+  <data name="MainWindow_Upgrading" xml:space="preserve">
+    <value>Renovatio:</value>
+  </data>
+  <data name="MainWindow_UploadVisibleBooksToAudiobookshelf" xml:space="preserve">
+    <value>Immitte libros conspicuos ad Audiobookshelf...</value>
+  </data>
+  <data name="MainWindow_UploadVisibleBooksToAudiobookshelf2" xml:space="preserve">
+    <value>_Immitte libros conspicuos ad Audiobookshelf...</value>
+  </data>
+  <data name="MainWindow_VisibleBooks" xml:space="preserve">
+    <value>Libri conspicui</value>
+  </data>
+  <data name="MainWindow_WouldYouLikeAGuidedTour" xml:space="preserve">
+    <value>Visne visitationem ductam ad incipiendum?</value>
+  </data>
+  <data name="MarketplacesDialog_AlwaysScannedThisIsWhereThe" xml:space="preserve">
+    <value>Semper perscrutatum. Hic ratio inscripta est.</value>
+  </data>
+  <data name="MarketplacesDialog_Marketplaces" xml:space="preserve">
+    <value>Fora</value>
+  </data>
+  <data name="MarketplacesDialog_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="MarketplacesDialog_ThisAccountSOwnMarketplace" xml:space="preserve">
+    <value>{0} - forum proprium huius rationis</value>
+  </data>
+  <data name="MarketplacesUi_1Title" xml:space="preserve">
+    <value>{0} - 1 titulus</value>
+  </data>
+  <data name="MarketplacesUi_AlreadyScannedBy" xml:space="preserve">
+    <value>{0} - iam perscrutatum a {1}</value>
+  </data>
+  <data name="MarketplacesUi_AlreadyScannedByThisAccount" xml:space="preserve">
+    <value>{0} - iam perscrutatum ab hac ratione</value>
+  </data>
+  <data name="MarketplacesUi_AudibleKeepsASeparateLibraryFor" xml:space="preserve">
+    <value>Audible separatam bibliothecam pro quoque foro servat. Titulus emptus dum inscriptio tua Amazon ad aliam regionem posita erat in bibliotheca illius regionis manet, et Libation solum fora hic recensita videt.
+
+Uno noto, ad perscrutationes bibliothecae huius rationis additur. Alter ingressus non necesse est - testimonia tua exstantia in omni foro valent.</value>
+  </data>
+  <data name="MarketplacesUi_CheckOtherMarketplaces" xml:space="preserve">
+    <value>Inspice alia fora</value>
+  </data>
+  <data name="MarketplacesUi_CheckingMarketplaces" xml:space="preserve">
+    <value>Fora inspiciuntur...</value>
+  </data>
+  <data name="MarketplacesUi_CouldNotBeChecked" xml:space="preserve">
+    <value>{0} - inspici non potuit ({1})</value>
+  </data>
+  <data name="MarketplacesUi_FoundTitlesInAnotherMarketplaceCheck" xml:space="preserve">
+    <value>Tituli inventi in alio foro: {0}.
+
+Nota illud ut in perscrutationes bibliothecae includatur.</value>
+  </data>
+  <data name="MarketplacesUi_FoundTitlesInOtherMarketplacesCheck" xml:space="preserve">
+    <value>Tituli inventi in {0} aliis foris: {1}.
+
+Nota ea quae in perscrutationes bibliothecae includantur.</value>
+  </data>
+  <data name="MarketplacesUi_MarketplaceCouldNotBeChecked" xml:space="preserve">
+    <value>{0} forum inspici non potuit, itaque quid contineat ignotum est.</value>
+  </data>
+  <data name="MarketplacesUi_Marketplaces" xml:space="preserve">
+    <value>Fora</value>
+  </data>
+  <data name="MarketplacesUi_MarketplacesCouldNotBeChecked" xml:space="preserve">
+    <value>{0} fora inspici non potuerunt, itaque quid contineant ignotum est.</value>
+  </data>
+  <data name="MarketplacesUi_NoMarketplaceCouldBeCheckedScan" xml:space="preserve">
+    <value>Nullum forum inspici potuit. Perscrutare bibliothecam huius rationis ad testimonia eius renovanda, deinde iterum tenta.</value>
+  </data>
+  <data name="MarketplacesUi_NoOtherMarketplaceHoldsTitlesFor" xml:space="preserve">
+    <value>Nullum aliud forum titulos pro hac ratione continet.</value>
+  </data>
+  <data name="MarketplacesUi_NoTitles" xml:space="preserve">
+    <value>{0} - nulli tituli</value>
+  </data>
+  <data name="MarketplacesUi_ReachableTitleCountUnknown" xml:space="preserve">
+    <value>{0} - adiri potest, numerus titulorum ignotus</value>
+  </data>
+  <data name="MarketplacesUi_ScanThisAccountSLibraryFirst" xml:space="preserve">
+    <value>Bibliothecam huius rationis primum explora, ut Libation indicia habeat quibus cetera fora examinet.</value>
+  </data>
+  <data name="MarketplacesUi_SeeWhetherThisAccountHoldsTitles" xml:space="preserve">
+    <value>Vide num haec ratio titulos in aliis foris Audible teneat.</value>
+  </data>
+  <data name="MarketplacesUi_Titles" xml:space="preserve">
+    <value>{0} - {1} tituli</value>
+  </data>
+  <data name="MessageBoxViewModel_Abort" xml:space="preserve">
+    <value>Desistere</value>
+  </data>
+  <data name="MessageBoxViewModel_Cancel" xml:space="preserve">
+    <value>Abrogare</value>
+  </data>
+  <data name="MessageBoxViewModel_Continue" xml:space="preserve">
+    <value>Persequi</value>
+  </data>
+  <data name="MessageBoxViewModel_Ignore" xml:space="preserve">
+    <value>Neglegere</value>
+  </data>
+  <data name="MessageBoxViewModel_MessageBox" xml:space="preserve">
+    <value>Capsa nuntii</value>
+  </data>
+  <data name="MessageBoxViewModel_No" xml:space="preserve">
+    <value>Minime</value>
+  </data>
+  <data name="MessageBoxViewModel_OK" xml:space="preserve">
+    <value>Placet</value>
+  </data>
+  <data name="MessageBoxViewModel_Retry" xml:space="preserve">
+    <value>Iterum temptare</value>
+  </data>
+  <data name="MessageBoxViewModel_Try" xml:space="preserve">
+    <value>Temptare</value>
+  </data>
+  <data name="MessageBoxViewModel_Yes" xml:space="preserve">
+    <value>Ita</value>
+  </data>
+  <data name="MessageBox_OK" xml:space="preserve">
+    <value>Placet</value>
+  </data>
+  <data name="MessageBox_TheseBooks" xml:space="preserve">
+    <value>hi {0} libri</value>
+  </data>
+  <data name="MessageBox_ThisBook" xml:space="preserve">
+    <value>hic {0} liber</value>
+  </data>
+  <data name="MessageBox_VerboseLoggingEnabled" xml:space="preserve">
+    <value>Perscriptio copiosa activa</value>
+  </data>
+  <data name="MessageBox_WarningVerboseLoggingIsEnabledThis" xml:space="preserve">
+    <value>Monitum: perscriptio copiosa activa est.
+
+Hoc ad emendationem tantum adhibendum est. Multas
+plures perscriptiones et tabulas emendationis creat,
+quarum neutra tam stricte anonyma est.
+
+Cum emendationem perfeceris, valde commendatur
+ut MinimumLevel emendationis ad Information constituas
+et Libation denuo incipias.</value>
+  </data>
+  <data name="MyRatingCellEditor_Overall" xml:space="preserve">
+    <value>Summa:</value>
+  </data>
+  <data name="MyRatingCellEditor_Perform" xml:space="preserve">
+    <value>Actio: </value>
+  </data>
+  <data name="MyRatingCellEditor_Story" xml:space="preserve">
+    <value>Fabula:</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookDownInQueue" xml:space="preserve">
+    <value>Librum deorsum in ordine move</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookToBottomOfQueue" xml:space="preserve">
+    <value>Librum ad imum ordinis move</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookToTopOfQueue" xml:space="preserve">
+    <value>Librum ad summum ordinis move</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookUpInQueue" xml:space="preserve">
+    <value>Librum sursum in ordine move</value>
+  </data>
+  <data name="ProcessBookViewModel_AnErrorOccurredWhileTryingTo" xml:space="preserve">
+    <value>Error accidit dum hic liber tractabatur.
+{0}
+
+- DESISTERE: Desine libros tractare.
+
+- ITERUM TEMPTARE: Hunc librum nunc praetermitte, sed iterum tempta si in ordinem redditur. Perge libros in ordine tractare.
+
+- NEGLEGERE: Hunc librum perpetuo neglege. Perge libros in ordine tractare. (Hic liber postea non iam temptabitur.)
+
+Nota "Ad omnes reliquos libros adhibe" ut optio tua ad reliquam partem huius ordinis valeat.
+Nota "In Praeceptis memini" ut optio tua in praeceptis Receptionis/Decryptionis servetur.</value>
+  </data>
+  <data name="ProcessBookViewModel_Cancelled" xml:space="preserve">
+    <value>Abrogatum</value>
+  </data>
+  <data name="ProcessBookViewModel_DiskFullQueueStopped" xml:space="preserve">
+    <value>Discus plenus, ordo subsistit</value>
+  </data>
+  <data name="ProcessBookViewModel_ETA" xml:space="preserve">
+    <value>ETA: {0:mm\:ss}</value>
+  </data>
+  <data name="ProcessBookViewModel_Empty" xml:space="preserve">
+    <value>[vacuus]</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorAbort" xml:space="preserve">
+    <value>Error, Desistere</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorRetrievingDetails" xml:space="preserve">
+    <value>[Error in singulis petendis]</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorSkipping" xml:space="preserve">
+    <value>Error, Praetermittitur</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorWillRetryLater" xml:space="preserve">
+    <value>Error, postea iterum temptabitur</value>
+  </data>
+  <data name="ProcessBookViewModel_Finished" xml:space="preserve">
+    <value>Confectum</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDenied" xml:space="preserve">
+    <value>Licentia negata</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDeniedPlusOftenTemporary" xml:space="preserve">
+    <value>Licentia negata (Plus; saepe temporaria)</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDeniedReLoginNeeded" xml:space="preserve">
+    <value>Licentia negata (novus ingressus necessarius)</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDeniedThrottled" xml:space="preserve">
+    <value>Licentia negata (coercita)</value>
+  </data>
+  <data name="ProcessBookViewModel_NoAudioFilesToUpload" xml:space="preserve">
+    <value>Nullae tabulae sonorae ad imponendum</value>
+  </data>
+  <data name="ProcessBookViewModel_PossibleServiceInterruption" xml:space="preserve">
+    <value>Possibilis ministerii interruptio</value>
+  </data>
+  <data name="ProcessBookViewModel_SkipThisBook" xml:space="preserve">
+    <value>Hunc librum praetermittere?</value>
+  </data>
+  <data name="ProcessBookViewModel_TitleIDAuthorNarr" xml:space="preserve">
+    <value>  Titulus: {0}
+  ID: {1}
+  Auctor: {2}
+  Narr: {3}</value>
+  </data>
+  <data name="ProcessBookViewModel_UploadFailed" xml:space="preserve">
+    <value>Impositio irrita</value>
+  </data>
+  <data name="ProcessBookViewModel_ValidationFail" xml:space="preserve">
+    <value>Comprobatio irrita</value>
+  </data>
+  <data name="ProcessQueueControl_AtOnce" xml:space="preserve">
+    <value>Simul</value>
+  </data>
+  <data name="ProcessQueueControl_AutoScroll" xml:space="preserve">
+    <value>Volutio spontanea</value>
+  </data>
+  <data name="ProcessQueueControl_CancelAll" xml:space="preserve">
+    <value>Omnia abrogare</value>
+  </data>
+  <data name="ProcessQueueControl_ClearFinished" xml:space="preserve">
+    <value>Confecta purgare</value>
+  </data>
+  <data name="ProcessQueueControl_ClearLog" xml:space="preserve">
+    <value>Perscriptionem purgare</value>
+  </data>
+  <data name="ProcessQueueControl_CopyLogEntriesToClipboard" xml:space="preserve">
+    <value>Acta perscriptionis in tabulam exscribere</value>
+  </data>
+  <data name="ProcessQueueControl_DLLimit" xml:space="preserve">
+    <value>Limes DL</value>
+  </data>
+  <data name="ProcessQueueControl_FewerBooksDownloadAtOnceThan" xml:space="preserve">
+    <value>Pauciores libri simul depromuntur quam numerus lectus, quia haec machina pauciores processus ad eos decryptandos habet.</value>
+  </data>
+  <data name="ProcessQueueControl_HowManyBooksToDownloadAnd" xml:space="preserve">
+    <value>Quot libri simul depromantur et decryptentur. 1 unum per vices depromit.</value>
+  </data>
+  <data name="ProcessQueueControl_KeepActiveDownloadsScrolledIntoView" xml:space="preserve">
+    <value>Receptiones activas in conspectu volutas retine.</value>
+  </data>
+  <data name="ProcessQueueControl_Message" xml:space="preserve">
+    <value>Nuntius</value>
+  </data>
+  <data name="ProcessQueueControl_ProcessQueue" xml:space="preserve">
+    <value>Ordo tractationis</value>
+  </data>
+  <data name="ProcessQueueControl_QueueLog" xml:space="preserve">
+    <value>Perscriptio ordinis</value>
+  </data>
+  <data name="ProcessQueueControl_Timestamp" xml:space="preserve">
+    <value>Nota temporis</value>
+  </data>
+  <data name="ProcessQueueViewModel_AtATime" xml:space="preserve">
+    <value>({0} simul)</value>
+  </data>
+  <data name="ProcessQueueViewModel_AudiobookshelfIsNotFullyConfigured" xml:space="preserve">
+    <value>Audiobookshelf non plene constitutum est:
+
+{0}
+
+Haec sub Praecepta -&gt; Audiobookshelf in fenestra principali Libation constitue, deinde iterum tempta.</value>
+  </data>
+  <data name="ProcessQueueViewModel_AudiobookshelfNotConfigured" xml:space="preserve">
+    <value>Audiobookshelf non constitutum</value>
+  </data>
+  <data name="ProcessQueueViewModel_BooksDirectoryNotPersistent" xml:space="preserve">
+    <value>Directorium librorum non permanens</value>
+  </data>
+  <data name="ProcessQueueViewModel_BooksDirectoryNotSet" xml:space="preserve">
+    <value>Directorium librorum non constitutum</value>
+  </data>
+  <data name="ProcessQueueViewModel_BooksLocationIsNotKeptByFlatpak" xml:space="preserve">
+    <value>Libation ut Flatpak currit, et fasciculus "Locus librorum" non est in fasciculo quem Flatpak servat:
+{0}
+
+Tabulae ibi servatae delentur cum Libation clauditur. Muta Locum librorum in indice praeceptorum ad fasciculum intra ~/Music, ~/Documents, ~/Libation aut fasciculum quem cum Flatpak communicavisti.</value>
+  </data>
+  <data name="ProcessQueueViewModel_DailyDownloadLimitCapacityIsAvailable" xml:space="preserve">
+    <value>Limes receptionis cotidianus: facultas rursus praesto est. Persequimur cum {0}.</value>
+  </data>
+  <data name="ProcessQueueViewModel_DownloadNotQueued" xml:space="preserve">
+    <value>Receptio non in ordine posita</value>
+  </data>
+  <data name="ProcessQueueViewModel_FailedToCreateBooksDirectory" xml:space="preserve">
+    <value>Directorium librorum creari non potuit</value>
+  </data>
+  <data name="ProcessQueueViewModel_FailedToCreateDecryptInProgress" xml:space="preserve">
+    <value>Directorium Decryptionis in cursu creari non potuit</value>
+  </data>
+  <data name="ProcessQueueViewModel_FailedToCreateDownloadsInProgress" xml:space="preserve">
+    <value>Directorium Receptionum in cursu creari non potuit</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibationCouldNotQueueADownload" xml:space="preserve">
+    <value>Libation receptionem pro hoc titulo in ordine ponere non potuit.
+
+Si depromendus esse debet: confirma eum non iam liberatum esse, tempta eum "Receptio pendens" notare, aut vide num exploratio bibliothecae necessaria sit.</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToCreateThe" xml:space="preserve">
+    <value>Libation fasciculum "Locus librorum" creare non potuit apud:
+{0}
+
+Quaeso muta Locum librorum in indice praeceptorum.</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToCreateThe2" xml:space="preserve">
+    <value>Libation fasciculum "Receptiones in cursu" creare non potuit in:
+{0}
+
+Quaeso muta Locum in cursu in indice praeceptorum.</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToCreateThe3" xml:space="preserve">
+    <value>Libation fasciculum "Decryptio in cursu" creare non potuit in:
+{0}
+
+Quaeso muta Locum in cursu in indice praeceptorum.</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToReadThe" xml:space="preserve">
+    <value>Libation fasciculum "Locus librorum" legere non potuit apud:
+{0}
+
+Si in disco amovibili aut reticulari est, confirma discum conexum et operantem esse. Alioquin, muta Locum librorum in indice praeceptorum.</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibraryScanRequired" xml:space="preserve">
+    <value>Exploratio bibliothecae necessaria</value>
+  </data>
+  <data name="ProcessQueueViewModel_NoneOfTheSelectedBooksAreDownloaded" xml:space="preserve">
+    <value>Nullus ex libris selectis ut depromptus notatus est.
+
+Soli libri iam in fasciculo Librorum deprompti ad Audiobookshelf imponi possunt. Libri quorum receptio erravit etiam praetermittuntur.</value>
+  </data>
+  <data name="ProcessQueueViewModel_NothingToUpload" xml:space="preserve">
+    <value>Nihil ad imponendum</value>
+  </data>
+  <data name="ProcessQueueViewModel_PleaseChooseABooksLocationFolder" xml:space="preserve">
+    <value>Quaeso elige fasciculum "Locus librorum" in indice Praeceptorum.</value>
+  </data>
+  <data name="ProcessQueueViewModel_ThisTitleIsMarkedAbsentFrom" xml:space="preserve">
+    <value>Hic titulus ut absens ex ultima exploratione bibliothecae notatus est.
+
+Age Explorationem (aut `libationcli scan`) ut Libation bibliothecam tuam renovet, deinde iterum tempta.</value>
+  </data>
+  <data name="ProcessQueueViewModel_UnableToReadBooksDirectory" xml:space="preserve">
+    <value>Directorium librorum legi non potest</value>
+  </data>
+  <data name="ProcessQueueViewModel_UploadsAreAlreadyInTheQueue" xml:space="preserve">
+    <value>Libri deprompti quos delegisti iam in ordine sunt.
+
+Exspecta dum perficiantur, aut abrogare ordinem praesentem, deinde impositionem iterum tempta.</value>
+  </data>
+  <data name="ProductsDisplayViewModel_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Certusne es te velle {0} e bibliotheca Libation removere?</value>
+  </data>
+  <data name="ProductsDisplayViewModel_ErrorScanningLibrary" xml:space="preserve">
+    <value>Error in bibliotheca exploranda</value>
+  </data>
+  <data name="ProductsDisplayViewModel_ErrorScanningLibraryYouMayStill" xml:space="preserve">
+    <value>Error in bibliotheca exploranda. Adhuc libros manually eligere potes ut e bibliotheca Libation removeantur.</value>
+  </data>
+  <data name="ProductsDisplayViewModel_RemoveBooksFromLibation" xml:space="preserve">
+    <value>Libros e Libation removere?</value>
+  </data>
+  <data name="ProductsDisplayViewModel_SomeBooksWereLeftUnchecked" xml:space="preserve">
+    <value>Aliqui libri non notati relicti sunt</value>
+  </data>
+  <data name="ProductsDisplay_Account" xml:space="preserve">
+    <value>Ratio</value>
+  </data>
+  <data name="ProductsDisplay_AllFiles" xml:space="preserve">
+    <value>Omnes tabulae (*.*)</value>
+  </data>
+  <data name="ProductsDisplay_Authors" xml:space="preserve">
+    <value>Auctores</value>
+  </data>
+  <data name="ProductsDisplay_Category" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="ProductsDisplay_ClickToEditTags" xml:space="preserve">
+    <value>Preme ut notas edas</value>
+  </data>
+  <data name="ProductsDisplay_ClickToSeeFullDescription" xml:space="preserve">
+    <value>Preme ut plenam descriptionem videas</value>
+  </data>
+  <data name="ProductsDisplay_ClickToSeeFullSize" xml:space="preserve">
+    <value>Preme ut plenam magnitudinem videas</value>
+  </data>
+  <data name="ProductsDisplay_CopyRowContents" xml:space="preserve">
+    <value>_Exscribere contenta ordinis</value>
+  </data>
+  <data name="ProductsDisplay_CouldNotRemoveBooksFromAudible" xml:space="preserve">
+    <value>Libri ex Audible removeri non potuerunt.</value>
+  </data>
+  <data name="ProductsDisplay_CouldNotRemoveBooksFromThe" xml:space="preserve">
+    <value>Libri e bibliotheca removeri non potuerunt.</value>
+  </data>
+  <data name="ProductsDisplay_CouldNotUpdateDownloadStatus" xml:space="preserve">
+    <value>Status receptionis renovari non potuit.</value>
+  </data>
+  <data name="ProductsDisplay_Cover" xml:space="preserve">
+    <value>{0} - Tegumentum</value>
+  </data>
+  <data name="ProductsDisplay_Cover2" xml:space="preserve">
+    <value>Tegumentum</value>
+  </data>
+  <data name="ProductsDisplay_Description" xml:space="preserve">
+    <value>Descriptio</value>
+  </data>
+  <data name="ProductsDisplay_Finished" xml:space="preserve">
+    <value>Confectum</value>
+  </data>
+  <data name="ProductsDisplay_FinishedListening" xml:space="preserve">
+    <value>Auditio confecta</value>
+  </data>
+  <data name="ProductsDisplay_IncludedUntil" xml:space="preserve">
+    <value>Inclusus
+usque ad</value>
+  </data>
+  <data name="ProductsDisplay_IsSpatial" xml:space="preserve">
+    <value>Est
+spatialis</value>
+  </data>
+  <data name="ProductsDisplay_LastDownload" xml:space="preserve">
+    <value>Ultima
+receptio</value>
+  </data>
+  <data name="ProductsDisplay_Length" xml:space="preserve">
+    <value>Longitudo</value>
+  </data>
+  <data name="ProductsDisplay_Liberate" xml:space="preserve">
+    <value>Liberare</value>
+  </data>
+  <data name="ProductsDisplay_LibraryOperationFailed" xml:space="preserve">
+    <value>Operatio bibliothecae irrita</value>
+  </data>
+  <data name="ProductsDisplay_Misc" xml:space="preserve">
+    <value>Varia</value>
+  </data>
+  <data name="ProductsDisplay_MyRating" xml:space="preserve">
+    <value>Aestimatio mea</value>
+  </data>
+  <data name="ProductsDisplay_Narrators" xml:space="preserve">
+    <value>Narratores</value>
+  </data>
+  <data name="ProductsDisplay_NoCoverArt" xml:space="preserve">
+    <value>Nullum tegumentum</value>
+  </data>
+  <data name="ProductsDisplay_NoCoverArtIsAvailableFor" xml:space="preserve">
+    <value>Nulla imago tegumenti pro hoc libro praesto est.</value>
+  </data>
+  <data name="ProductsDisplay_ProductRating" xml:space="preserve">
+    <value>Aestimatio
+producti</value>
+  </data>
+  <data name="ProductsDisplay_PurchaseDate" xml:space="preserve">
+    <value>Dies
+emptionis</value>
+  </data>
+  <data name="ProductsDisplay_Remove" xml:space="preserve">
+    <value>Removere</value>
+  </data>
+  <data name="ProductsDisplay_Series" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="ProductsDisplay_SeriesOrder" xml:space="preserve">
+    <value>Ordo
+seriei</value>
+  </data>
+  <data name="ProductsDisplay_ShowHideColumns" xml:space="preserve">
+    <value>Ostendere / Celare columnas</value>
+  </data>
+  <data name="ProductsDisplay_Tags" xml:space="preserve">
+    <value>Notae</value>
+  </data>
+  <data name="ProductsDisplay_Title" xml:space="preserve">
+    <value>Titulus</value>
+  </data>
+  <data name="RemoveToTrashDialog_OK" xml:space="preserve">
+    <value>Placet</value>
+  </data>
+  <data name="RemoveToTrashNoticeUi_DialogTitle" xml:space="preserve">
+    <value>In receptaculum quisquiliarum motum</value>
+  </data>
+  <data name="RemoveToTrashNoticeUi_RemovedBooks" xml:space="preserve">
+    <value>{0} libri e bibliotheca tua remoti sunt.
+
+In receptaculum quisquiliarum moti sunt, non perpetuo deleti. Tabulae tuae sonorae non tactae sunt. Ut eos restituas, aperi Praecepta &gt; Receptaculum quisquiliarum, libros nota, et preme Restituere.</value>
+  </data>
+  <data name="RemoveToTrashNoticeUi_RemovedOneBook" xml:space="preserve">
+    <value>{0} liber e bibliotheca tua remotus est.
+
+In receptaculum quisquiliarum motus est, non perpetuo deletus. Tabulae tuae sonorae non tactae sunt. Ut eum restituas, aperi Praecepta &gt; Receptaculum quisquiliarum, librum nota, et preme Restituere.</value>
+  </data>
+  <data name="RemoveToTrashNoticeUi_ShowEveryTime" xml:space="preserve">
+    <value>Hoc monitum omni tempore ostende</value>
+  </data>
+  <data name="ScanAccountsDialog_CheckTheAccountsToScanAnd" xml:space="preserve">
+    <value>Nota rationes ad explorandum et importandum.
+Ut electiones praedefinitas mutes, i ad: Praecepta &gt; Rationes</value>
+  </data>
+  <data name="ScanAccountsDialog_EditAccounts" xml:space="preserve">
+    <value>Rationes edere</value>
+  </data>
+  <data name="ScanAccountsDialog_Import" xml:space="preserve">
+    <value>Importare</value>
+  </data>
+  <data name="ScanAccountsDialog_WhichAccounts" xml:space="preserve">
+    <value>Quae rationes?</value>
+  </data>
+  <data name="SearchIndexRecovery_LibationCouldNotUseItsSearch" xml:space="preserve">
+    <value>Libation indice suo quaestionis uti non potuit, neque eum sponte reparare potuit. Bibliotheca tua ipsa sana est; solae quaestio et cribratio afficiuntur.
+
+Ut manu repares:
+1. In Praeceptis, preme 'Aperi fasciculum perscriptionum'
+2. Claude Libation
+3. Dele fasciculum SearchEngine quem ibi invenis
+4. Libation iterum incipe</value>
+  </data>
+  <data name="SearchIndexRecovery_SearchIndexNeedsAttention" xml:space="preserve">
+    <value>Index quaestionis curam requirit</value>
+  </data>
+  <data name="SearchSyntaxDialog_AliceSAdventuresInWonderlandID" xml:space="preserve">
+    <value>Casus Aliciae in
+  Terra Mirabili (ID: B015D78L0U)
+
+	 id:B015D78L0U
+
+Haec omnia synonyma sunt
+pro campo ID</value>
+  </data>
+  <data name="SearchSyntaxDialog_BOOLEANTRUEFALSEFIELDS" xml:space="preserve">
+    <value>CAMPI BOOLEANI (VERUM/FALSUM)</value>
+  </data>
+  <data name="SearchSyntaxDialog_FilterOptions" xml:space="preserve">
+    <value>Optiones cribrationis</value>
+  </data>
+  <data name="SearchSyntaxDialog_FindBooksBetween1100Minutes" xml:space="preserve">
+    <value>Inveni libros inter 1-100 minutas longos
+	 length:[1 TO 100]
+Inveni libros plane 1 horam longos
+	 length:60
+Inveni libros editos a 2020-1-1 ad
+2023-12-31
+	 datepublished:[20200101 TO 20231231]</value>
+  </data>
+  <data name="SearchSyntaxDialog_FindBooksThatYouHavenT" xml:space="preserve">
+    <value>Inveni libros quos nondum aestimavisti:
+	 -IsRated</value>
+  </data>
+  <data name="SearchSyntaxDialog_FullLuceneQuerySyntaxIsSupported" xml:space="preserve">
+    <value>Plena syntaxis quaestionis Lucene sustinetur
+Campi similibus nominibus synonyma sunt (ex. gr.: Author, Authors, AuthorNames)</value>
+  </data>
+  <data name="SearchSyntaxDialog_IDFIELDS" xml:space="preserve">
+    <value>CAMPI ID</value>
+  </data>
+  <data name="SearchSyntaxDialog_NUMBERFIELDS" xml:space="preserve">
+    <value>CAMPI NUMERICI</value>
+  </data>
+  <data name="SearchSyntaxDialog_STRINGFIELDS" xml:space="preserve">
+    <value>CAMPI TEXTUS</value>
+  </data>
+  <data name="SearchSyntaxDialog_SearchForWizardOfOzTitle" xml:space="preserve">
+    <value>Quaere magum de Oz:
+	 title:oz
+	 title:"wizard of oz"</value>
+  </data>
+  <data name="SearchSyntaxDialog_TAGFORMATTagName" xml:space="preserve">
+    <value>FORMA NOTAE: [tagName]</value>
+  </data>
+  <data name="SeriesViewDialog_ERROR" xml:space="preserve">
+    <value>ERROR</value>
+  </data>
+  <data name="SeriesViewDialog_ERRORLOADINGSERIESINFO" xml:space="preserve">
+    <value>ERROR IN INDICIIS SERIEI ONERANDIS
+
+{0}</value>
+  </data>
+  <data name="SeriesViewDialog_ViewAllItemsInSeries" xml:space="preserve">
+    <value>Vide omnia in serie</value>
+  </data>
+  <data name="SeriesViewGrid_Availability" xml:space="preserve">
+    <value>Praesto esse</value>
+  </data>
+  <data name="SeriesViewGrid_ClickToSeeFullSize" xml:space="preserve">
+    <value>Preme ut plenam magnitudinem videas</value>
+  </data>
+  <data name="SeriesViewGrid_Cover" xml:space="preserve">
+    <value>{0} - Tegumentum</value>
+  </data>
+  <data name="SeriesViewGrid_Cover2" xml:space="preserve">
+    <value>Tegumentum</value>
+  </data>
+  <data name="SeriesViewGrid_Finished" xml:space="preserve">
+    <value>Confectum</value>
+  </data>
+  <data name="SeriesViewGrid_FinishedListening" xml:space="preserve">
+    <value>Auditio confecta</value>
+  </data>
+  <data name="SeriesViewGrid_NoCoverArt" xml:space="preserve">
+    <value>Nullum tegumentum</value>
+  </data>
+  <data name="SeriesViewGrid_NoCoverArtIsAvailableFor" xml:space="preserve">
+    <value>Nulla imago tegumenti pro hoc libro praesto est.</value>
+  </data>
+  <data name="SeriesViewGrid_OpenAudibleProductPage" xml:space="preserve">
+    <value>Aperi paginam producti Audible</value>
+  </data>
+  <data name="SeriesViewGrid_SeriesOrder" xml:space="preserve">
+    <value>Ordo
+seriei</value>
+  </data>
+  <data name="SeriesViewGrid_Tags" xml:space="preserve">
+    <value>Notae</value>
+  </data>
+  <data name="SeriesViewGrid_Title" xml:space="preserve">
+    <value>Titulus</value>
+  </data>
+  <data name="Setting_AllowLibationFixup" xml:space="preserve">
+    <value>Sine Libation metadata libri sonori emendare</value>
+  </data>
+  <data name="Setting_AudiobookshelfApiToken" xml:space="preserve">
+    <value>Indicium API</value>
+  </data>
+  <data name="Setting_AudiobookshelfEnabled" xml:space="preserve">
+    <value>Libros depromptos sponte imponere</value>
+  </data>
+  <data name="Setting_AudiobookshelfFolderId" xml:space="preserve">
+    <value>Fasciculus</value>
+  </data>
+  <data name="Setting_AudiobookshelfIncludePdfs" xml:space="preserve">
+    <value>Tabulas PDF include cum ad Audiobookshelf imponitur</value>
+  </data>
+  <data name="Setting_AudiobookshelfLibraryId" xml:space="preserve">
+    <value>Bibliotheca</value>
+  </data>
+  <data name="Setting_AudiobookshelfServerUrl" xml:space="preserve">
+    <value>URL servi (sola inscriptio basalis)</value>
+  </data>
+  <data name="Setting_AutoDownloadEpisodes" xml:space="preserve">
+    <value>Libros sponte depromere? Post explorationem, novos libros in rationibus 'notatis' deprome.</value>
+  </data>
+  <data name="Setting_AutoScan" xml:space="preserve">
+    <value>Explorationes periodicas sponte in recessu agere?</value>
+  </data>
+  <data name="Setting_AutoScrollQueue" xml:space="preserve">
+    <value>Ordinem receptionum sponte volve ut receptiones activae in conspectu maneant.</value>
+  </data>
+  <data name="Setting_BadBook" xml:space="preserve">
+    <value>Cum libri liberantur et error accidit, Libation debet:</value>
+  </data>
+  <data name="Setting_Books" xml:space="preserve">
+    <value>Locus repositioni librorum. Destinatio librorum nuper liberatorum includitur</value>
+  </data>
+  <data name="Setting_ChapterFileTemplate" xml:space="preserve">
+    <value>Quomodo tabulae sonorae servatae formentur cum per capitula dividuntur</value>
+  </data>
+  <data name="Setting_ChapterTitleTemplate" xml:space="preserve">
+    <value>Quomodo Titulus tabulae in metadatibus servatus formetur</value>
+  </data>
+  <data name="Setting_CheckForPreRelease" xml:space="preserve">
+    <value>Renovationibus prae-editionis interesse (non plene probatis / fortasse instabilibus)</value>
+  </data>
+  <data name="Setting_CheckForUpgradesAtStartup" xml:space="preserve">
+    <value>Novas versiones Libation in initio quaerere</value>
+  </data>
+  <data name="Setting_ClipsBookmarksFileFormat" xml:space="preserve">
+    <value>Forma tabulae ad praecisionis partes et notas librarias servandas</value>
+  </data>
+  <data name="Setting_CombineNestedChapterTitles" xml:space="preserve">
+    <value>Titulos capitulorum inclusorum coniungere</value>
+  </data>
+  <data name="Setting_CreateCueSheet" xml:space="preserve">
+    <value>Scheda indicis (.cue) creare</value>
+  </data>
+  <data name="Setting_CreationTime" xml:space="preserve">
+    <value>Notam temporis "creatum" tabulae constitue ad:</value>
+  </data>
+  <data name="Setting_DailyDownloadLimit" xml:space="preserve">
+    <value>Limes receptionis cotidianus (24 horae volventes):</value>
+  </data>
+  <data name="Setting_DailyDownloadLimitQuantity" xml:space="preserve">
+    <value>Limes:</value>
+  </data>
+  <data name="Setting_DailyDownloadLimitUnit" xml:space="preserve">
+    <value>Unitas:</value>
+  </data>
+  <data name="Setting_DecryptToLossy" xml:space="preserve">
+    <value>Ad formam iacturae decryptare?</value>
+  </data>
+  <data name="Setting_DeviceRegistrationKind" xml:space="preserve">
+    <value>Instrumentum virtuale ad subscribendum cum intratur (semper Android; valores enumerationis vetustiores ob congruentiam configurationis retenti).</value>
+  </data>
+  <data name="Setting_DownloadClipsBookmarks" xml:space="preserve">
+    <value>Praecisionis partes et notas librarias depromere?</value>
+  </data>
+  <data name="Setting_DownloadCoverArt" xml:space="preserve">
+    <value>Imaginem tegumenti iuxta librum sonorum servare?</value>
+  </data>
+  <data name="Setting_DownloadEpisodes" xml:space="preserve">
+    <value>Episodia depromere? (ex. gr.: emissiones). Cum non notatum est, episodia iam in Libation non depromuntur.</value>
+  </data>
+  <data name="Setting_DownloadSpeedLimit" xml:space="preserve">
+    <value>Limes universalis celeritatis receptionis in octis per secundum.</value>
+  </data>
+  <data name="Setting_FileDownloadQuality" xml:space="preserve">
+    <value>Qualitas sonora ex Audible petenda:</value>
+  </data>
+  <data name="Setting_FileTemplate" xml:space="preserve">
+    <value>Quomodo tabulae pdf et sonorae servatae formentur</value>
+  </data>
+  <data name="Setting_FirstLaunch" xml:space="preserve">
+    <value>Indicat hoc primum tempus esse quo Libation actum est</value>
+  </data>
+  <data name="Setting_FolderTemplate" xml:space="preserve">
+    <value>Quomodo fasciculi formentur in quibus tabulae servabuntur</value>
+  </data>
+  <data name="Setting_GridColumnsDisplayIndices" xml:space="preserve">
+    <value>Dictionarium nominum proprietatum datorum GridView et numeri integri indicantis indicem ostensionis columnae in ProductsGrid</value>
+  </data>
+  <data name="Setting_GridColumnsVisibilities" xml:space="preserve">
+    <value>Dictionarium nominum proprietatum datorum GridView et valoris booleani indicantis visibilitatem columnae in ProductsGrid</value>
+  </data>
+  <data name="Setting_GridColumnsWidths" xml:space="preserve">
+    <value>Dictionarium nominum proprietatum datorum GridView et numeri integri indicantis latitudinem columnae in ProductsGrid</value>
+  </data>
+  <data name="Setting_GridFontScaleFactor" xml:space="preserve">
+    <value>Magnitudo litterarum ostensionis librorum</value>
+  </data>
+  <data name="Setting_GridScaleFactor" xml:space="preserve">
+    <value>Magnitudo cratis ostensionis librorum</value>
+  </data>
+  <data name="Setting_ImportEpisodes" xml:space="preserve">
+    <value>Episodia importare? (ex. gr.: emissiones) Cum non notatum est, episodia in Libation non importantur.</value>
+  </data>
+  <data name="Setting_ImportPlusTitles" xml:space="preserve">
+    <value>Libros Audible Plus importare (libros quos non possides)? Cum non notatum est, libri Audible Plus in Libation non importantur.</value>
+  </data>
+  <data name="Setting_InProgress" xml:space="preserve">
+    <value>Locus temporarius tabularum dum depromuntur et decryptantur.
+Cum decryptio perfecta est, tabula finalis in Loco librorum erit
+Commendatur ne fasciculus adhibeatur qui in tempore reali servatur. Ex. gr.: Dropbox, iCloud, Google Drive</value>
+  </data>
+  <data name="Setting_LameBitrate" xml:space="preserve">
+    <value>Rata bitica destinata Lame [16,320]</value>
+  </data>
+  <data name="Setting_LameConstantBitrate" xml:space="preserve">
+    <value>Estne codificator ad constantem datorum celeritatem cohibendus?</value>
+  </data>
+  <data name="Setting_LameDownsampleMono" xml:space="preserve">
+    <value>Codificator Lame sonum ad unum canalem (mono) redigit</value>
+  </data>
+  <data name="Setting_LameEncoderQuality" xml:space="preserve">
+    <value>Qualitas codificatoris Lame</value>
+  </data>
+  <data name="Setting_LameMatchSourceBR" xml:space="preserve">
+    <value>Congruatne cum fontis celeritate datorum?</value>
+  </data>
+  <data name="Setting_LameTargetBitrate" xml:space="preserve">
+    <value>Scopus codificatoris Lame. true = Celeritas datorum, false = Qualitas</value>
+  </data>
+  <data name="Setting_LameVBRQuality" xml:space="preserve">
+    <value>Scopus qualitatis VBR Lame [10,100]</value>
+  </data>
+  <data name="Setting_LastWriteTime" xml:space="preserve">
+    <value>Constitue tabulae tempus "mutatum" ad:</value>
+  </data>
+  <data name="Setting_LibationFiles" xml:space="preserve">
+    <value>Locus servandis tabulis a programmate creatis</value>
+  </data>
+  <data name="Setting_LogLevel" xml:space="preserve">
+    <value>Gravitas eventus in actis</value>
+  </data>
+  <data name="Setting_MaxConcurrentDownloads" xml:space="preserve">
+    <value>Maximus numerus librorum simul depromendorum et solvendorum. Pone 1 ut singuli libri depromantur.</value>
+  </data>
+  <data name="Setting_MaxSampleRate" xml:space="preserve">
+    <value>Maxima frequentia exemplorum soni</value>
+  </data>
+  <data name="Setting_MaximumFileDuration" xml:space="preserve">
+    <value>Maxima duratio tabulae (secunda)</value>
+  </data>
+  <data name="Setting_MergeOpeningAndEndCredits" xml:space="preserve">
+    <value>Coniunge titulos initiales et finales cum capitulis sequentibus/praecedentibus</value>
+  </data>
+  <data name="Setting_MinimumFileDuration" xml:space="preserve">
+    <value>Minima duratio tabulae (secunda)</value>
+  </data>
+  <data name="Setting_MoveMoovToBeginning" xml:space="preserve">
+    <value>Moveaturne atomus mp4 moov ad initium tabulae?</value>
+  </data>
+  <data name="Setting_OverwriteExisting" xml:space="preserve">
+    <value>Scribanturne tabulae existentes supra si iam adsunt?</value>
+  </data>
+  <data name="Setting_PostgresqlConnectionString" xml:space="preserve">
+    <value>Catena coniunctionis pro Postgresql</value>
+  </data>
+  <data name="Setting_ReplacementCharacters" xml:space="preserve">
+    <value>Recense quomodo litterae nominis tabulae substituantur</value>
+  </data>
+  <data name="Setting_Request_xHE_AAC" xml:space="preserve">
+    <value>Posce codecum xHE-AAC</value>
+  </data>
+  <data name="Setting_RetainAaxFile" xml:space="preserve">
+    <value>Retine tabulam Aax post felicem solutionem</value>
+  </data>
+  <data name="Setting_SaveMetadataToFile" xml:space="preserve">
+    <value>Serva metadata libri audibilis in &lt;filename&gt;.metadata.json</value>
+  </data>
+  <data name="Setting_SavePodcastsToParentFolder" xml:space="preserve">
+    <value>Servanturne omnes episodios podcast in serie in fasciculo parentis seriei?</value>
+  </data>
+  <data name="Setting_ShowImportedStats" xml:space="preserve">
+    <value>Ostendaturne numerus titulorum nuper importatorum? Si non signatum, nulla fenestra emergent post perscrutationem bibliothecae.</value>
+  </data>
+  <data name="Setting_ShowRemoveToTrashNotice" xml:space="preserve">
+    <value>Ostendaturne monitum cum libri ex bibliotheca removentur?</value>
+  </data>
+  <data name="Setting_SplitFilesByChapter" xml:space="preserve">
+    <value>Divide libros meos in plures tabulas per capitulum</value>
+  </data>
+  <data name="Setting_StripAudibleBrandAudio" xml:space="preserve">
+    <value>Aufer notam sonoram Audible ab initio et fine librorum audibilium.
+(e.g. "This is Audible")</value>
+  </data>
+  <data name="Setting_StripUnabridged" xml:space="preserve">
+    <value>Aufer "(Unabridged)" ex notis metadatorum libri audibilis</value>
+  </data>
+  <data name="Setting_ThemeVariant" xml:space="preserve">
+    <value>Colores speciei ostentationis Libation</value>
+  </data>
+  <data name="Setting_TokenStorageMethod" xml:space="preserve">
+    <value>Serva tesseras probationis arcano munitas. Si haec optio non signatur, tesserae in textu aperto servantur.</value>
+  </data>
+  <data name="Setting_UiLanguage" xml:space="preserve">
+    <value>Lingua ostentationis. Vacuum linguam systematis sequitur.</value>
+  </data>
+  <data name="Setting_UseBookDescriptionAsComment" xml:space="preserve">
+    <value>Utere plena descriptione libri pro nota Commentarii</value>
+  </data>
+  <data name="Setting_UseCoverAsFolderIcon" xml:space="preserve">
+    <value>Constitue imaginem operculi pro signo fasciculi.</value>
+  </data>
+  <data name="Setting_UseWebView" xml:space="preserve">
+    <value>Uterisne navigatro interretiali interno Libation ad ineundum in Audible?</value>
+  </data>
+  <data name="Setting_UseWidevine" xml:space="preserve">
+    <value>Utere Widevine DRM</value>
+  </data>
+  <data name="SettingsDialog_AudioFileSettings" xml:space="preserve">
+    <value>Praecepta tabularum soni</value>
+  </data>
+  <data name="SettingsDialog_BooksLocationIsNotKeptByFlatpak" xml:space="preserve">
+    <value>Locus librorum a Flatpak non conservatur</value>
+  </data>
+  <data name="SettingsDialog_CannotSetBooksLocationToBlank" xml:space="preserve">
+    <value>Locus librorum vacuus constitui non potest</value>
+  </data>
+  <data name="SettingsDialog_DownloadDecrypt" xml:space="preserve">
+    <value>Depromere/Solvere</value>
+  </data>
+  <data name="SettingsDialog_EditSettings" xml:space="preserve">
+    <value>Recense praecepta</value>
+  </data>
+  <data name="SettingsDialog_ErrorCreatingBooksLocation" xml:space="preserve">
+    <value>Error in creando loco librorum:
+
+{0}</value>
+  </data>
+  <data name="SettingsDialog_ErrorCreatingDirectory" xml:space="preserve">
+    <value>Error in creando directorio</value>
+  </data>
+  <data name="SettingsDialog_FlatpakOnlyKeepsSomeFolders" xml:space="preserve">
+    <value>Flatpak sinit Libation tabulas tantum in fasciculo Musicae, fasciculo Documentorum, ~/Libation, aut in fasciculo cum eo communicato conservare.
+Quilibet alius fasciculus intra capsam tutam temporarius est, et libri ibi servati cum Libation clauditur delentur.
+
+Elige locum librorum intra unum ex illis fasciculis:
+
+{0}</value>
+  </data>
+  <data name="SettingsDialog_ImportLibrary" xml:space="preserve">
+    <value>Importa bibliothecam</value>
+  </data>
+  <data name="SettingsDialog_ImportantSettings" xml:space="preserve">
+    <value>Praecepta gravia</value>
+  </data>
+  <data name="SettingsDialog_LocationIsBlank" xml:space="preserve">
+    <value>Locus vacuus est</value>
+  </data>
+  <data name="SettingsDialog_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="SetupDialog_Dark" xml:space="preserve">
+    <value>Obscurum</value>
+  </data>
+  <data name="SetupDialog_Light" xml:space="preserve">
+    <value>Clarum</value>
+  </data>
+  <data name="SetupDialog_NEWUSER" xml:space="preserve">
+    <value>NOVUS UTENS</value>
+  </data>
+  <data name="SetupDialog_RETURNINGUSERIHavePreviouslyInstalled" xml:space="preserve">
+    <value>UTENS REDIENS
+
+Libation antea institui. Haec est renovatio aut iterata institutio.</value>
+  </data>
+  <data name="SetupDialog_System" xml:space="preserve">
+    <value>Systema</value>
+  </data>
+  <data name="SetupDialog_Theme" xml:space="preserve">
+    <value>Species:  </value>
+  </data>
+  <data name="SetupDialog_ThisAppearsToBeYourFirst" xml:space="preserve">
+    <value>Videtur hoc primum tempus esse quo Libation uteris, aut prior institutio imperfecta fuisse. 
+ 
+Quaeso pauca praecepta comple. Haec praecepta etiam postea mutare potes. 
+ 
+Postquam electiones feceris, incipe bibliothecam tuam importando. 
+Adi Importa &gt; Perscrutare bibliothecam 
+ 
+Deprome totam bibliothecam tuam ex tabula "Liberare" aut 
+libera libros tuos singulatim premendo signum lucernae.</value>
+  </data>
+  <data name="SetupDialog_WelcomeToLibation" xml:space="preserve">
+    <value>Salve ad Libation</value>
+  </data>
+  <data name="TagsBatchDialog_ReplaceTags" xml:space="preserve">
+    <value>Substitue notas</value>
+  </data>
+  <data name="TagsBatchDialog_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="TagsBatchDialog_TagsAreSeparatedByASpace" xml:space="preserve">
+    <value>Notae spatio separantur. Quaeque nota litteras, numeros, et lineolas inferiores continere potest</value>
+  </data>
+  <data name="ThemePickerDialog_AllFiles" xml:space="preserve">
+    <value>Omnes tabulae (*.*)</value>
+  </data>
+  <data name="ThemePickerDialog_Cancel" xml:space="preserve">
+    <value>Abroga</value>
+  </data>
+  <data name="ThemePickerDialog_Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="ThemePickerDialog_Defaults" xml:space="preserve">
+    <value>Consueta</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorAttemptingToExportYourChardonnay" xml:space="preserve">
+    <value>Error in conando exportare speciem tuam Chardonnay.</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorAttemptingToImportYourChardonnay" xml:space="preserve">
+    <value>Error in conando importare speciem tuam Chardonnay.</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorExporting" xml:space="preserve">
+    <value>Error in exportando</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorImporting" xml:space="preserve">
+    <value>Error in importando</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorSavingTheme" xml:space="preserve">
+    <value>Error in servanda specie</value>
+  </data>
+  <data name="ThemePickerDialog_ExportTheme" xml:space="preserve">
+    <value>Exporta speciem</value>
+  </data>
+  <data name="ThemePickerDialog_FailedToSaveTheTheme" xml:space="preserve">
+    <value>Non potuit speciem servare.</value>
+  </data>
+  <data name="ThemePickerDialog_ImportTheme" xml:space="preserve">
+    <value>Importa speciem</value>
+  </data>
+  <data name="ThemePickerDialog_JSONFilesJson" xml:space="preserve">
+    <value>Tabulae JSON (*.json)</value>
+  </data>
+  <data name="ThemePickerDialog_Reset" xml:space="preserve">
+    <value>Restitue</value>
+  </data>
+  <data name="ThemePickerDialog_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="ThemePickerDialog_SelectTheChardonnayThemeJsonFile" xml:space="preserve">
+    <value>Elige tabulam ChardonnayTheme.json</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeEditor" xml:space="preserve">
+    <value>Editor speciei</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeExported" xml:space="preserve">
+    <value>Species exportata</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeExportedTo" xml:space="preserve">
+    <value>Species exportata ad:
+{0}</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeImported" xml:space="preserve">
+    <value>Species importata</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeImportedAndApplied" xml:space="preserve">
+    <value>Species importata et adhibita</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeItem" xml:space="preserve">
+    <value>Res speciei</value>
+  </data>
+  <data name="ThemePickerDialog_WhereToExportLibrary" xml:space="preserve">
+    <value>Ubi bibliotheca exportanda sit</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsACheckBox" xml:space="preserve">
+    <value>Haec est capsa signanda</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAReadOnlyText" xml:space="preserve">
+    <value>Haec est capsa textus tantum legenda</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAVisitedLink" xml:space="preserve">
+    <value>Hoc est vinculum visitatum</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnEditableTextBox" xml:space="preserve">
+    <value>Haec est capsa textus mutabilis</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnOption" xml:space="preserve">
+    <value>Haec est optio</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnUnvisitedLink" xml:space="preserve">
+    <value>Hoc est vinculum non visitatum</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnotherOption" xml:space="preserve">
+    <value>Haec est alia optio</value>
+  </data>
+  <data name="TokenStorageSettingsUi_AuthenticationTokensWillBeStoredAs" xml:space="preserve">
+    <value>Tesserae probationis ut textus apertus legibilis in AccountsSettings.json servantur.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ConfirmTokenConversion" xml:space="preserve">
+    <value>Confirma conversionem tesserarum</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ConvertExistingTokens" xml:space="preserve">
+    <value>Convertanturne tesserae existentes?</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ConvertExistingTokensInAccountsSettingsJson" xml:space="preserve">
+    <value>Converte tesseras existentes in AccountsSettings.json ut cum methodo conservationis nunc electa congruant.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_DecryptAndReSaveExistingEncrypted" xml:space="preserve">
+    <value>Solvanturne et iterum servantur tesserae probationis existentes arcano munitae ut textus apertus? Hoc valores illarum tesserarum legibiles in tabula praeceptorum rationis reddet.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptAndReSaveExistingPlaintext" xml:space="preserve">
+    <value>Munianturne arcano et iterum servantur tesserae probationis existentes textus aperti ut cum praecepto praesenti congruant?</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptedTokenStorageRequiresAnOS" xml:space="preserve">
+    <value>Conservatio tesserarum arcano munita deposcit thesaurum secretorum systematis operativi, qui non praesto est. Tesserae arcano munitae servari non possunt.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptedTokenStorageRequiresAnOS2" xml:space="preserve">
+    <value>Conservatio tesserarum arcano munita deposcit thesaurum secretorum systematis operativi, qui non praesto est: {0}</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptedTokenStorageUnavailable" xml:space="preserve">
+    <value>Conservatio tesserarum arcano munita non praesto</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptionKeyExported" xml:space="preserve">
+    <value>Clavis arcana exportata</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExistingAuthenticationTokensWereUpdatedTo" xml:space="preserve">
+    <value>Tesserae probationis existentes renovatae sunt ut cum methodo conservationis electa congruant.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportEncryptionKey" xml:space="preserve">
+    <value>Exporta clavem arcanam...</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportEncryptionKey2" xml:space="preserve">
+    <value>Exporta clavem arcanam</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportFailed" xml:space="preserve">
+    <value>Exportatio defecit</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportTheEncryptionMasterKeyTo" xml:space="preserve">
+    <value>Exportaturne clavis primaria arcana ad tabulam ad usum in Docker aut in alia machina?
+
+Quivis hanc tabulam habens tesseras arcano munitas in AccountsSettings.json solvere potest. Eam sicut tesseram secretam tracta.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportTheOSBoundEncryptionMaster" xml:space="preserve">
+    <value>Exporta clavem primariam arcanam systemati operativo ligatam ad tabulam pro Docker aut alia machina. Tabulam sicut tesseram secretam tracta.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_FailedCategories" xml:space="preserve">
+    <value>{0}
+
+Genera quae defecerunt: {1}</value>
+  </data>
+  <data name="TokenStorageSettingsUi_NewAndRefreshedAuthenticationTokensWill" xml:space="preserve">
+    <value>Novae et renovatae tesserae probationis nunc arcano munitae servantur. Visne etiam tesseras existentes textus aperti arcano munire et iterum servare?</value>
+  </data>
+  <data name="TokenStorageSettingsUi_NewAndRefreshedAuthenticationTokensWill2" xml:space="preserve">
+    <value>Novae et renovatae tesserae probationis nunc in textu aperto servantur. Visne etiam tesseras existentes arcano munitas solvere et iterum servare? Hoc valores illarum tesserarum legibiles in tabula praeceptorum rationis reddet.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_StoreAuthenticationTokensEncryptedUncheckingThis" xml:space="preserve">
+    <value>Serva tesseras probationis arcano munitas. Si haec optio non signatur, tesserae in textu aperto servantur.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokenConversionFailed" xml:space="preserve">
+    <value>Conversio tesserarum defecit</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokenConversionFailed2" xml:space="preserve">
+    <value>Conversio tesserarum defecit.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokenConversionFailedTheOriginalAccountsSettings" xml:space="preserve">
+    <value>Conversio tesserarum defecit. Tabula originalis AccountsSettings.json immutata relicta est.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokensUpdated" xml:space="preserve">
+    <value>Tesserae renovatae</value>
+  </data>
+  <data name="TokenStorageSettingsUi_UpdateExistingStoredTokens" xml:space="preserve">
+    <value>Renova tesseras existentes servatas</value>
+  </data>
+  <data name="TokenStorageSettingsUi_WroteMasterKeyToForDocker" xml:space="preserve">
+    <value>Clavis primaria scripta est ad:
+{0}
+
+Pro Docker, eam iuxta AccountsSettings.json ut libation-master.key describe, aut constitue LIBATION_MASTER_KEY_FILE.</value>
+  </data>
+  <data name="TrashBinDialog_AudiblePlusBooks" xml:space="preserve">
+    <value>Libri Audible Plus</value>
+  </data>
+  <data name="TrashBinDialog_CheckBooksYouWantToPermanently" xml:space="preserve">
+    <value>Signa libros quos perpetuo delere ex Libation aut ad Libation restituere vis</value>
+  </data>
+  <data name="TrashBinDialog_CheckedOf" xml:space="preserve">
+    <value>Signati: {0} ex {1}</value>
+  </data>
+  <data name="TrashBinDialog_CouldNotPermanentlyDeleteBooks" xml:space="preserve">
+    <value>Libros perpetuo delere non potuit.</value>
+  </data>
+  <data name="TrashBinDialog_CouldNotRestoreBooks" xml:space="preserve">
+    <value>Libros restituere non potuit.</value>
+  </data>
+  <data name="TrashBinDialog_Everything" xml:space="preserve">
+    <value>Omnia</value>
+  </data>
+  <data name="TrashBinDialog_Filter" xml:space="preserve">
+    <value>Colum</value>
+  </data>
+  <data name="TrashBinDialog_PermanentlyDeleteFromLibation" xml:space="preserve">
+    <value>Perpetuo dele
+ex Libation</value>
+  </data>
+  <data name="TrashBinDialog_Restore" xml:space="preserve">
+    <value>Restitue</value>
+  </data>
+  <data name="TrashBinDialog_SearchDeletedBooks" xml:space="preserve">
+    <value>Quaere libros deletos:</value>
+  </data>
+  <data name="TrashBinDialog_TrashBin" xml:space="preserve">
+    <value>Capsa purgamentorum</value>
+  </data>
+  <data name="TrashBinDialog_TrashBinOperationFailed" xml:space="preserve">
+    <value>Actio capsae purgamentorum defecit</value>
+  </data>
+  <data name="TrashBinUi_InTrash" xml:space="preserve">
+    <value>{0} in capsa purgamentorum</value>
+  </data>
+  <data name="TrashBinUi_TheseBooksAreHiddenFromYour" xml:space="preserve">
+    <value>Hi libri ex bibliotheca tua occultantur. Aperi capsam purgamentorum ut eos restituas.</value>
+  </data>
+  <data name="TrashBinUi_TrashBin" xml:space="preserve">
+    <value>Capsa purgamentorum ({0})</value>
+  </data>
+  <data name="TrashBinUi_TrashBin2" xml:space="preserve">
+    <value>Capsa purgamentorum</value>
+  </data>
+  <data name="UiLanguage_SystemDefault" xml:space="preserve">
+    <value>Consuetudo systematis</value>
+  </data>
+  <data name="UpgradeNotificationDialog_DonTRemindMeAboutThis" xml:space="preserve">
+    <value>Noli me admonere
+de hac editione</value>
+  </data>
+  <data name="UpgradeNotificationDialog_DownloadRelease" xml:space="preserve">
+    <value>Deprome editionem:</value>
+  </data>
+  <data name="UpgradeNotificationDialog_GoToLibationSWebsite" xml:space="preserve">
+    <value>Adi paginam interretialem Libation</value>
+  </data>
+  <data name="UpgradeNotificationDialog_LibationVersionIsNowAvailable" xml:space="preserve">
+    <value>Versio Libation {0} nunc praesto est.</value>
+  </data>
+  <data name="UpgradeNotificationDialog_OK" xml:space="preserve">
+    <value>Bene</value>
+  </data>
+  <data name="UpgradeNotificationDialog_PreRelease" xml:space="preserve">
+    <value>prae-editio</value>
+  </data>
+  <data name="UpgradeNotificationDialog_Release" xml:space="preserve">
+    <value>editio</value>
+  </data>
+  <data name="UpgradeNotificationDialog_ReleaseInformation" xml:space="preserve">
+    <value>Notitia editionis</value>
+  </data>
+  <data name="UpgradeNotificationDialog_ThereIsANewAvailableWould" xml:space="preserve">
+    <value>Nova {0} praesto est. Visne renovare?
+
+Postquam Libation clauseris, renovatio automatice incipiet.</value>
+  </data>
+  <data name="UpgradeNotificationDialog_UpgradeAvailable" xml:space="preserve">
+    <value>Renovatio praesto</value>
+  </data>
+  <data name="UpgradeNotificationDialog_ViewTheSourceCodeOnGitHub" xml:space="preserve">
+    <value>Vide codicem fontis in GitHub</value>
+  </data>
+  <data name="UpgradeNotificationDialog_Yes" xml:space="preserve">
+    <value>Ita</value>
+  </data>
+  <data name="Upgrader_ANewVersionIsAvailableBut" xml:space="preserve">
+    <value>Nova versio praesto est, sed Libation eam ipsa instituere non potest: Smart App Control in hoc computatro activum est, et tabulas quas Windows non agnoscit impedit. Substitutio tabularum Libation in loco facit ut incipere non possit.
+
+Deprome editionem infra et eam ipse institue. Si Windows illud quoque impedit, vide:
+{0}</value>
+  </data>
+  <data name="Upgrader_AnErrorOccurredWhileCheckingFor" xml:space="preserve">
+    <value>Error accidit dum renovationes programmatis quaerebantur.</value>
+  </data>
+  <data name="Upgrader_DownloadLinkForNewVersionNot" xml:space="preserve">
+    <value>Vinculum receptionis pro nova versione non inventum est.</value>
+  </data>
+  <data name="Upgrader_FailedToCreateATempDirectory" xml:space="preserve">
+    <value>Non potuit directorium temporarium pro receptione renovationis creare.</value>
+  </data>
+  <data name="Upgrader_FailedToDownloadTheUpgrade" xml:space="preserve">
+    <value>Non potuit renovationem depromere: {0}</value>
+  </data>
+  <data name="Upgrader_FlatpakManagesUpdates" xml:space="preserve">
+    <value>Nova versio praesto est, sed Libation eam ipsa instituere non potest: Flatpak renovationes pro hac institutione administrat.
+
+Exsequere `flatpak update` (aut utere centro programmatum tuorum) ut novam versionem instituas. Vinculum infra paginam editionis GitHub pro his notis editionis aperit.</value>
+  </data>
+  <data name="Upgrader_FlatpakRunUpdate" xml:space="preserve">
+    <value>Institutiones Flatpak: exsequere flatpak update ut hanc editionem accipias.</value>
+  </data>
+  <data name="Upgrader_LibationCannotInstallThisUpdateWhile" xml:space="preserve">
+    <value>Libation hanc renovationem instituere non potest dum Smart App Control activum est.</value>
+  </data>
+  <data name="Upgrader_TheInAppUpgradeDidNot" xml:space="preserve">
+    <value>Renovatio intra programma non feliciter perfecta est. Libation tabulas tuas institutionis prioris ex exemplo subsidii restituit.{0}{1}{2}</value>
+  </data>
+  <data name="Upgrader_TheUpgradeInstallerDidNotComplete" xml:space="preserve">
+    <value>Institutor renovationis non feliciter perfectus est. Fasciculum depromptum manu ex fasciculo temporario instituere potes.</value>
+  </data>
+  <data name="WalkthroughMessages_AddAccounts" xml:space="preserve">
+    <value>Adde rationes</value>
+  </data>
+  <data name="WalkthroughMessages_AddAnAccount" xml:space="preserve">
+    <value>Adde rationem</value>
+  </data>
+  <data name="WalkthroughMessages_AddAnAudibleAccount" xml:space="preserve">
+    <value>Adde rationem Audible</value>
+  </data>
+  <data name="WalkthroughMessages_AddAnAudibleAccountThenSync" xml:space="preserve">
+    <value>Adde rationem Audible, deinde bibliothecam tuam per indicem 'Importa' coaequa.</value>
+  </data>
+  <data name="WalkthroughMessages_AddYourAudibleAccountSThen" xml:space="preserve">
+    <value>Adde rationem/rationes tuas Audible, deinde serva.
+
+Pleraeque rationes epistula electronica et regione ordinaria utuntur. Si tua ingressus nominis utentis ante Amazon est, elige locum ante-Amazon et illud nomen utentis inscribe.</value>
+  </data>
+  <data name="WalkthroughMessages_ChangeSettings" xml:space="preserve">
+    <value>Muta praecepta</value>
+  </data>
+  <data name="WalkthroughMessages_ControlHowAudioFilesAreDecrypted" xml:space="preserve">
+    <value>Guberna quomodo tabulae soni solvantur, inclusis forma soni et tractatione metadatorum.
+
+Si eligis librum tuum audibilem in plures tabulas per signum capituli dividere, 'Exemplar nominationis' tabulae capituli recensere potes ut gubernes quomodo quaeque tabula capituli nominetur.</value>
+  </data>
+  <data name="WalkthroughMessages_EditingQuickFilters" xml:space="preserve">
+    <value>Recensio colorum celerium</value>
+  </data>
+  <data name="WalkthroughMessages_FinallyScanAccount" xml:space="preserve">
+    <value>Denique, perscrutare rationem tuam Audible ut bibliothecam tuam cum Libation coaeques.
+
+Si hoc primum tempus est quo rationem perscrutaris, rogaris ut tesseram rationis tuae inscribas ad ineundum in rationem tuam Audible.</value>
+  </data>
+  <data name="WalkthroughMessages_FinallyScanAccounts" xml:space="preserve">
+    <value>Denique, perscrutare rationes tuas Audible ut bibliothecas tuas cum Libation coaeques.
+
+Si hoc primum tempus est quo rationem perscrutaris, rogaris ut tesseram rationis tuae inscribas ad ineundum in rationem tuam Audible.</value>
+  </data>
+  <data name="WalkthroughMessages_FirstAddYourAudibleAccountS" xml:space="preserve">
+    <value>Primum, adde rationem/rationes tuas Audible.</value>
+  </data>
+  <data name="WalkthroughMessages_ForBestUseWithScreenReaders" xml:space="preserve">
+    <value>Pro optimo usu cum lectoribus scrinii, tolle signum ab "Uterisne navigatro interretiali interno Libation ad ineundum in Audible?".</value>
+  </data>
+  <data name="WalkthroughMessages_FromHereYouCanChangeWhere" xml:space="preserve">
+    <value>Hinc mutare potes ubi libri liberati servantur et quam diligenter acta Libation scribantur.
+
+Si difficultatem pateris et auxilio eges, rogaberis ut tabulam actorum tuorum praebeas. In certis adiunctis fortasse opus erit ut errorem cum maiore diligentia actorum iteres.</value>
+  </data>
+  <data name="WalkthroughMessages_FromHereYouCanEditDelete" xml:space="preserve">
+    <value>Hinc potes cola celeres recensere, delere, et ordinem eorum mutare</value>
+  </data>
+  <data name="WalkthroughMessages_InThisTabYouCanChange" xml:space="preserve">
+    <value>In hac tabula mutare potes quomodo bibliotheca tua perscrutetur et in Libation importetur, necnon liberationem automaticam.</value>
+  </data>
+  <data name="WalkthroughMessages_LibationProvidesABuiltInCheat" xml:space="preserve">
+    <value>Libation chartam subsidii internam pro lingua sua quaestionum praebet</value>
+  </data>
+  <data name="WalkthroughMessages_NextAdjustLibationSSettings" xml:space="preserve">
+    <value>Deinde, compone praecepta Libation</value>
+  </data>
+  <data name="WalkthroughMessages_QueriesThatYouPerformRegularlyCan" xml:space="preserve">
+    <value>Quaestiones quas regulariter agis ad 'Cola celeres' addi possunt</value>
+  </data>
+  <data name="WalkthroughMessages_QuickFilters" xml:space="preserve">
+    <value>Cola celeres</value>
+  </data>
+  <data name="WalkthroughMessages_ScanAccount" xml:space="preserve">
+    <value>Perscrutare rationem</value>
+  </data>
+  <data name="WalkthroughMessages_ScanAccounts" xml:space="preserve">
+    <value>Perscrutare rationes</value>
+  </data>
+  <data name="WalkthroughMessages_SearchCheatSheet" xml:space="preserve">
+    <value>Charta subsidii quaerendi</value>
+  </data>
+  <data name="WalkthroughMessages_Searching" xml:space="preserve">
+    <value>Quaerere</value>
+  </data>
+  <data name="WalkthroughMessages_Tab" xml:space="preserve">
+    <value>Tabula {0}</value>
+  </data>
+  <data name="WalkthroughMessages_TheseSettingsAllowYouToControl" xml:space="preserve">
+    <value>Haec praecepta sinunt te gubernare quomodo tabulae et fasciculi liberati nominentur et servantur.
+'Exemplaria nominationis' accommodare potes ut quolibet numero proprietatum libri audibilis utaris ad formam nominationis tabulae et fasciculi propriam construendam. Disce plura de syntaxi ex wiki apud
+
+{0}</value>
+  </data>
+  <data name="WalkthroughMessages_TourFinished" xml:space="preserve">
+    <value>Itinerarium perfectum</value>
+  </data>
+  <data name="WalkthroughMessages_YouCanFilterTheGridEntries" xml:space="preserve">
+    <value>Inscriptiones cancelli quaerendo colare potes</value>
+  </data>
+  <data name="WalkthroughMessages_YouReNowReadyToBegin" xml:space="preserve">
+    <value>Nunc paratus es ad incipiendum uti Libation.
+
+Una res digna sciendi: Audible bibliothecam separatam pro quoque foro servat. Si umquam inscriptionem tuam Amazon ad aliam regionem mutasti ut titulum emeres, in bibliotheca illius regionis habitat et perscrutatio ordinaria eum non inveniet. Praecepta &gt; Rationes &gt; Fora cetera fora tibi perscrutatur.
+
+Fruere!</value>
+  </data>
+  <data name="Walkthrough_NextTab" xml:space="preserve">
+    <value>Tabula sequens</value>
+  </data>
+  <data name="Walkthrough_Save" xml:space="preserve">
+    <value>Serva</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_AfterSignInWorksUseImport" xml:space="preserve">
+    <value>Postquam ingressus prospere successerit, utere Importa iterum ut bibliothecam tuam perscruteris.</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_CheckThatSecuritySoftwareIsNot" xml:space="preserve">
+    <value>• Vide ne programmata securitatis Libation aut navigatrum insertum impediant.
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_EnsureYourAccountCanWriteTo" xml:space="preserve">
+    <value>• Cura ut ratio tua ad fasciculos datos locales programmatis scribere possit (permissus).
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_IfYouRunAsAdministratorTry" xml:space="preserve">
+    <value>• Si ut Administrator curris, conare Libation ut utens ordinarius currere (aut contra).
+
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_InLibationSettingsTryTurningOff" xml:space="preserve">
+    <value>• In Praeceptis Libation, conare optionem navigatri inserti exstinguere et pro eo ingressu navigatri externi uti.
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_LibationCouldNotStartTheIn" xml:space="preserve">
+    <value>Libation navigatrum ingressus intra programma incipere non potuit. In Linux hoc WebKit2GTK (WebKit nativo) utitur. {0}{1}• Institue WebKit2GTK pro distributione tua (e.g. in Arch: webkit2gtk aut webkit2gtk-4.1).
+{2}{3}{4}{5}{6}</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_LibationCouldNotStartTheIn2" xml:space="preserve">
+    <value>Libation navigatrum ingressus intra programma incipere non potuit. In Windows hoc Microsoft WebView2 utitur. {0}{1}• In Windows: institue aut refice Microsoft Edge WebView2 Runtime ex https://developer.microsoft.com/microsoft-edge/webview2/
+{2}{3}{4}{5}{6}</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_SignInBrowserCouldNotStart" xml:space="preserve">
+    <value>Navigatrum ingressus incipere non potuit</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_ThingsToTry" xml:space="preserve">
+    <value>Res temptandae:
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_ThisIsALocalSignIn" xml:space="preserve">
+    <value>Haec est difficultas localis ingressus aut constitutionis systematis — non defectus ipsius perscrutationis bibliothecae.
+
+</value>
+  </data>
+  <data name="WidevineRecommendationUserMessage_LibationCouldNotGetADownload" xml:space="preserve">
+    <value>Libation licentiam receptionis pro {0} forma ordinaria (ADRM) obtinere non potuit.
+
+Hic titulus tantum per Widevine DRM traditur. Libation Widevine DRM in Praeceptis automatice activavit et rationem tuam ad novum ingressum notavit ut testimonia Widevine obtineat.
+
+Quaeso in rationem tuam ini cum rogaberis, deinde hunc titulum iterum libera.
+
+(Omnia praecepta rationis tuae et fora conservantur.)</value>
+  </data>
+  <data name="WidevineRecommendationUserMessage_WidevineDRMEnabled" xml:space="preserve">
+    <value>Widevine DRM activatum</value>
+  </data>
+  <data name="WidevineRecommendationUserMessage_WidevineEnabledReLoginNeeded" xml:space="preserve">
+    <value>Widevine activatum (novus ingressus necessarius)</value>
+  </data>
+  <data name="WishlistButton_AddToWishlist" xml:space="preserve">
+    <value>Adde ad
+indicem desideriorum</value>
+  </data>
+  <data name="WishlistButton_AlreadyOwned" xml:space="preserve">
+    <value>Iam
+possessus</value>
+  </data>
+  <data name="WishlistButton_RemoveFromWishlist" xml:space="preserve">
+    <value>Remove
+ex indice
+desideriorum</value>
+  </data>
+  <data name="WrongAmazonAccount" xml:space="preserve">
+    <value>Ratio Amazon aliena</value>
+  </data>
+</root>

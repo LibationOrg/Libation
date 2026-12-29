@@ -18,7 +18,7 @@
 
 	<PropertyGroup>
 		<OutputPath>..\bin\Avalonia\$(Configuration)</OutputPath>
-		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+		<SatelliteResourceLanguages>en;la</SatelliteResourceLanguages>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 	</PropertyGroup>
 
@@ -73,5 +73,15 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\LibationUiBase\LibationUiBase.csproj" />
 	</ItemGroup>
+
+	<!-- MSBuild's AssignCulture omits Latin ("la"), so ResolveAssemblyReferences does not copy
+	     la/LibationUiBase.resources.dll automatically. Copy LibationUiBase satellite DLLs for Build & Publish. -->
+	<Target Name="CopyLibationUiBaseSatellites" AfterTargets="Build;Publish">
+	  <ItemGroup>
+	    <_UiBaseSatellites Include="..\LibationUiBase\bin\$(Configuration)\**\LibationUiBase.resources.dll" />
+	  </ItemGroup>
+	  <Copy SourceFiles="@(_UiBaseSatellites)" DestinationFiles="@(_UiBaseSatellites->'$(OutputPath)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	  <Copy SourceFiles="@(_UiBaseSatellites)" DestinationFiles="@(_UiBaseSatellites->'$(PublishDir)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'$(PublishDir)' != ''" />
+	</Target>
 
 </Project>

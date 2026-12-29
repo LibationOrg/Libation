@@ -30,6 +30,11 @@
 	  <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
 	  <PublicClass>true</PublicClass>
 	</EmbeddedResource>
+	<!-- MSBuild's built-in AssignCulture list omits Latin ("la"), so set Culture explicitly. -->
+	<EmbeddedResource Update="Resources\Strings.la.resx">
+	  <Culture>la</Culture>
+	  <WithCulture>true</WithCulture>
+	</EmbeddedResource>
   </ItemGroup>
 	
 </Project>
