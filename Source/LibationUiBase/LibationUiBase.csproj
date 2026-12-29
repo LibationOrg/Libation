@@ -30,10 +30,12 @@
 	  <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
 	  <PublicClass>true</PublicClass>
 	</EmbeddedResource>
-	<!-- MSBuild's built-in AssignCulture list omits Latin ("la"), so set Culture explicitly. -->
+	<!-- MSBuild's built-in AssignCulture list omits Latin ("la"), so set Culture and LogicalName explicitly
+	     (otherwise MSBuild emits Strings.la.la.resources and ResourceManager falls back to English). -->
 	<EmbeddedResource Update="Resources\Strings.la.resx">
 	  <Culture>la</Culture>
 	  <WithCulture>true</WithCulture>
+	  <LogicalName>LibationUiBase.Resources.Strings.la.resources</LogicalName>
 	</EmbeddedResource>
   </ItemGroup>
 	
