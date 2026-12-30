@@ -8,6 +8,9 @@ public record SeriesDto(string? Name, string? Number, string AudibleSeriesId) : 
 {
 	public SeriesOrder Order { get; } = SeriesOrder.Parse(Number);
 
+	/// <summary>Two-letter ISO 639-1 code of the book's language, used by language-aware text formatters (eg the leading article modifier <c>{N:A}</c>).</summary>
+	public string? LanguageCode { get; init; }
+
 	public static readonly Dictionary<string, Func<SeriesDto, object?>> FormatReplacements = new(StringComparer.OrdinalIgnoreCase)
 	{
 		{ "#", dto => dto.Order },
@@ -20,5 +23,5 @@ public record SeriesDto(string? Name, string? Number, string AudibleSeriesId) : 
 	public string ToString(string? format, IFormatProvider? provider)
 		=> string.IsNullOrWhiteSpace(format)
 			? ToString() ?? string.Empty
-			: CommonFormatters.TemplateStringFormatter(this, format, provider, FormatReplacements);
+			: CommonFormatters.TemplateStringFormatter(this, format, provider, FormatReplacements, LanguageCode);
 }

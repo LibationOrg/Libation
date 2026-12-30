@@ -12,6 +12,9 @@ public record CultureInfoDto : IFormattable
 	private string DefaultFormat { get; }
 	public string Original { get; }
 
+	/// <summary>Two-letter ISO 639-1 code (eg "en"), or null when the language is unknown.</summary>
+	public string? LanguageCode => Value?.TwoLetterISOLanguageName;
+
 	public static CultureInfoDto OfCurrentUi()
 	{
 		var culture = CultureInfo.CurrentUICulture;

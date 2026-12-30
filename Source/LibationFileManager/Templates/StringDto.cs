@@ -6,6 +6,9 @@ namespace LibationFileManager.Templates;
 
 public record StringDto(string Value) : IFormattable
 {
+	/// <summary>Two-letter ISO 639-1 code of the book's language, used by language-aware text formatters (eg the leading article modifier <c>{S:A}</c>).</summary>
+	public string? LanguageCode { get; init; }
+
 	public static readonly Dictionary<string, Func<StringDto, object?>> FormatReplacements = new(StringComparer.OrdinalIgnoreCase)
 	{
 		{ "S", dto => dto.Value }
@@ -16,5 +19,5 @@ public record StringDto(string Value) : IFormattable
 	public string ToString(string? format, IFormatProvider? provider)
 		=> string.IsNullOrWhiteSpace(format)
 			? ToString()
-			: CommonFormatters.TemplateStringFormatter(this, format, provider, FormatReplacements);
+			: CommonFormatters.TemplateStringFormatter(this, format, provider, FormatReplacements, LanguageCode);
 }
