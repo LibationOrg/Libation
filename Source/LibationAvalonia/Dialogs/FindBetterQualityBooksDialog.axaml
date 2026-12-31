@@ -6,7 +6,7 @@
         xmlns:dialogs="clr-namespace:LibationAvalonia.Dialogs"
 		xmlns:vm="clr-namespace:LibationUiBase;assembly=LibationUiBase"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-		Width="800" Height="450"
+		Width="1020" Height="450"
         x:Class="LibationAvalonia.Dialogs.FindBetterQualityBooksDialog"
 		x:DataType="vm:FindBetterQualityBooksViewModel"
         Title="{x:Static res:Strings.FindBetterQualityBooksDialog_ScanAudibleForBetterQualityAudiobooks}">
@@ -35,7 +35,7 @@
 				    Header="{x:Static res:Strings.FindBetterQualityBooksDialog_ASIN}"/>
 
 				<DataGridTextColumn
-    				Width="120"
+    				Width="260"
 				    IsReadOnly="True"
 				    Binding="{Binding Title}"
 				    Header="{x:Static res:Strings.FindBetterQualityBooksDialog_Title}"/>
@@ -73,7 +73,7 @@
 				    Header="{x:Static res:Strings.FindBetterQualityBooksDialog_AvailableBitrate}"/>
 
 			  <DataGridCheckBoxColumn
-    				Width="90"
+    				Width="115"
 				    IsReadOnly="True"
 					Binding="{Binding IsSignificant}"
 				    Header="{x:Static res:Strings.FindBetterQualityBooksDialog_SignificantlyGreater}"/>

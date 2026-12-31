@@ -25,6 +25,7 @@ public class SettingsTextTests
 	private static readonly Type[] EnumsShownInTheUi =
 	[
 		typeof(Configuration.BadBookAction),
+		typeof(Configuration.ColorScheme),
 		typeof(Configuration.DailyLimitScope),
 		typeof(Configuration.DailyLimitUnit),
 		typeof(Configuration.DateTimeSource),

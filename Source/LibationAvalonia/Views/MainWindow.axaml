@@ -79,7 +79,7 @@
 	</NativeMenu.Menu>
 
 	<Grid RowDefinitions="Auto,Auto,*,Auto">
-		<Border Grid.Row="0"  BorderBrush="{DynamicResource SystemBaseLowColor}" BorderThickness="0,1">
+		<Border Grid.Row="0" Background="{DynamicResource QueuePaneBrush}" Padding="4,0">
 			<Grid ColumnDefinitions="*,Auto">
 			<!-- Menu Strip -->
 			<Menu VerticalAlignment="Top" IsVisible="{Binding MenuBarVisible}">
@@ -87,7 +87,7 @@
 				<!-- Decrease height of menu strop -->					
 				<Menu.Styles>
 					<Style Selector="Menu /template/ ItemsPresenter#PART_ItemsPresenter">
-						<Setter Property="Height" Value="25"/>
+						<Setter Property="Height" Value="36"/>
 					</Style>
 				</Menu.Styles>
 
@@ -173,25 +173,20 @@
 		</Grid>
 		</Border>
 		<!-- Buttons and Search Box -->
-		<Grid Grid.Row="1" Margin="8" Height="30" ColumnDefinitions="Auto,*,Auto">
+		<Grid Grid.Row="1" Margin="14,14,14,12" Height="40" ColumnDefinitions="Auto,*,Auto">
 
 			<Grid.Styles>
 				<Style Selector="TextBox">
 					<Setter Property="MinHeight" Value="10" />
 				</Style>
 				<Style Selector="Button">
-					<Setter Property="Padding" Value="15,6" />
+					<Setter Property="Padding" Value="16,6" />
 					<Setter Property="Margin" Value="10,0,0,0" />
 					<Setter Property="HorizontalContentAlignment" Value="Center" />
 					<Setter Property="VerticalContentAlignment" Value="Center" />
 				</Style>
 			</Grid.Styles>
 				
-			<StackPanel Grid.Column="0" IsVisible="{Binding !RemoveButtonsVisible}" Orientation="Horizontal">
-				<Button Name="filterHelpBtn" Margin="0" Command="{Binding FilterHelpBtn}" Content="?"/>
-				<Button Name="addQuickFilterBtn" Command="{Binding AddQuickFilterBtn}" Content="{x:Static res:Strings.MainWindow_AddToQuickFilters}"/>
-			</StackPanel>
-
 			<StackPanel Grid.Column="1" Orientation="Horizontal">
 				<Button IsVisible="{Binding RemoveButtonsVisible}" IsEnabled="{Binding RemoveBooksButtonEnabled}" Command="{Binding RemoveBooksBtn}" Content="{Binding RemoveBooksButtonText}"/>
 				<Button IsVisible="{Binding RemoveButtonsVisible}" Command="{Binding DoneRemovingBtn}" Content="{x:Static res:Strings.MainWindow_DoneRemovingBooks}"/>
@@ -199,32 +194,48 @@
 				
 			<Grid
 				Grid.Column="1"
-				Margin="10,0,0,0"
-				ColumnDefinitions="*,Auto"
+				ColumnDefinitions="*,Auto,Auto"
 				IsVisible="{Binding !RemoveButtonsVisible}">
 				<TextBox
 					Grid.Column="0"
 					Name="filterSearchTb"
 					VerticalAlignment="Stretch"
+					VerticalContentAlignment="Center"
+					FontSize="15"
+					Padding="12,0,84,0"
+					PlaceholderText="{x:Static res:Strings.MainWindow_SearchByTitleAuthorNarrator}"
 					InnerRightContent="{x:Null}"
 					ScrollViewer.HorizontalScrollBarVisibility="Auto"
 					ScrollViewer.VerticalScrollBarVisibility="Disabled"
 					Text="{Binding SelectedNamedFilter.Filter, Mode=OneWay}"
 					KeyDown="filterSearchTb_KeyPress" />
-				<Button
-					Grid.Column="1"
-					Margin="6,0,0,0"
-					Padding="10,4"
-					VerticalAlignment="Stretch"
-					VerticalContentAlignment="Center"
-					Click="ClearFilterButton_Click"
-					Content="×"
-					ToolTip.Tip="{x:Static res:Strings.MainWindow_ClearFilter}" />
+				<StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,4,4" Spacing="2">
+					<Button
+						Classes="quiet"
+						Margin="0"
+						Width="36"
+						Padding="0"
+						FontSize="17"
+						VerticalAlignment="Stretch"
+						Click="ClearFilterButton_Click"
+						Content="×"
+						ToolTip.Tip="{x:Static res:Strings.MainWindow_ClearFilter}">
+						<Button.IsVisible>
+							<MultiBinding Converter="{x:Static BoolConverters.Or}">
+								<Binding Path="#filterSearchTb.Text" Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
+								<Binding Path="HasActiveFilter" />
+							</MultiBinding>
+						</Button.IsVisible>
+					</Button>
+					<Button Name="filterHelpBtn" Classes="quiet" Margin="0" Width="36" Padding="0" VerticalAlignment="Stretch"
+					        Command="{Binding FilterHelpBtn}" Content="?" ToolTip.Tip="{x:Static res:Strings.MainWindow_SearchHelp}" />
+				</StackPanel>
 			</Grid>
 
-			<StackPanel Grid.Column="2" Height="30" Orientation="Horizontal">
-				<Button Name="filterBtn" IsVisible="{Binding !RemoveButtonsVisible}" Command="{Binding FilterBtn}" CommandParameter="{Binding #filterSearchTb.Text}" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static res:Strings.MainWindow_Filter}"/>
-				<Button Padding="2,6" VerticalAlignment="Stretch" Command="{Binding ToggleQueueHideBtn}">
+			<StackPanel Grid.Column="2" Orientation="Horizontal">
+				<Button Name="filterBtn" Classes="primary" IsVisible="{Binding !RemoveButtonsVisible}" Command="{Binding FilterBtn}" CommandParameter="{Binding #filterSearchTb.Text}" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static res:Strings.MainWindow_Filter}"/>
+				<Button Name="addQuickFilterBtn" Classes="quiet" VerticalAlignment="Stretch" IsVisible="{Binding !RemoveButtonsVisible}" Command="{Binding AddQuickFilterBtn}" Content="{x:Static res:Strings.MainWindow_AddToQuickFilters}"/>
+				<Button Classes="quiet" Width="40" Padding="11" VerticalAlignment="Stretch" ToolTip.Tip="{x:Static res:Strings.MainWindow_ShowOrHideTheQueue}" Command="{Binding ToggleQueueHideBtn}">
 					<Path Stretch="Uniform" Fill="{DynamicResource IconFill}" Data="{StaticResource	LeftArrows}">
 						<Path.RenderTransform>
 							<RotateTransform Angle="{Binding QueueButtonAngle}"/>
@@ -235,14 +246,12 @@
 
 		</Grid>
 		
-		<Border Grid.Row="2" Margin="8,0" BorderThickness="1" BorderBrush="{DynamicResource SystemBaseMediumLowColor}">
-			<SplitView IsPaneOpen="{Binding QueueOpen}" DisplayMode="Inline" OpenPaneLength="400" MinWidth="400" PanePlacement="Right">
+		<Border Grid.Row="2">
+			<SplitView IsPaneOpen="{Binding QueueOpen}" DisplayMode="Inline" OpenPaneLength="420" MinWidth="400" PanePlacement="Right">
 
 				<!-- Process Queue -->
 				<SplitView.Pane>
-					<Border BorderThickness="1,0,0,0" BorderBrush="{DynamicResource SystemBaseMediumLowColor}">
-						<views:ProcessQueueControl DataContext="{Binding ProcessQueue, Mode=OneTime}"/>
-					</Border>
+					<views:ProcessQueueControl DataContext="{Binding ProcessQueue, Mode=OneTime}"/>
 				</SplitView.Pane>
 
 				<!-- Product Display Grid -->
@@ -349,7 +358,7 @@
 		</Border>
 			
 		<!-- Bottom Status Strip -->
-		<Grid Grid.Row="3" Margin="8" VerticalAlignment="Bottom" ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+		<Grid Grid.Row="3" Background="{DynamicResource QueuePaneBrush}" VerticalAlignment="Bottom" MinHeight="34" ColumnDefinitions="Auto,Auto,*,Auto,Auto">
 			<Grid.Styles>
 				<Style Selector="ProgressBar:horizontal">
 					<Setter Property="MinWidth" Value="100" />
@@ -357,13 +366,13 @@
 			</Grid.Styles>
 			<TextBlock FontSize="14" Grid.Column="0" Text="{x:Static res:Strings.MainWindow_Upgrading}" VerticalAlignment="Center" IsVisible="{Binding DownloadProgress, Converter={x:Static ObjectConverters.IsNotNull}}" />
 			<ProgressBar Grid.Column="1" Margin="5,0,10,0" VerticalAlignment="Stretch" Width="100" Value="{Binding DownloadProgress, TargetNullValue=0}" IsVisible="{Binding DownloadProgress, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-			<TextBlock FontSize="14" Grid.Column="2" Text="{Binding VisibleCountText}" VerticalAlignment="Center" />
+			<TextBlock FontSize="13" Margin="16,0" Grid.Column="2" Text="{Binding VisibleCountText}" Foreground="{DynamicResource SystemBaseMediumColor}" VerticalAlignment="Center" />
 			<Button FontSize="14" Grid.Column="3" Margin="0,0,16,0" Padding="8,2" VerticalAlignment="Center"
 					Command="{Binding ShowTrashBinAsync}"
 					Content="{Binding TrashBinStatusText}"
 					ToolTip.Tip="{Binding TrashBinStatusToolTip}"
 					IsVisible="{Binding TrashBinStatusVisible}" />
-			<TextBlock FontSize="14" Grid.Column="4" Text="{Binding StatusText}" VerticalAlignment="Center" />		
+			<TextBlock FontSize="13" Margin="0,0,16,0" Grid.Column="4" Text="{Binding StatusText}" Foreground="{DynamicResource SystemBaseMediumColor}" VerticalAlignment="Center" />		
 		</Grid>
 	</Grid>
 </Window>

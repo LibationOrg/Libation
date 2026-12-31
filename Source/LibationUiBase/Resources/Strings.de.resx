@@ -954,6 +954,26 @@ Bibliotheksscan nicht gefunden wurde</value>
     <value>Später erneut versuchen. Vorerst überspringen. Mit den übrigen Büchern fortfahren.</value>
     <comment>Configuration.BadBookAction.Retry. The English must match its [Description], or its name if it has none.</comment>
   </data>
+  <data name="Enum_ColorScheme_Blue" xml:space="preserve">
+    <value>Blau</value>
+    <comment>Configuration.ColorScheme.Blue. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Charcoal" xml:space="preserve">
+    <value>Anthrazit</value>
+    <comment>Configuration.ColorScheme.Charcoal. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Default" xml:space="preserve">
+    <value>Standard (hoher Kontrast)</value>
+    <comment>Configuration.ColorScheme.Default. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Green" xml:space="preserve">
+    <value>Grün</value>
+    <comment>Configuration.ColorScheme.Green. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Red" xml:space="preserve">
+    <value>Rot</value>
+    <comment>Configuration.ColorScheme.Red. The English must match its [Description], or its name if it has none.</comment>
+  </data>
   <data name="Enum_DailyLimitScope_AllBooks" xml:space="preserve">
     <value>Alle Bücher</value>
     <comment>Configuration.DailyLimitScope.AllBooks. The English must match its [Description], or its name if it has none.</comment>
@@ -1419,6 +1439,15 @@ Möchtest du wirklich {0} entfernen?
   </data>
   <data name="ImageDisplayDialog_SaveSoverImage" xml:space="preserve">
     <value>Cover speichern</value>
+  </data>
+  <data name="Important_Color" xml:space="preserve">
+    <value>Farbe:</value>
+  </data>
+  <data name="Important_ColorTip" xml:space="preserve">
+    <value>Beim Speichern ersetzt eine neue Farbe alle Farben, die du selbst angepasst hast.</value>
+  </data>
+  <data name="Important_SaveBeforeEditingColors" xml:space="preserve">
+    <value>Speichere zuerst die Einstellungen, um das neue Farbschema zu bearbeiten.</value>
   </data>
   <data name="ImportantSettingsVM_DisabledWhenRunningAsAFlatpak" xml:space="preserve">
     <value>Beim Betrieb als Flatpak deaktiviert (verhindert einen Absturz bei der Anmeldung). Verwende stattdessen einen externen Browser.</value>
@@ -2045,6 +2074,12 @@ Bitte verschiebe oder lösche die Datei mit den Kontoeinstellungen „{0}“
   <data name="MainWindow_ScanLibraryOfSomeAccounts" xml:space="preserve">
     <value>Bibliothek ausgewählter _Konten scannen</value>
   </data>
+  <data name="MainWindow_SearchByTitleAuthorNarrator" xml:space="preserve">
+    <value>Nach Titel, Autor, Sprecher oder Filter suchen</value>
+  </data>
+  <data name="MainWindow_SearchHelp" xml:space="preserve">
+    <value>Hilfe zur Suche</value>
+  </data>
   <data name="MainWindow_SetBookDownloadedStatusManually" xml:space="preserve">
     <value>Buchstatus „Heruntergeladen“ manuell setzen...</value>
   </data>
@@ -2074,6 +2109,9 @@ Bitte verschiebe oder lösche die Datei mit den Kontoeinstellungen „{0}“
   </data>
   <data name="MainWindow_Settings4" xml:space="preserve">
     <value>_Einstellungen...</value>
+  </data>
+  <data name="MainWindow_ShowOrHideTheQueue" xml:space="preserve">
+    <value>Warteschlange ein- oder ausblenden</value>
   </data>
   <data name="MainWindow_StartLibationWith1stFilterDefault" xml:space="preserve">
     <value>Libation mit 1. Filter starten (Standard)</value>
@@ -2448,6 +2486,9 @@ Wähle „Diese Auswahl in den Einstellungen merken“, um deine Auswahl in den 
   </data>
   <data name="ProcessQueueControl_Message" xml:space="preserve">
     <value>Meldung</value>
+  </data>
+  <data name="ProcessQueueControl_NothingInTheQueue" xml:space="preserve">
+    <value>Die Warteschlange ist leer. Klicke auf eine rote Ampel, um das Buch herunterzuladen.</value>
   </data>
   <data name="ProcessQueueControl_ProcessQueue" xml:space="preserve">
     <value>Warteschlange</value>
@@ -2892,6 +2933,10 @@ Serie</value>
     <value>Dateiformat zum Speichern von Clips und Lesezeichen</value>
     <comment>Configuration.ClipsBookmarksFileFormat [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_ColorTheme" xml:space="preserve">
+    <value>Mitgeliefertes Farbschema von Libation</value>
+    <comment>Configuration.ColorTheme [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_CombineNestedChapterTitles" xml:space="preserve">
     <value>Verschachtelte Kapiteltitel zusammenfassen</value>
     <comment>Configuration.CombineNestedChapterTitles [Description]. The English must match it.</comment>
@@ -3268,8 +3313,8 @@ befreie deine Bücher einzeln, indem du auf die Ampel klickst.</value>
   <data name="ThemePickerDialog_Save" xml:space="preserve">
     <value>Speichern</value>
   </data>
-  <data name="ThemePickerDialog_SelectTheChardonnayThemeJsonFile" xml:space="preserve">
-    <value>Wähle die Datei ChardonnayTheme.json aus</value>
+  <data name="ThemePickerDialog_SelectAThemeFile" xml:space="preserve">
+    <value>Wähle eine Design-Datei aus</value>
   </data>
   <data name="ThemePickerDialog_ThemeEditor" xml:space="preserve">
     <value>Design-Editor</value>

@@ -537,17 +537,17 @@ public class ProductsDisplayViewModel : ViewModelBase
 
 	#region Column Widths
 	public bool DisablePersistColumnWidths { get; set; }
-	public DataGridLength TitleWidth { get => getColumnWidth("Title", 200); set => setColumnWidth("Title", value); }
-	public DataGridLength AuthorsWidth { get => getColumnWidth("Authors", 100); set => setColumnWidth("Authors", value); }
-	public DataGridLength NarratorsWidth { get => getColumnWidth("Narrators", 100); set => setColumnWidth("Narrators", value); }
-	public DataGridLength LengthWidth { get => getColumnWidth("Length", 80); set => setColumnWidth("Length", value); }
+	public DataGridLength TitleWidth { get => getColumnWidth("Title", 380); set => setColumnWidth("Title", value); }
+	public DataGridLength AuthorsWidth { get => getColumnWidth("Authors", 170); set => setColumnWidth("Authors", value); }
+	public DataGridLength NarratorsWidth { get => getColumnWidth("Narrators", 170); set => setColumnWidth("Narrators", value); }
+	public DataGridLength LengthWidth { get => getColumnWidth("Length", 105); set => setColumnWidth("Length", value); }
 	public DataGridLength SeriesWidth { get => getColumnWidth("Series", 100); set => setColumnWidth("Series", value); }
 	public DataGridLength SeriesOrderWidth { get => getColumnWidth("SeriesOrder", 60); set => setColumnWidth("SeriesOrder", value); }
 	public DataGridLength DescriptionWidth { get => getColumnWidth("Description", 100); set => setColumnWidth("Description", value); }
 	public DataGridLength CategoryWidth { get => getColumnWidth("Category", 100); set => setColumnWidth("Category", value); }
-	public DataGridLength ProductRatingWidth { get => getColumnWidth("ProductRating", 95); set => setColumnWidth("ProductRating", value); }
-	public DataGridLength PurchaseDateWidth { get => getColumnWidth("PurchaseDate", 75); set => setColumnWidth("PurchaseDate", value); }
-	public DataGridLength MyRatingWidth { get => getColumnWidth("MyRating", 95); set => setColumnWidth("MyRating", value); }
+	public DataGridLength ProductRatingWidth { get => getColumnWidth("ProductRating", 140); set => setColumnWidth("ProductRating", value); }
+	public DataGridLength PurchaseDateWidth { get => getColumnWidth("PurchaseDate", 100); set => setColumnWidth("PurchaseDate", value); }
+	public DataGridLength MyRatingWidth { get => getColumnWidth("MyRating", 140); set => setColumnWidth("MyRating", value); }
 	public DataGridLength IsFinishedWidth { get => getColumnWidth(nameof(GridEntry.IsFinished), 80); set => setColumnWidth(nameof(GridEntry.IsFinished), value); }
 	public DataGridLength MiscWidth { get => getColumnWidth("Misc", 140); set => setColumnWidth("Misc", value); }
 	public DataGridLength IncludedUntilWidth { get => getColumnWidth("IncludedUntil", 140); set => setColumnWidth("IncludedUntil", value); }

@@ -954,6 +954,26 @@ the most recent library scan</value>
     <value>Retry book later. Skip for now. Continue processing books.</value>
     <comment>Configuration.BadBookAction.Retry. The English must match its [Description], or its name if it has none.</comment>
   </data>
+  <data name="Enum_ColorScheme_Blue" xml:space="preserve">
+    <value>Blue</value>
+    <comment>Configuration.ColorScheme.Blue. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Charcoal" xml:space="preserve">
+    <value>Charcoal</value>
+    <comment>Configuration.ColorScheme.Charcoal. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Default" xml:space="preserve">
+    <value>Default (high contrast)</value>
+    <comment>Configuration.ColorScheme.Default. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Green" xml:space="preserve">
+    <value>Green</value>
+    <comment>Configuration.ColorScheme.Green. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Red" xml:space="preserve">
+    <value>Red</value>
+    <comment>Configuration.ColorScheme.Red. The English must match its [Description], or its name if it has none.</comment>
+  </data>
   <data name="Enum_DailyLimitScope_AllBooks" xml:space="preserve">
     <value>All books</value>
     <comment>Configuration.DailyLimitScope.AllBooks. The English must match its [Description], or its name if it has none.</comment>
@@ -1419,6 +1439,15 @@ Are you sure you want to remove the following {0}?
   </data>
   <data name="ImageDisplayDialog_SaveSoverImage" xml:space="preserve">
     <value>Save Cover Image</value>
+  </data>
+  <data name="Important_Color" xml:space="preserve">
+    <value>Color:</value>
+  </data>
+  <data name="Important_ColorTip" xml:space="preserve">
+    <value>Saving a new color replaces any colors you edited yourself.</value>
+  </data>
+  <data name="Important_SaveBeforeEditingColors" xml:space="preserve">
+    <value>Save the settings first to edit the new color theme.</value>
   </data>
   <data name="ImportantSettingsVM_DisabledWhenRunningAsAFlatpak" xml:space="preserve">
     <value>Disabled when running as a Flatpak (avoids login crash). Use external browser instead.</value>
@@ -2045,6 +2074,12 @@ Please move or delete the account settings file &apos;{0}&apos;
   <data name="MainWindow_ScanLibraryOfSomeAccounts" xml:space="preserve">
     <value>Scan Library of _Some Accounts</value>
   </data>
+  <data name="MainWindow_SearchByTitleAuthorNarrator" xml:space="preserve">
+    <value>Search by title, author, narrator, or filter</value>
+  </data>
+  <data name="MainWindow_SearchHelp" xml:space="preserve">
+    <value>Search help</value>
+  </data>
   <data name="MainWindow_SetBookDownloadedStatusManually" xml:space="preserve">
     <value>Set book &apos;Downloaded&apos; status manually...</value>
   </data>
@@ -2074,6 +2109,9 @@ Please move or delete the account settings file &apos;{0}&apos;
   </data>
   <data name="MainWindow_Settings4" xml:space="preserve">
     <value>_Settings...</value>
+  </data>
+  <data name="MainWindow_ShowOrHideTheQueue" xml:space="preserve">
+    <value>Show or hide the queue</value>
   </data>
   <data name="MainWindow_StartLibationWith1stFilterDefault" xml:space="preserve">
     <value>Start Libation with 1st filter Default</value>
@@ -2448,6 +2486,9 @@ Check &quot;Remember in Settings&quot; to save your choice in Download/Decrypt s
   </data>
   <data name="ProcessQueueControl_Message" xml:space="preserve">
     <value>Message</value>
+  </data>
+  <data name="ProcessQueueControl_NothingInTheQueue" xml:space="preserve">
+    <value>Nothing in the queue. Click a red stoplight to download that book.</value>
   </data>
   <data name="ProcessQueueControl_ProcessQueue" xml:space="preserve">
     <value>Process Queue</value>
@@ -2891,6 +2932,10 @@ Order</value>
     <value>File format to save clips and bookmarks</value>
     <comment>Configuration.ClipsBookmarksFileFormat [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_ColorTheme" xml:space="preserve">
+    <value>Libation's built-in color theme</value>
+    <comment>Configuration.ColorTheme [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_CombineNestedChapterTitles" xml:space="preserve">
     <value>Combine nested chapter titles</value>
     <comment>Configuration.CombineNestedChapterTitles [Description]. The English must match it.</comment>
@@ -3267,8 +3312,8 @@ liberate your books one at a time by clicking the stoplight.</value>
   <data name="ThemePickerDialog_Save" xml:space="preserve">
     <value>Save</value>
   </data>
-  <data name="ThemePickerDialog_SelectTheChardonnayThemeJsonFile" xml:space="preserve">
-    <value>Select the ChardonnayTheme.json file</value>
+  <data name="ThemePickerDialog_SelectAThemeFile" xml:space="preserve">
+    <value>Select a theme file</value>
   </data>
   <data name="ThemePickerDialog_ThemeEditor" xml:space="preserve">
     <value>Theme Editor</value>

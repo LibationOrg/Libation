@@ -10,21 +10,26 @@
 
 	<UserControl.Styles>
 		<Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
-			<Setter Property="Background" Value="{DynamicResource SystemChromeDisabledLowColor}" />
-			<Setter Property="BorderBrush" Value="{DynamicResource SystemChromeDisabledLowColor}" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderBrush" Value="Transparent" />
 		</Style>
 	</UserControl.Styles>
 
 	<Button
 		Name="button"
+		Classes="quiet"
 		HorizontalAlignment="Stretch"
 		VerticalAlignment="Stretch"
+		HorizontalContentAlignment="Stretch"
 		Padding="0"
 		IsEnabled="{Binding	IsButtonEnabled}" Click="Button_Click" >
 
-		<Grid RowDefinitions="*,8*,*">
+		<!-- to the left, so that the stoplights line up with and without a PDF beside them -->
+		<Grid RowDefinitions="*,8*,*" ColumnDefinitions="*,8*,*">
 			<Image
 				Grid.Row="1"
+				Grid.Column="1"
+				HorizontalAlignment="Left"
 				Stretch="Uniform"
 				RenderOptions.BitmapInterpolationMode="HighQuality"
 				Source="{Binding ButtonImage}" />

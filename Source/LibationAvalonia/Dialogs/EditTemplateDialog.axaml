@@ -99,7 +99,7 @@
 				<TextBlock
 					Grid.Row="2"
 					Margin="5"
-					Foreground="Firebrick"
+					Foreground="{DynamicResource WarningTextBrush}"
 					TextWrapping="Wrap"
 					Text="{Binding WarningText}"
 					IsVisible="{Binding WarningText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>

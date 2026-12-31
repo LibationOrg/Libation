@@ -16,7 +16,7 @@ namespace LibationAvalonia.Dialogs;
 public partial class ThemePickerDialog : DialogWindow
 {
 	public AvaloniaList<ThemeItemColor> ThemeColors { get; }
-	private ChardonnayTheme ExistingTheme { get; } = ChardonnayTheme.GetLiveTheme();
+	private ChardonnayTheme ExistingTheme { get; } = ChardonnayThemePersister.GetSavedTheme();
 	private ChardonnayTheme WorkingTheme { get; set; }
 
 	/// <summary>The number of <see cref="Controls.ColorPickerExt"/> flyouts which are currently open</summary>
@@ -53,7 +53,7 @@ public partial class ThemePickerDialog : DialogWindow
 		{
 			var openFileDialogOptions = new FilePickerOpenOptions
 			{
-				Title = Strings.ThemePickerDialog_SelectTheChardonnayThemeJsonFile,
+				Title = Strings.ThemePickerDialog_SelectAThemeFile,
 				AllowMultiple = false,
 				FileTypeFilter =
 				[
@@ -72,6 +72,7 @@ public partial class ThemePickerDialog : DialogWindow
 
 			using (var theme = new ChardonnayThemePersister(selectedFile))
 			{
+				ColorThemes.FillMissing(theme.Target, App.GetColorTheme(LibationFileManager.Configuration.Instance.ColorTheme));
 				ResetTheme(theme.Target);
 			}
 
@@ -90,7 +91,7 @@ public partial class ThemePickerDialog : DialogWindow
 			var options = new FilePickerSaveOptions
 			{
 				Title = Strings.ThemePickerDialog_WhereToExportLibrary,
-				SuggestedFileName = $"ChardonnayTheme",
+				SuggestedFileName = "ChardonnayTheme",
 				DefaultExtension = "json",
 				ShowOverwritePrompt = true,
 				FileTypeChoices =
@@ -131,10 +132,7 @@ public partial class ThemePickerDialog : DialogWindow
 		=> ResetTheme(ExistingTheme);
 
 	public void LoadDefaultColors()
-	{
-		if (App.DefaultThemeColors is ChardonnayTheme defaults)
-			ResetTheme(defaults);
-	}
+		=> ResetTheme(App.GetColorTheme(LibationFileManager.Configuration.Instance.ColorTheme));
 
 	public new async Task SaveAndCloseAsync()
 	{

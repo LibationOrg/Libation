@@ -2,7 +2,7 @@
 
 Libation's search box takes a Lucene query. Simple searches need none of this - type a few words and press enter - but the full syntax is there when you want it.
 
-The examples below use Libation's own fields. Click the [?] button beside the search box for the complete list, along with the synonyms for each: `author` and `authors` both work, as do `length`, `minutes` and `lengthinminutes`.
+The examples below use Libation's own fields. Click the [?] button at the search box for the complete list, along with the synonyms for each: `author` and `authors` both work, as do `length`, `minutes` and `lengthinminutes`.
 
 ## Keyword matching
 

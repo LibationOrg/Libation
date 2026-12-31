@@ -77,6 +77,8 @@ public class App : Application
 				return;
 			}
 
+			ApplyDefaultTheme();
+
 			// Another instance already owns this folder. No database work has been done in this process,
 			// so just tell the user and shut down instead of racing on shared files. See issue #1931.
 			if (IsAnotherInstanceRunning)
@@ -107,6 +109,13 @@ public class App : Application
 
 		base.OnFrameworkInitializationCompleted();
 	}
+
+	/// <summary>
+	/// Setup and error dialogs can open before the saved theme is read. Kept out of the caller for the same
+	/// reason as <see cref="TranslateSharedText"/>: the color themes are new in LibationFileManager.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void ApplyDefaultTheme() => GetColorTheme(Configuration.ColorScheme.Default).ApplyTheme(ThemeVariant.Default);
 
 	/// <summary>
 	/// The text Libation shares with Classic and the CLI is English unless an app asks for translations. Kept out of
@@ -223,6 +232,7 @@ public class App : Application
 	private static void ShowMainWindow(IClassicDesktopStyleApplicationLifetime desktop)
 	{
 		Configuration.Instance.PropertyChanged += ThemeVariant_PropertyChanged;
+		Configuration.Instance.PropertyChanged += ColorTheme_PropertyChanged;
 		Current.ActualThemeVariantChanged += OnActualThemeVariantChanged;
 		OnActualThemeVariantChanged(Current, EventArgs.Empty);
 
@@ -238,14 +248,37 @@ public class App : Application
 	private static void ThemeVariant_PropertyChanged(object sender, PropertyChangedEventArgsEx e)
 		=> OpenAndApplyTheme(e.NewValue as Configuration.Theme? ?? Configuration.Theme.System);
 
+	[PropertyChangeFilter(nameof(Configuration.ColorTheme))]
+	private static void ColorTheme_PropertyChanged(object sender, PropertyChangedEventArgsEx e)
+	{
+		if (e.NewValue is not Configuration.ColorScheme colorTheme)
+			return;
+
+		using ChardonnayThemePersister? themePersister = ChardonnayThemePersister.Create();
+		if (themePersister is null)
+			return;
+
+		ColorThemes.Copy(GetColorTheme(colorTheme), themePersister.Target);
+		themePersister.Target.Save();
+		themePersister.Target.ApplyTheme(Configuration.Instance.ThemeVariant);
+	}
+
+	/// <summary>The colors of a built-in theme. The default ones come from Fluent and App.axaml, as they did before there was a choice.</summary>
+	public static ChardonnayTheme GetColorTheme(Configuration.ColorScheme colorTheme)
+		=> ColorThemes.Create(colorTheme) ?? ColorThemes.CreateDefault(DefaultThemeColors ?? ChardonnayTheme.GetLiveTheme());
+
+	/// <summary>Show a color theme without saving it. <see cref="ApplySavedTheme"/> undoes it.</summary>
+	public static void PreviewColorTheme(Configuration.ColorScheme colorTheme)
+		=> GetColorTheme(colorTheme).ApplyTheme(Configuration.Instance.ThemeVariant);
+
+	public static void ApplySavedTheme()
+		=> OpenAndApplyTheme(Configuration.Instance.ThemeVariant);
+
 	private static void OnActualThemeVariantChanged(object? sender, EventArgs e)
 		=> OpenAndApplyTheme(Configuration.Instance.ThemeVariant);
 
 	private static void OpenAndApplyTheme(Configuration.Theme themeVariant)
-	{
-		using ChardonnayThemePersister? themePersister = ChardonnayThemePersister.Create();
-		themePersister?.Target.ApplyTheme(themeVariant);
-	}
+		=> ChardonnayThemePersister.GetSavedTheme().ApplyTheme(themeVariant);
 
 	private static async void MainWindow_Loaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{

@@ -25,6 +25,8 @@
 	<ItemGroup>
 		<AvaloniaResource Include="Assets\**" />
 		<None Remove=".gitignore" />
+		<!-- the font license asks for a copy that users can easily read -->
+		<Content Include="Assets\Fonts\OFL-*.txt" Link="FontLicenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
 		<None Remove="Assets\img-coverart-prod-unavailable_300x300.jpg" />
 		<None Remove="Assets\img-coverart-prod-unavailable_500x500.jpg" />
 		<None Remove="Assets\img-coverart-prod-unavailable_80x80.jpg" />

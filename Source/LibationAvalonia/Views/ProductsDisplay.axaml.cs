@@ -211,9 +211,9 @@ public partial class ProductsDisplay : UserControl
 
 	private void setFontScale(double scaleFactor)
 	{
-		const double TextBlockFontSize = 11;
-		const double H1FontSize = 14;
-		const double H2FontSize = 12;
+		const double TextBlockFontSize = 13;
+		const double H1FontSize = 16.5;
+		const double H2FontSize = 13;
 
 		fontSizeSetter.Value = TextBlockFontSize * scaleFactor;
 		fontSizeH1Setter.Value = H1FontSize * scaleFactor;
@@ -229,9 +229,9 @@ public partial class ProductsDisplay : UserControl
 
 	private void setGridScale(double scaleFactor)
 	{
-		const float BaseRowHeight = 80;
-		const float BaseLiberateWidth = 75;
-		const float BaseCoverWidth = 80;
+		const float BaseRowHeight = 88;
+		const float BaseLiberateWidth = 92;
+		const float BaseCoverWidth = 88;
 
 		foreach (var column in productsGrid.Columns)
 		{
@@ -583,7 +583,7 @@ public partial class ProductsDisplay : UserControl
 				Tag = column,
 			});
 
-			column.IsVisible = Configuration.Instance.GetColumnVisibility(itemName);
+			column.IsVisible = ChardonnayColumns.IsVisible(Configuration.Instance, itemName);
 		}
 
 		//We must set DisplayIndex properties in ascending order
@@ -626,15 +626,14 @@ public partial class ProductsDisplay : UserControl
 	{
 		if (sender is not ContextMenu contextMenu)
 			return;
-		var config = Configuration.Instance;
-		var dictionary = config.GridColumnsVisibilities;
+		var visibilities = new Dictionary<string, bool>();
 
 		foreach (var mi in contextMenu.Items.OfType<MenuItem>())
 		{
 			if (mi.Tag is DataGridColumn column && mi.Header is CheckBox cbox)
 			{
 				column.IsVisible = cbox.IsChecked == true;
-				dictionary[column.SortMemberPath] = cbox.IsChecked == true;
+				visibilities[column.SortMemberPath] = cbox.IsChecked == true;
 			}
 		}
 
@@ -644,7 +643,7 @@ public partial class ProductsDisplay : UserControl
 		else
 			productsGrid.ContextMenu = null;
 
-		config.GridColumnsVisibilities = dictionary;
+		ChardonnayColumns.Save(Configuration.Instance, visibilities);
 	}
 
 	private void ProductsGrid_ColumnDisplayIndexChanged(object? sender, DataGridColumnEventArgs e)

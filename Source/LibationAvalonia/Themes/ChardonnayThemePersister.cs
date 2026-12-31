@@ -1,4 +1,5 @@
 ﻿using Avalonia.Media;
+using Avalonia.Styling;
 using Dinah.Core.IO;
 using FileManager;
 using LibationFileManager;
@@ -25,7 +26,7 @@ public class ChardonnayThemePersister : JsonFilePersister<ChardonnayTheme>
 		{
 			return System.IO.File.Exists(jsonPath)
 				? new ChardonnayThemePersister(jsonPath)
-				: new ChardonnayThemePersister(ChardonnayTheme.GetLiveTheme(), jsonPath);
+				: new ChardonnayThemePersister(App.GetColorTheme(Configuration.Instance.ColorTheme), jsonPath);
 		}
 		catch (Exception ex)
 		{
@@ -33,7 +34,7 @@ public class ChardonnayThemePersister : JsonFilePersister<ChardonnayTheme>
 			{
 				Serilog.Log.Logger.Error(ex, $"Failed to open {jsonPath}. Overwriting with empty file.");
 				FileUtility.SaferDelete(jsonPath);
-				return new ChardonnayThemePersister(ChardonnayTheme.GetLiveTheme(), jsonPath);
+				return new ChardonnayThemePersister(App.GetColorTheme(Configuration.Instance.ColorTheme), jsonPath);
 			}
 			catch (Exception ex2)
 			{
@@ -41,6 +42,22 @@ public class ChardonnayThemePersister : JsonFilePersister<ChardonnayTheme>
 				return null;
 			}
 		}
+	}
+
+	/// <summary>The saved colors of both variants, with a color for every item, and without items that no longer exist.</summary>
+	public static ChardonnayTheme GetSavedTheme()
+	{
+		var theme = App.GetColorTheme(Configuration.Instance.ColorTheme);
+		using var persister = Create();
+		if (persister is null)
+			return theme;
+
+		var saved = (ChardonnayTheme)persister.Target.Clone();
+		ColorThemes.FillMissing(saved, theme);
+		foreach (var variant in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+			foreach (var name in theme.GetThemeColors(variant).Keys)
+				theme.SetColor(variant, name, saved.GetColor(variant, name));
+		return theme;
 	}
 
 	/// <summary> Store colors as #ARGB values so that the json file is easier to manually edit </summary>

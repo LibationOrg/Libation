@@ -18,10 +18,19 @@
 				<Setter Property="Foreground" Value="{DynamicResource TextControlForeground}" />
 			</ControlTheme>
 			<ControlTheme x:Key="{x:Type DataGridColumnHeader}" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
-				<Setter Property="Padding" Value="6,0,0,0" />
+				<Setter Property="Padding" Value="8,0,0,0" />
 			</ControlTheme>
 			<x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+			<x:Double x:Key="DataGridRowSelectedBackgroundOpacity">1</x:Double>
+			<x:Double x:Key="DataGridRowSelectedHoveredBackgroundOpacity">1</x:Double>
+			<x:Double x:Key="DataGridRowSelectedUnfocusedBackgroundOpacity">1</x:Double>
+			<x:Double x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundOpacity">1</x:Double>
+			<FontFamily x:Key="ContentControlThemeFontFamily">avares://Libation/Assets/Fonts#Hanken Grotesk, $Default</FontFamily>
+			<FontFamily x:Key="BookFontFamily">avares://Libation/Assets/Fonts#Literata, Georgia, $Default</FontFamily>
+			<CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+			<CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
 
+			<!-- The default colors. Themes can only color the keys listed here. The accent is replaced by the system's, see ColorThemes.CreateDefault -->
 			<ResourceDictionary.ThemeDictionaries>
 				<ResourceDictionary x:Key="Light">
 					<SolidColorBrush x:Key="SeriesEntryGridBackgroundBrush" Opacity="0.3" Color="#abffab" />
@@ -31,7 +40,18 @@
 					<SolidColorBrush x:Key="HyperlinkNew" Color="Blue" />
 					<SolidColorBrush x:Key="HyperlinkVisited" Color="Purple" />
 					<SolidColorBrush x:Key="CancelRed" Color="FireBrick" />
+					<SolidColorBrush x:Key="WarningTextBrush" Color="DarkRed" />
 					<SolidColorBrush x:Key="IconFill" Color="#231F20" />
+					<SolidColorBrush x:Key="AccentFillBrush" Color="#0078D7" />
+					<SolidColorBrush x:Key="AccentFillHoverBrush" Color="#0078D7" />
+					<SolidColorBrush x:Key="OnAccentFillBrush" Color="#FFFFFF" />
+					<SolidColorBrush x:Key="RowRuleBrush" Color="#33000000" />
+					<SolidColorBrush x:Key="ProgressFillBrush" Color="#0078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="QueuePaneBrush" Color="#EDEDED" />
 				</ResourceDictionary>
 				<ResourceDictionary x:Key="Dark">
 					<SolidColorBrush x:Key="SeriesEntryGridBackgroundBrush" Opacity="0.3" Color="#bed2fa" />
@@ -41,7 +61,18 @@
 					<SolidColorBrush x:Key="HyperlinkNew" Color="CornflowerBlue" />
 					<SolidColorBrush x:Key="HyperlinkVisited" Color="Orchid" />
 					<SolidColorBrush x:Key="CancelRed" Color="#802727" />
+					<SolidColorBrush x:Key="WarningTextBrush" Color="#FF8A80" />
 					<SolidColorBrush x:Key="IconFill" Color="#DCE0DF" />
+					<SolidColorBrush x:Key="AccentFillBrush" Color="#0078D7" />
+					<SolidColorBrush x:Key="AccentFillHoverBrush" Color="#0078D7" />
+					<SolidColorBrush x:Key="OnAccentFillBrush" Color="#FFFFFF" />
+					<SolidColorBrush x:Key="RowRuleBrush" Color="#33FFFFFF" />
+					<SolidColorBrush x:Key="ProgressFillBrush" Color="#0078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="#990078D7" />
+					<SolidColorBrush x:Key="QueuePaneBrush" Color="#111111" />
 				</ResourceDictionary>
 			</ResourceDictionary.ThemeDictionaries>
 		</ResourceDictionary>		
@@ -74,10 +105,74 @@
 			<Style Selector="^">
 				<Setter Property="Foreground" Value="{DynamicResource SystemChromeAltLowColor}" />
 			</Style>
+			<Style Selector="^:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+				<Setter Property="BorderBrush" Value="{DynamicResource AccentFillBrush}" />
+				<Setter Property="BorderThickness" Value="2" />
+			</Style>
 		</Style>
 		<Style Selector="Button.SaveButton">
 			<Setter Property="Padding" Value="30,6" />
 		</Style>
+		<!-- at most one accent button per area -->
+		<Style Selector="Button.primary, Button.SaveButton">
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+				<Setter Property="Background" Value="{DynamicResource AccentFillBrush}" />
+				<Setter Property="Foreground" Value="{DynamicResource OnAccentFillBrush}" />
+			</Style>
+			<Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+				<Setter Property="Background" Value="{DynamicResource AccentFillHoverBrush}" />
+				<Setter Property="Foreground" Value="{DynamicResource OnAccentFillBrush}" />
+			</Style>
+			<Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+				<Setter Property="Background" Value="{DynamicResource SystemChromeDisabledHighColor}" />
+				<Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
+			</Style>
+		</Style>
+		<Style Selector="Button.quiet">
+			<Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+				<Setter Property="Background" Value="Transparent" />
+			</Style>
+			<Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+				<Setter Property="Background" Value="{DynamicResource SystemListMediumColor}" />
+			</Style>
+		</Style>
+
+		<!-- not the accent itself, so that the percentage printed on it stays readable -->
+		<Style Selector="ProgressBar">
+			<Setter Property="Foreground" Value="{DynamicResource ProgressFillBrush}" />
+		</Style>
+
+		<!-- Tabs: an accent rule under the selected one -->
+		<Style Selector="TabItem">
+			<Setter Property="FontSize" Value="14" />
+			<Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
+			<Style Selector="^:selected /template/ Border#PART_SelectedPipe">
+				<Setter Property="Background" Value="{DynamicResource AccentFillBrush}" />
+			</Style>
+		</Style>
+		<Style Selector="TabItem > TextBlock">
+			<Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
+		</Style>
+		<Style Selector="TabItem:selected > TextBlock">
+			<Setter Property="Foreground" Value="{DynamicResource SystemBaseHighColor}" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+		</Style>
+
+		<!-- Grids: rows separated by one faint rule. A few dialogs with editable cells ask for boxes -->
+		<Style Selector="DataGrid">
+			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="GridLinesVisibility" Value="Horizontal" />
+			<Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource RowRuleBrush}" />
+		</Style>
+		<Style Selector="DataGridColumnHeader">
+			<Setter Property="FontSize" Value="12.5" />
+			<Setter Property="MinHeight" Value="38" />
+			<Setter Property="Background" Value="{DynamicResource SystemRegionColor}" />
+			<Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
+			<Setter Property="SeparatorBrush" Value="Transparent" />
+		</Style>
+
 		<Style Selector="ScrollBar">
 			<!-- It's called AutoHide, but this is really the mouseover shrink/expand. -->
             <Setter Property="AllowAutoHide" Value="false"/>
@@ -85,6 +180,7 @@
 
 		<Style Selector="dialogs|DialogWindow">
 			<Setter Property="WindowDecorations" Value="Full"/>
+			<Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}"/>
 			<Setter Property="Icon" Value="/Assets/libation.ico"/>
 			<Setter Property="Template">
 				<ControlTemplate>
