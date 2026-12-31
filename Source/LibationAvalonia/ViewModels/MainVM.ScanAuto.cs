@@ -22,7 +22,7 @@ partial class MainVM
 			isAutoScanEnabled: () => Configuration.Instance.AutoScan,
 			pauseTimer: () => autoScanTimer.Stop(),
 			resumeTimer: () => autoScanTimer.PerformNow(),
-			notifyAuthRequired: notifyAutoScanAuthRequiredAsync);
+			notifyPaused: notifyAutoScanPausedAsync);
 
 		autoScanTimer.Elapsed += async (_, __) => await autoScanRunner.RunAsync();
 
@@ -34,15 +34,8 @@ partial class MainVM
 		Configuration.Instance.PropertyChanged += startAutoScan;
 	}
 
-	private async Task notifyAutoScanAuthRequiredAsync(AuthenticationRequiredException ex)
-	{
-		await MessageBox.Show(
-			MainWindow,
-			AutoScanAuthPrompt.FormatBody(ex),
-			AutoScanAuthPrompt.Caption,
-			MessageBoxButtons.OK,
-			MessageBoxIcon.Warning);
-	}
+	private async Task notifyAutoScanPausedAsync(string body, string caption)
+		=> await MessageBox.Show(MainWindow, body, caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 	private List<(string AccountId, string LocaleName)>? preSaveDefaultAccounts;
 	private List<(string AccountId, string LocaleName)> getDefaultAccounts()

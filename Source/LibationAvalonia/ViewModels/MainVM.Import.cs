@@ -235,6 +235,15 @@ public partial class MainVM
 					MessageBoxButtons.OK,
 					MessageBoxIcon.Warning);
 			}
+			else if (AuthenticationExceptionHelper.FindAccountsFileError(ex) is { } fileException)
+			{
+				await MessageBox.Show(
+					MainWindow,
+					fileException.Message,
+					AccountsFileException.Caption,
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Warning);
+			}
 			else if (WebView2LoginErrorMessage.TryFindInTree(ex, out var webViewEx) && webViewEx is not null)
 			{
 				await MessageBox.ShowAdminAlert(
