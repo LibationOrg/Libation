@@ -172,6 +172,7 @@ public static class ColorThemes
 		set("HyperlinkNew", s.Accent);
 		set("HyperlinkVisited", s.Muted);
 		set("CancelRed", s.Error);
+		set("WarningTextBrush", s.Error);
 		set("SeriesEntryGridBackgroundBrush", s.Selected, 0x66);
 		set("ProcessQueueBookFailedBrush", s.ErrorGround);
 		set("ProcessQueueBookCompletedBrush", s.Hover);

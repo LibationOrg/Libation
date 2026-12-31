@@ -81,6 +81,13 @@ public class ColorThemesTests
 	}
 
 	[TestMethod]
+	public void Warnings_are_readable_in_the_default_theme()
+	{
+		Assert.IsGreaterThanOrEqualTo(4.5, Contrast(DeclaredBrushes(ThemeVariant.Light)["WarningTextBrush"], Colors.White));
+		Assert.IsGreaterThanOrEqualTo(4.5, Contrast(DeclaredBrushes(ThemeVariant.Dark)["WarningTextBrush"], Colors.Black));
+	}
+
+	[TestMethod]
 	public void Each_color_scheme_looks_different()
 		=> Assert.AreEqual(ColorSchemes.Count(), ColorSchemes.Select(c => ColorThemes.Create((Configuration.ColorScheme)c[0])!.GetColor(ThemeVariant.Dark, "Accent")).Distinct().Count());
 
@@ -98,6 +105,7 @@ public class ColorThemesTests
 			readable("BaseHigh", "RegionColor");
 			readable("BaseMedium", "RegionColor");
 			readable("HyperlinkNew", "RegionColor");
+			readable("WarningTextBrush", "RegionColor");
 			readable("OnAccentFillBrush", "AccentFillBrush");
 			readable("BaseHigh", "DataGridRowSelectedBackgroundBrush");
 			Assert.IsGreaterThanOrEqualTo(1.15, Contrast(color("RowRuleBrush"), color("RegionColor")), $"{variant} row rule");

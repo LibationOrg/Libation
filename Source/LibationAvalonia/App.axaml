@@ -40,6 +40,7 @@
 					<SolidColorBrush x:Key="HyperlinkNew" Color="Blue" />
 					<SolidColorBrush x:Key="HyperlinkVisited" Color="Purple" />
 					<SolidColorBrush x:Key="CancelRed" Color="FireBrick" />
+					<SolidColorBrush x:Key="WarningTextBrush" Color="DarkRed" />
 					<SolidColorBrush x:Key="IconFill" Color="#231F20" />
 					<SolidColorBrush x:Key="AccentFillBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="AccentFillHoverBrush" Color="#0078D7" />
@@ -60,6 +61,7 @@
 					<SolidColorBrush x:Key="HyperlinkNew" Color="CornflowerBlue" />
 					<SolidColorBrush x:Key="HyperlinkVisited" Color="Orchid" />
 					<SolidColorBrush x:Key="CancelRed" Color="#802727" />
+					<SolidColorBrush x:Key="WarningTextBrush" Color="#FF8A80" />
 					<SolidColorBrush x:Key="IconFill" Color="#DCE0DF" />
 					<SolidColorBrush x:Key="AccentFillBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="AccentFillHoverBrush" Color="#0078D7" />

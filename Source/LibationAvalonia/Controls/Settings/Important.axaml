@@ -123,13 +123,13 @@
 				</CheckBox>
 				<TextBlock
 					Margin="24,4,0,0"
-					Foreground="DarkRed"
+					Foreground="{DynamicResource WarningTextBrush}"
 					IsVisible="{Binding PlaintextWarningVisible}"
 					Text="{Binding PlaintextWarningText}"
 					TextWrapping="Wrap" />
 				<TextBlock
 					Margin="24,4,0,0"
-					Foreground="DarkRed"
+					Foreground="{DynamicResource WarningTextBrush}"
 					IsVisible="{Binding OsStoreUnavailableVisible}"
 					Text="{Binding OsStoreUnavailableMessage}"
 					TextWrapping="Wrap" />
