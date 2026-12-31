@@ -1602,14 +1602,6 @@ Möchtest du neue Einstellungen in diesem Ordner anlegen?
     <value>Beim nächsten Mal erneut herunterladen: auf „Download ausstehend“ setzen
 Nicht herunterladen: auf „Heruntergeladen“ setzen</value>
   </data>
-  <data name="LiberateStatusButton_Pdf" xml:space="preserve">
-    <value>PDF</value>
-    <comment>Short label beside the glass: the title has a PDF. Little room.</comment>
-  </data>
-  <data name="LiberateStatusButton_Plus" xml:space="preserve">
-    <value>Plus</value>
-    <comment>Short label beside the glass: the title came with Audible Plus. Little room.</comment>
-  </data>
   <data name="LibraryStatsText_AllBooksBackedUp" xml:space="preserve">
     <value>Alles gesichert: {0}</value>
     <comment>{0} = count of books, e.g. "12 books"</comment>
@@ -2487,7 +2479,7 @@ Wähle „Diese Auswahl in den Einstellungen merken“, um deine Auswahl in den 
     <value>Meldung</value>
   </data>
   <data name="ProcessQueueControl_NothingInTheQueue" xml:space="preserve">
-    <value>Die Warteschlange ist leer. Klicke auf ein leeres Glas, um das Buch herunterzuladen.</value>
+    <value>Die Warteschlange ist leer. Klicke auf eine rote Ampel, um das Buch herunterzuladen.</value>
   </data>
   <data name="ProcessQueueControl_ProcessQueue" xml:space="preserve">
     <value>Warteschlange</value>
@@ -3265,7 +3257,7 @@ Importiere danach zuerst deine Bibliothek.
 Gehe dazu auf Import &gt; Bibliothek scannen 
  
 Lade deine gesamte Bibliothek über das Menü „Befreien“ herunter oder 
-befreie deine Bücher einzeln, indem du auf das Weinglas klickst.</value>
+befreie deine Bücher einzeln, indem du auf die Ampel klickst.</value>
   </data>
   <data name="SetupDialog_WelcomeToLibation" xml:space="preserve">
     <value>Willkommen bei Libation</value>

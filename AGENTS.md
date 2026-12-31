@@ -53,7 +53,7 @@ plus a headless CLI (`LibationCli`) that shares the same config and SQLite libra
 - **Manual UI testing:** `dotnet run Scripts/seed-demo-library.cs` fills the library with fake books
   covering every Liberate-column icon and prints the expected result for each row
   (`-- --clean` removes them). Read `docs/development/testing.md` before seeding library state by
-  hand: the yellow lamp (half-full glass in Chardonnay) is an `.aaxc` file on disk rather than a stored status, `AudioExists` is a
+  hand: the yellow lamp is an `.aaxc` file on disk rather than a stored status, `AudioExists` is a
   database check so green/error need no files, and a podcast's series is keyed off the parent
   book's own ASIN or the grid silently drops the parent row.
 - **GNOME Keyring / OS secret store:** Libation's default `TokenStorageMethod` is `Encrypted`,

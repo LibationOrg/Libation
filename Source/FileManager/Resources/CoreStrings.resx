@@ -508,7 +508,7 @@ scan) for a matching audio file to be found.</value>
   <data name="Help_LocateAudiobooksDialog" xml:space="preserve">
     <value>Libation will search all .m4b and .mp3 files in a folder, looking for audio files belonging to library books in Libation's database.
 
-If an audiobook file is found that matches one of Libation's library books, Libation will mark that book as "Liberated".
+If an audiobook file is found that matches one of Libation's library books, Libation will mark that book as "Liberated" (green stoplight).
 
 For an audio file to be identified, Libation must have that library book in its database. If you're on a fresh installation of Libation, be sure to add and scan all of your Audible accounts before running this action.
 

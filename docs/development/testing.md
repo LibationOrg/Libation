@@ -60,7 +60,7 @@ Forgetting the `--` is the usual reason a flag appears to be ignored.
 
 Fills a Libation library with fake books covering every icon the grid's **Liberate** column can draw, so a change to those icons can be checked at a glance instead of by hunting for a real book in the right state.
 
-It seeds every state of the stoplight in Classic and the wine glass in Chardonnay - each download status, each PDF state, purchased and Audible Plus - plus both error icons, a podcast series with episodes, books missing from the last scan, and books in the trash. On success it prints a row-by-row list of what each seeded row should look like, so sort the grid by **Title** and read down.
+It seeds the full stoplight matrix - each lamp color, each PDF state, purchased and Audible Plus - plus both error icons, a podcast series with episodes, books missing from the last scan, and books in the trash. On success it prints a row-by-row list of what each seeded row should look like, so sort the grid by **Title** and read down.
 
 Run Libation once first so the database exists, and close it before seeding:
 
@@ -83,7 +83,7 @@ dotnet run Scripts/seed-demo-library.cs -- "C:\Users\you\AppData\Local\Libation"
 Both commands are safe to re-run. Seeding skips books that are already present, and only ever touches its own rows, which are prefixed `DEMO`.
 
 ::: warning
-The seeded books are not real, so do not click their stoplights or glasses - that queues a download which cannot succeed. Expanding a seeded series row is fine.
+The seeded books are not real, so do not click their stoplights - that queues a download which cannot succeed. Expanding a seeded series row is fine.
 :::
 
 #### The search index
@@ -122,7 +122,7 @@ Restoring a book from the trash puts it straight back in the grid and drops the 
 
 Two of the Liberate icons are not stored in the database at all, which is worth knowing before you try to add a state to the script or reproduce one by hand:
 
-- **The yellow lamp (half-full glass) is a file on disk.** `Liberated_Status` reports `PartialDownload` when an `.aaxc` matching the book's ASIN is sitting in the `InProgress` folder. The status cannot be written directly either: `UserDefinedItem`'s `BookStatus` setter rewrites `PartialDownload` to `NotLiberated` on the way in. The script writes placeholder `.aaxc` files for its yellow rows.
+- **The yellow lamp is a file on disk.** `Liberated_Status` reports `PartialDownload` when an `.aaxc` matching the book's ASIN is sitting in the `InProgress` folder. The status cannot be written directly either: `UserDefinedItem`'s `BookStatus` setter rewrites `PartialDownload` to `NotLiberated` on the way in. The script writes placeholder `.aaxc` files for its yellow rows.
 - **Green and Error are database-only.** `AudioExists` is defined as `BookStatus is Liberated or Error`, so neither needs an audio file to exist. Creating one changes nothing.
 
 One more trap, in the grid rather than the database: a podcast's series is identified by the **parent book's own ASIN**, not by an arbitrary series id, and `SeriesEntry.GetAllSeriesEntriesAsync` discards any series whose children it cannot match. Point the episodes at a different series id and the parent row disappears from the grid with no error.

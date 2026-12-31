@@ -173,12 +173,7 @@ if (trashed.Count > 0)
 }
 
 Console.WriteLine();
-Console.WriteLine("The list describes Classic. Chardonnay draws a wine glass instead of the lamp:");
-Console.WriteLine("  - green = full glass, yellow = half-full glass, red = empty glass, error = red glass with an exclamation mark");
-Console.WriteLine("  - PLUS badge = the word Plus, PDF = the word PDF, in the accent color once it is downloaded");
-Console.WriteLine("  - series expander = an arrow");
-Console.WriteLine();
-Console.WriteLine("Do not click the stoplights or glasses: these books are not real and cannot be downloaded.");
+Console.WriteLine("Do not click the stoplights: these books are not real and cannot be downloaded.");
 return 0;
 
 static List<DemoBook> BuildDemoBooks()

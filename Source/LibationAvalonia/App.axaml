@@ -44,7 +44,6 @@
 					<SolidColorBrush x:Key="AccentFillBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="AccentFillHoverBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="OnAccentFillBrush" Color="#FFFFFF" />
-					<SolidColorBrush x:Key="GlassOutlineBrush" Color="#99000000" />
 					<SolidColorBrush x:Key="RowRuleBrush" Color="#33000000" />
 					<SolidColorBrush x:Key="ProgressFillBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#990078D7" />
@@ -65,7 +64,6 @@
 					<SolidColorBrush x:Key="AccentFillBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="AccentFillHoverBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="OnAccentFillBrush" Color="#FFFFFF" />
-					<SolidColorBrush x:Key="GlassOutlineBrush" Color="#99FFFFFF" />
 					<SolidColorBrush x:Key="RowRuleBrush" Color="#33FFFFFF" />
 					<SolidColorBrush x:Key="ProgressFillBrush" Color="#0078D7" />
 					<SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#990078D7" />

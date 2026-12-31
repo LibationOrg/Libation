@@ -73,6 +73,21 @@ public class LiberateIconTests
 	}
 
 	[TestMethod]
+	[DataRow(false)]
+	[DataRow(true)]
+	public void unlit_lamps_are_painted(bool isDark)
+	{
+		//A hole would take the color of a selected row, which can look like a lit lamp.
+		using var bitmap = SKBitmap.Decode(StatusImageGenerator.GetPng(Book(PdfOverlay.None, isPlus: false, isDark)));
+		var palette = LiberateIconPalette.For(isDark);
+		SKColor lampAt(float top) => bitmap.GetPixel(bitmap.Width / 2, (int)((top + LiberateIconGeometry.LampHeight / 2) * StatusImageGenerator.RenderScale));
+
+		Assert.AreEqual(palette.UnlitLamp, lampAt(LiberateIconGeometry.RedLampTop));
+		Assert.AreEqual(palette.UnlitLamp, lampAt(LiberateIconGeometry.YellowLampTop));
+		Assert.AreEqual(palette.Green, lampAt(LiberateIconGeometry.GreenLampTop));
+	}
+
+	[TestMethod]
 	public void series_and_error_icons_do_not_vary_by_lamp_pdf_or_plus()
 	{
 		//Otherwise every lamp/PDF/Plus combination would get its own cache entry for the same image.

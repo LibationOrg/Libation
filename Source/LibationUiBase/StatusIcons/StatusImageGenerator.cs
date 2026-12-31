@@ -5,7 +5,8 @@ using System.Collections.Generic;
 namespace LibationUiBase.StatusIcons;
 
 /// <summary>
-/// Rasterizes Classic's Liberate column icons from <see cref="LiberateIconGeometry"/>. Renderings are cached; there are only a couple dozen of them.
+/// Rasterizes the Liberate column's icons from <see cref="LiberateIconGeometry"/> so that every UI
+/// displays the same image. Renderings are cached; there are only a couple dozen of them.
 /// </summary>
 public static class StatusImageGenerator
 {
@@ -90,23 +91,7 @@ public static class StatusImageGenerator
 
 	private static (List<(SKPath Path, SKColor Color)>, SKSize) ComposeStoplight(LiberateIconDescriptor descriptor, LiberateIconPalette palette, List<(SKPath, SKColor)> layers)
 	{
-		var body = ParsePath(LiberateIconGeometry.StoplightBody);
-		var bodyBounds = body.TightBounds;
-		var bodyScale = LiberateIconGeometry.StoplightHeight / bodyBounds.Height;
-		var stoplightWidth = bodyBounds.Width * bodyScale;
-		body.Transform(ScaleThenTranslate(bodyScale, -bodyBounds.Left * bodyScale, -bodyBounds.Top * bodyScale));
-
-		var lampTop = descriptor.Lamp switch
-		{
-			StoplightLamp.Red => LiberateIconGeometry.RedLampTop,
-			StoplightLamp.Yellow => LiberateIconGeometry.YellowLampTop,
-			_ => LiberateIconGeometry.GreenLampTop
-		};
-
-		//The lamp goes under the body, so it shows through the bezel cut out of it.
-		var lamp = new SKPath();
-		lamp.AddRect(SKRect.Create(LiberateIconGeometry.LampLeft, lampTop, LiberateIconGeometry.LampWidth, LiberateIconGeometry.LampHeight));
-
+		const float stoplightWidth = LiberateIconGeometry.StoplightWidth;
 
 		//Sitting flush with the top edge keeps the badge out of the stoplight's height, so a Plus
 		//title's stoplight is drawn at exactly the same size as a purchased one's.
@@ -118,41 +103,51 @@ public static class StatusImageGenerator
 		//than a purchased one once a PDF is present. What keeps that from looking muddy is the rim:
 		//a hole cut through everything underneath, so the row - not the stoplight or the PDF -
 		//shows through the gap around the circle.
-		if (descriptor.IsPlus)
+		void add(SKPath path, SKColor color)
 		{
-			using var rim = BadgeRim(badgeCenterX, badgeCenterY, badgeRadius);
-			body = Difference(body, rim);
-			lamp = Difference(lamp, rim);
+			if (descriptor.IsPlus)
+			{
+				using var rim = BadgeRim(badgeCenterX, badgeCenterY, badgeRadius);
+				path = Difference(path, rim);
+			}
+			layers.Add((path, color));
 		}
 
-		layers.Add((lamp, palette.Lamp(descriptor.Lamp)));
-		layers.Add((body, palette.IconFill));
+		const float edge = LiberateIconGeometry.StoplightEdge;
+		const float corner = LiberateIconGeometry.StoplightCorner;
+		var housing = SKRect.Create(0, 0, stoplightWidth, LiberateIconGeometry.StoplightHeight);
+		add(RoundRect(housing, corner), palette.HousingEdge);
+		add(RoundRect(SKRect.Inflate(housing, -edge, -edge), corner - edge), palette.Housing);
+
+		foreach (var (lamp, top) in new[]
+		{
+			(StoplightLamp.Red, LiberateIconGeometry.RedLampTop),
+			(StoplightLamp.Yellow, LiberateIconGeometry.YellowLampTop),
+			(StoplightLamp.Green, LiberateIconGeometry.GreenLampTop)
+		})
+		{
+			var bounds = SKRect.Create(LiberateIconGeometry.LampLeft, top, LiberateIconGeometry.LampWidth, LiberateIconGeometry.LampHeight);
+			add(RoundRect(bounds, LiberateIconGeometry.LampHeight / 2), lamp == descriptor.Lamp ? palette.Lamp(lamp) : palette.UnlitLamp);
+		}
 
 		var width = descriptor.IsPlus ? badgeCenterX + badgeRadius : stoplightWidth;
 
 		if (descriptor.Pdf is not PdfOverlay.None)
 		{
-			var pdf = ParsePath(LiberateIconGeometry.PdfDocument);
+			var pdf = ParsePath(LiberateIconGeometry.PdfPage);
 			if (descriptor.Pdf is PdfOverlay.NotDownloaded)
-				pdf = Union(pdf, ParsePath(LiberateIconGeometry.PdfDownArrow));
-
-			//Scale to a fixed width, then center vertically, so the document glyph is the same size
-			//and in the same place whether or not the download arrow hangs beneath it, and whether
-			//or not the book is a Plus title.
-			var pdfBounds = pdf.TightBounds;
-			var pdfScale = LiberateIconGeometry.PdfWidth / pdfBounds.Width;
-			var left = stoplightWidth + LiberateIconGeometry.PdfLeftMargin;
-			var top = (LiberateIconGeometry.StoplightHeight - pdfBounds.Height * pdfScale) / 2;
-			pdf.Transform(ScaleThenTranslate(pdfScale, left - pdfBounds.Left * pdfScale, top - pdfBounds.Top * pdfScale));
-
-			if (descriptor.IsPlus)
 			{
-				using var rim = BadgeRim(badgeCenterX, badgeCenterY, badgeRadius);
-				pdf = Difference(pdf, rim);
+				using var gap = ParsePath(LiberateIconGeometry.PdfArrowGap);
+				pdf = Union(Difference(pdf, gap), ParsePath(LiberateIconGeometry.PdfDownArrow));
 			}
+			pdf = Union(pdf, ParsePath(LiberateIconGeometry.PdfBand));
 
-			layers.Add((pdf, palette.IconFill));
-			width = MathF.Max(width, left + LiberateIconGeometry.PdfWidth);
+			//Centered vertically, with or without the download arrow beneath the page.
+			var pdfBounds = pdf.TightBounds;
+			var left = stoplightWidth + LiberateIconGeometry.PdfLeftMargin;
+			pdf.Transform(SKMatrix.CreateTranslation(left - pdfBounds.Left, (LiberateIconGeometry.StoplightHeight - pdfBounds.Height) / 2 - pdfBounds.Top));
+			add(pdf, palette.IconFill);
+			width = MathF.Max(width, left + pdfBounds.Width);
 		}
 
 		//Drawn last so the badge sits on top of everything it overlaps.
@@ -166,6 +161,13 @@ public static class StatusImageGenerator
 		}
 
 		return (layers, new SKSize(width, LiberateIconGeometry.StoplightHeight));
+	}
+
+	private static SKPath RoundRect(SKRect bounds, float corner)
+	{
+		var path = new SKPath();
+		path.AddRoundRect(bounds, corner, corner);
+		return path;
 	}
 
 	/// <summary>The hole cut around the Audible Plus badge, separating it from whatever it overlaps.</summary>
@@ -223,14 +225,4 @@ public static class StatusImageGenerator
 		path.Transform(SKMatrix.CreateTranslation(-bounds.Left, -bounds.Top));
 		return new SKSize(bounds.Width, bounds.Height);
 	}
-
-	private static SKMatrix ScaleThenTranslate(float scale, float translateX, float translateY)
-		=> new()
-		{
-			ScaleX = scale,
-			ScaleY = scale,
-			TransX = translateX,
-			TransY = translateY,
-			Persp2 = 1
-		};
 }

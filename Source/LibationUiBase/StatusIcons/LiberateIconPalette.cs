@@ -3,15 +3,25 @@ using SkiaSharp;
 namespace LibationUiBase.StatusIcons;
 
 /// <summary>
-/// The Liberate icon colors for one theme variant. These match Classic's own colors, so
-/// that the generated icons fit the surrounding window.
+/// The Liberate icon colors for one theme variant. These mirror the brushes both UIs' themes
+/// declare, so the generated icons match the surrounding chrome.
 /// </summary>
 internal readonly struct LiberateIconPalette
 {
+	public LiberateIconPalette() { }
+
 	public required SKColor IconFill { get; init; }
-	public required SKColor Red { get; init; }
-	public required SKColor Yellow { get; init; }
-	public required SKColor Green { get; init; }
+
+	/// <summary>The stoplight is dark in both variants, so that a lit lamp stands out. The edge separates it from a dark row.</summary>
+	public SKColor Housing { get; } = new(0x23, 0x1F, 0x20);
+	public required SKColor HousingEdge { get; init; }
+
+	/// <summary>A lamp that is off. It is painted, so that the color of a selected row does not look like a lit lamp.</summary>
+	public SKColor UnlitLamp { get; } = new(0x4A, 0x45, 0x44);
+	public SKColor Red { get; } = new(0xF2, 0x5C, 0x54);
+	public SKColor Yellow { get; } = new(0xFF, 0xD2, 0x3F);
+	public SKColor Green { get; } = new(0x4F, 0xE0, 0x6A);
+
 	public required SKColor Error { get; init; }
 
 	/// <summary>The Audible Plus badge's circle, and the plus drawn on top of it.</summary>
@@ -31,9 +41,7 @@ internal readonly struct LiberateIconPalette
 	private static readonly LiberateIconPalette Light = new()
 	{
 		IconFill = new SKColor(0x23, 0x1F, 0x20),
-		Red = new SKColor(0xF0, 0x60, 0x60),
-		Yellow = new SKColor(0xF0, 0xE1, 0x60),
-		Green = new SKColor(0x70, 0xFA, 0x70),
+		HousingEdge = new SKColor(0x23, 0x1F, 0x20),
 		//FireBrick
 		Error = new SKColor(0xB2, 0x22, 0x22),
 		PlusBadge = new SKColor(0xE8, 0x72, 0x0C),
@@ -43,12 +51,9 @@ internal readonly struct LiberateIconPalette
 	private static readonly LiberateIconPalette Dark = new()
 	{
 		IconFill = new SKColor(0xDC, 0xE0, 0xDF),
-		Red = new SKColor(0x7D, 0x1F, 0x1F),
-		Yellow = new SKColor(0x7D, 0x7D, 0x1F),
-		Green = new SKColor(0x1F, 0x7D, 0x1F),
+		HousingEdge = new SKColor(0xDC, 0xE0, 0xDF),
 		Error = new SKColor(0x80, 0x27, 0x27),
-		//Unlike the lamps, this is not muted for dark mode: the plus drawn on it is black, so the
-		//circle has to stay bright enough to read against.
+		//The plus drawn on it is black, so the circle has to stay bright enough to read against.
 		PlusBadge = new SKColor(0xF0, 0x91, 0x3C),
 		PlusBadgeGlyph = SKColors.Black
 	};

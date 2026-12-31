@@ -143,16 +143,7 @@ Success! We see how many new titles are imported:
 
 Automatically download some or all of your audible books. This shows you how much of your library is not yet downloaded and decrypted:
 
-In Libation Chardonnay, a wine glass shows a title's status:
-
-- Full glass: downloaded and decrypted
-- Half-full glass: downloaded but still encrypted with DRM
-- Empty glass: download pending
-- Glass with an exclamation mark: the last download failed
-- "PDF" beside the glass: the title has a PDF. It is in the accent color once the PDF is downloaded
-- "Plus" beside the glass: an Audible Plus title rather than one you purchased
-
-In Libation Classic, stoplights show the same thing:
+The stoplights will tell you a title's status:
 
 - Green: downloaded and decrypted
 - Yellow: downloaded but still encrypted with DRM
@@ -171,7 +162,7 @@ Audible may temporarily deny licenses if you download a lot of Audible Plus titl
 
 Select Liberate > Begin Book Backups
 
-You can also click on the glass or stop light to download only that title and its PDF
+You can also click on the stop light to download only that title and its PDF
 
 ![Liberate book step 2](images/LiberateBook2.png)
 

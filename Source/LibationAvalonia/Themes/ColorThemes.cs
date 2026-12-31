@@ -96,7 +96,6 @@ public static class ColorThemes
 		{
 			"AccentFillBrush" or "AccentFillHoverBrush" or "ProgressFillBrush" => accent,
 			"OnAccentFillBrush" => accent == default ? default : IsLight(accent) ? Colors.Black : Colors.White,
-			"GlassOutlineBrush" => own.GetValueOrDefault("BaseMedium"),
 			"RowRuleBrush" => own.GetValueOrDefault("BaseLow"),
 			"QueuePaneBrush" => Tint(own.GetValueOrDefault("RegionColor"), own.GetValueOrDefault("BaseHigh")),
 			//the opacity Fluent's grid gives the accent
@@ -167,7 +166,6 @@ public static class ColorThemes
 		set("AccentFillHoverBrush", s.AccentHover);
 		set("OnAccentFillBrush", s.OnAccent);
 		set("ProgressFillBrush", s.Progress);
-		set("GlassOutlineBrush", s.Muted);
 		set("RowRuleBrush", variant == ThemeVariant.Light ? s.Selected : s.Raised);
 		set("QueuePaneBrush", s.Shade);
 		set("IconFill", s.Text, 0xDD);
