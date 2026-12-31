@@ -223,6 +223,7 @@ public class App : Application
 	private static void ShowMainWindow(IClassicDesktopStyleApplicationLifetime desktop)
 	{
 		Configuration.Instance.PropertyChanged += ThemeVariant_PropertyChanged;
+		Configuration.Instance.PropertyChanged += ColorTheme_PropertyChanged;
 		Current.ActualThemeVariantChanged += OnActualThemeVariantChanged;
 		OnActualThemeVariantChanged(Current, EventArgs.Empty);
 
@@ -238,14 +239,37 @@ public class App : Application
 	private static void ThemeVariant_PropertyChanged(object sender, PropertyChangedEventArgsEx e)
 		=> OpenAndApplyTheme(e.NewValue as Configuration.Theme? ?? Configuration.Theme.System);
 
+	[PropertyChangeFilter(nameof(Configuration.ColorTheme))]
+	private static void ColorTheme_PropertyChanged(object sender, PropertyChangedEventArgsEx e)
+	{
+		if (e.NewValue is not Configuration.ColorScheme colorTheme)
+			return;
+
+		using ChardonnayThemePersister? themePersister = ChardonnayThemePersister.Create();
+		if (themePersister is null)
+			return;
+
+		ColorThemes.Copy(GetColorTheme(colorTheme), themePersister.Target);
+		themePersister.Target.Save();
+		themePersister.Target.ApplyTheme(Configuration.Instance.ThemeVariant);
+	}
+
+	/// <summary>The colors of a built-in theme. The default ones come from Fluent and App.axaml, as they did before there was a choice.</summary>
+	public static ChardonnayTheme GetColorTheme(Configuration.ColorScheme colorTheme)
+		=> ColorThemes.Create(colorTheme) ?? (ChardonnayTheme?)DefaultThemeColors?.Clone() ?? ChardonnayTheme.GetLiveTheme();
+
+	/// <summary>Show a color theme without saving it. <see cref="ApplySavedTheme"/> undoes it.</summary>
+	public static void PreviewColorTheme(Configuration.ColorScheme colorTheme)
+		=> GetColorTheme(colorTheme).ApplyTheme(Configuration.Instance.ThemeVariant);
+
+	public static void ApplySavedTheme()
+		=> OpenAndApplyTheme(Configuration.Instance.ThemeVariant);
+
 	private static void OnActualThemeVariantChanged(object? sender, EventArgs e)
 		=> OpenAndApplyTheme(Configuration.Instance.ThemeVariant);
 
 	private static void OpenAndApplyTheme(Configuration.Theme themeVariant)
-	{
-		using ChardonnayThemePersister? themePersister = ChardonnayThemePersister.Create();
-		themePersister?.Target.ApplyTheme(themeVariant);
-	}
+		=> ChardonnayThemePersister.GetSavedTheme().ApplyTheme(themeVariant);
 
 	private static async void MainWindow_Loaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{

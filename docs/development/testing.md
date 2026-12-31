@@ -29,6 +29,7 @@ Each one tests the source project of the same name:
 | `AudibleUtilities.Tests` | Audible API wrappers, accounts, and token storage |
 | `FileLiberator.Tests` | Download, decrypt, and conversion steps |
 | `FileManager.Tests` | Paths, filename templates, and file utilities |
+| `LibationAvalonia.Tests` | Chardonnay's color themes |
 | `LibationFileManager.Tests` | Configuration, settings, upgrades, and naming templates |
 | `LibationSearchEngine.Tests` | Lucene indexing and search syntax |
 | `LibationUiBase.Tests` | Shared grid view models and status icons |

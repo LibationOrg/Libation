@@ -6,6 +6,7 @@ using LibationAvalonia.Dialogs;
 using LibationAvalonia.ViewModels.Settings;
 using LibationFileManager;
 using LibationUiBase;
+using System;
 using System.Linq;
 using LibationUiBase.Resources;
 
@@ -23,6 +24,13 @@ public partial class Important : UserControl
 		}
 
 		ThemeComboBox.SelectionChanged += ThemeComboBox_SelectionChanged;
+		ColorThemeComboBox.SelectionChanged += ColorThemeComboBox_SelectionChanged;
+
+		//the app applies the saved theme when the system switches between light and dark
+		ActualThemeVariantChanged += (_, _) => PreviewUnsavedColorTheme();
+
+		if (FindThemePicker() is { } openThemePicker)
+			LockColorThemeWhileOpen(openThemePicker);
 	}
 
 	private async void ExportMasterKey_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -101,37 +109,78 @@ public partial class Important : UserControl
 
 	private void EditThemeColors_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
 	{
-		if (App.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime lifetime)
+		if (App.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime)
 		{
 			//Only allow a single instance of the theme picker
 			//Show it as a window, not a dialog, so users can preview
 			//their changes throughout the entire app.
-			if (lifetime.Windows.OfType<ThemePickerDialog>().FirstOrDefault() is ThemePickerDialog dialog)
+			if (FindThemePicker() is ThemePickerDialog dialog)
 			{
 				dialog.BringIntoView();
 			}
 			else
 			{
 				var themePicker = new ThemePickerDialog();
+				LockColorThemeWhileOpen(themePicker);
 				themePicker.Show();
 			}
 		}
 	}
 
+	private static ThemePickerDialog? FindThemePicker()
+		=> (App.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows.OfType<ThemePickerDialog>().FirstOrDefault();
+
+	/// <summary>The theme editor works on the colors it opened with, so they must not be replaced underneath it.</summary>
+	private void LockColorThemeWhileOpen(ThemePickerDialog themePicker)
+	{
+		ColorThemeComboBox.IsEnabled = false;
+		themePicker.Closed += (_, _) => ColorThemeComboBox.IsEnabled = true;
+	}
+
 	private void ThemeComboBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+		=> ChangeTheme(ThemeComboBox, ThemeComboBox_SelectionChanged,
+			() =>
+			{
+				Configuration.Instance.ThemeVariant = ViewModel?.ThemeVariant.Value ?? Configuration.Theme.System;
+				PreviewUnsavedColorTheme();
+			});
+
+	private void ColorThemeComboBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+	{
+		//the box also raises this event when Settings opens, and an open theme editor shows its own unsaved colors
+		if (FindThemePicker() is not null)
+			return;
+
+		ChangeTheme(ColorThemeComboBox, ColorThemeComboBox_SelectionChanged,
+			() =>
+			{
+				//Saving replaces colors the user edited, so only show it until the settings are saved
+				if (!PreviewUnsavedColorTheme())
+					App.ApplySavedTheme();
+			});
+	}
+
+	private bool PreviewUnsavedColorTheme()
+	{
+		if (ViewModel?.HasUnsavedColorTheme is not true)
+			return false;
+		App.PreviewColorTheme(ViewModel.ColorTheme.Value);
+		return true;
+	}
+
+	private static void ChangeTheme(ComboBox comboBox, EventHandler<SelectionChangedEventArgs> handler, Action apply)
 	{
 		//Remove the combo box before changing the theme, then re-add it.
 		//This is a workaround to a crash that will happen if the theme
 		//is changed while the combo box is open
-		ThemeComboBox.SelectionChanged -= ThemeComboBox_SelectionChanged;
-		var parent = ThemeComboBox.Parent as Panel;
-		var index = parent?.Children.IndexOf(ThemeComboBox) ?? -1;
-		if (parent?.Children.Remove(ThemeComboBox) ?? false)
+		comboBox.SelectionChanged -= handler;
+		var parent = comboBox.Parent as Panel;
+		var index = parent?.Children.IndexOf(comboBox) ?? -1;
+		if (parent?.Children.Remove(comboBox) ?? false)
 		{
-
-			Configuration.Instance.ThemeVariant = ViewModel?.ThemeVariant.Value ?? Configuration.Theme.System;
-			parent.Children.Insert(index, ThemeComboBox);
+			apply();
+			parent.Children.Insert(index, comboBox);
 		}
-		ThemeComboBox.SelectionChanged += ThemeComboBox_SelectionChanged;
+		comboBox.SelectionChanged += handler;
 	}
 }

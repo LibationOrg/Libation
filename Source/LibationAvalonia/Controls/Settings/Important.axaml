@@ -283,6 +283,19 @@
 					FontSize="16"
 					Margin="25,0,15,0"
 					VerticalAlignment="Center"
+					Text="{x:Static res:Strings.Important_Color}"/>
+
+				<ComboBox
+					Name="ColorThemeComboBox"
+					MinWidth="120"
+					ToolTip.Tip="{x:Static res:Strings.Important_ColorTip}"
+					SelectedItem="{Binding ColorTheme, Mode=TwoWay}"
+					ItemsSource="{Binding ColorThemes}"/>
+
+				<TextBlock
+					FontSize="16"
+					Margin="25,0,15,0"
+					VerticalAlignment="Center"
 					Text="{x:Static res:Strings.Important_Language}"/>
 
 				<controls:WheelComboBox
@@ -297,6 +310,9 @@
 				HorizontalAlignment="Right"
 				Padding="20,0"
 				VerticalAlignment="Stretch"
+				IsEnabled="{Binding !HasUnsavedColorTheme}"
+				ToolTip.ShowOnDisabled="True"
+				ToolTip.Tip="{Binding EditThemeColorsTip}"
 				Content="{x:Static res:Strings.Important_EditThemeColors}"
 				Click="EditThemeColors_Click"/>
 		</Grid>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\LibationAvalonia\LibationAvalonia.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- read as XML, so that no running app is needed -->
+    <None Include="..\..\LibationAvalonia\App.axaml" Link="App.axaml.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -21,6 +21,11 @@ public partial class SettingsDialog : DialogWindow
 		InitializeComponent();
 
 		DataContext = settingsDisp = new(config);
+		Closed += (_, _) =>
+		{
+			if (settingsDisp.ImportantSettings.HasUnsavedColorTheme)
+				App.ApplySavedTheme();
+		};
 	}
 
 	/// <summary>

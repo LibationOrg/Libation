@@ -954,6 +954,26 @@ Bibliotheksscan nicht gefunden wurde</value>
     <value>Später erneut versuchen. Vorerst überspringen. Mit den übrigen Büchern fortfahren.</value>
     <comment>Configuration.BadBookAction.Retry. The English must match its [Description], or its name if it has none.</comment>
   </data>
+  <data name="Enum_ColorScheme_Blue" xml:space="preserve">
+    <value>Blau</value>
+    <comment>Configuration.ColorScheme.Blue. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Charcoal" xml:space="preserve">
+    <value>Anthrazit</value>
+    <comment>Configuration.ColorScheme.Charcoal. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Default" xml:space="preserve">
+    <value>Standard (hoher Kontrast)</value>
+    <comment>Configuration.ColorScheme.Default. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Green" xml:space="preserve">
+    <value>Grün</value>
+    <comment>Configuration.ColorScheme.Green. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Red" xml:space="preserve">
+    <value>Rot</value>
+    <comment>Configuration.ColorScheme.Red. The English must match its [Description], or its name if it has none.</comment>
+  </data>
   <data name="Enum_DailyLimitScope_AllBooks" xml:space="preserve">
     <value>Alle Bücher</value>
     <comment>Configuration.DailyLimitScope.AllBooks. The English must match its [Description], or its name if it has none.</comment>
@@ -1429,6 +1449,12 @@ Möchtest du wirklich {0} entfernen?
   <data name="Important_BooksLocation" xml:space="preserve">
     <value>Bücherordner</value>
   </data>
+  <data name="Important_Color" xml:space="preserve">
+    <value>Farbe:</value>
+  </data>
+  <data name="Important_ColorTip" xml:space="preserve">
+    <value>Beim Speichern ersetzt eine neue Farbe alle Farben, die du selbst angepasst hast.</value>
+  </data>
   <data name="Important_DisplaySettings" xml:space="preserve">
     <value>Anzeigeeinstellungen</value>
   </data>
@@ -1452,6 +1478,9 @@ Möchtest du wirklich {0} entfernen?
   </data>
   <data name="Important_OpenLogFolder" xml:space="preserve">
     <value>Protokollordner öffnen</value>
+  </data>
+  <data name="Important_SaveBeforeEditingColors" xml:space="preserve">
+    <value>Speichere zuerst die Einstellungen, um das neue Farbschema zu bearbeiten.</value>
   </data>
   <data name="Important_Theme" xml:space="preserve">
     <value>Design:</value>
@@ -2894,6 +2923,10 @@ Serie</value>
   <data name="Setting_ClipsBookmarksFileFormat" xml:space="preserve">
     <value>Dateiformat zum Speichern von Clips und Lesezeichen</value>
     <comment>Configuration.ClipsBookmarksFileFormat [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ColorTheme" xml:space="preserve">
+    <value>Mitgeliefertes Farbschema von Libation</value>
+    <comment>Configuration.ColorTheme [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_CombineNestedChapterTitles" xml:space="preserve">
     <value>Verschachtelte Kapiteltitel zusammenfassen</value>

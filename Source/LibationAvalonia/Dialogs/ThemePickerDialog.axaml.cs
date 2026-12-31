@@ -16,7 +16,7 @@ namespace LibationAvalonia.Dialogs;
 public partial class ThemePickerDialog : DialogWindow
 {
 	public AvaloniaList<ThemeItemColor> ThemeColors { get; }
-	private ChardonnayTheme ExistingTheme { get; } = ChardonnayTheme.GetLiveTheme();
+	private ChardonnayTheme ExistingTheme { get; } = ChardonnayThemePersister.GetSavedTheme();
 	private ChardonnayTheme WorkingTheme { get; set; }
 
 	/// <summary>The number of <see cref="Controls.ColorPickerExt"/> flyouts which are currently open</summary>
@@ -131,10 +131,7 @@ public partial class ThemePickerDialog : DialogWindow
 		=> ResetTheme(ExistingTheme);
 
 	public void LoadDefaultColors()
-	{
-		if (App.DefaultThemeColors is ChardonnayTheme defaults)
-			ResetTheme(defaults);
-	}
+		=> ResetTheme(App.GetColorTheme(LibationFileManager.Configuration.Instance.ColorTheme));
 
 	public new async Task SaveAndCloseAsync()
 	{

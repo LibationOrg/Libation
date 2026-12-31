@@ -954,6 +954,26 @@ the most recent library scan</value>
     <value>Retry book later. Skip for now. Continue processing books.</value>
     <comment>Configuration.BadBookAction.Retry. The English must match its [Description], or its name if it has none.</comment>
   </data>
+  <data name="Enum_ColorScheme_Blue" xml:space="preserve">
+    <value>Blue</value>
+    <comment>Configuration.ColorScheme.Blue. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Charcoal" xml:space="preserve">
+    <value>Charcoal</value>
+    <comment>Configuration.ColorScheme.Charcoal. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Default" xml:space="preserve">
+    <value>Default (high contrast)</value>
+    <comment>Configuration.ColorScheme.Default. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Green" xml:space="preserve">
+    <value>Green</value>
+    <comment>Configuration.ColorScheme.Green. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_ColorScheme_Red" xml:space="preserve">
+    <value>Red</value>
+    <comment>Configuration.ColorScheme.Red. The English must match its [Description], or its name if it has none.</comment>
+  </data>
   <data name="Enum_DailyLimitScope_AllBooks" xml:space="preserve">
     <value>All books</value>
     <comment>Configuration.DailyLimitScope.AllBooks. The English must match its [Description], or its name if it has none.</comment>
@@ -1429,6 +1449,12 @@ Are you sure you want to remove the following {0}?
   <data name="Important_BooksLocation" xml:space="preserve">
     <value>Books Location</value>
   </data>
+  <data name="Important_Color" xml:space="preserve">
+    <value>Color:</value>
+  </data>
+  <data name="Important_ColorTip" xml:space="preserve">
+    <value>Saving a new color replaces any colors you edited yourself.</value>
+  </data>
   <data name="Important_DisplaySettings" xml:space="preserve">
     <value>Display Settings</value>
   </data>
@@ -1452,6 +1478,9 @@ Are you sure you want to remove the following {0}?
   </data>
   <data name="Important_OpenLogFolder" xml:space="preserve">
     <value>Open Log Folder</value>
+  </data>
+  <data name="Important_SaveBeforeEditingColors" xml:space="preserve">
+    <value>Save the settings first to edit the new color theme.</value>
   </data>
   <data name="Important_Theme" xml:space="preserve">
     <value>Theme:</value>
@@ -2893,6 +2922,10 @@ Order</value>
   <data name="Setting_ClipsBookmarksFileFormat" xml:space="preserve">
     <value>File format to save clips and bookmarks</value>
     <comment>Configuration.ClipsBookmarksFileFormat [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ColorTheme" xml:space="preserve">
+    <value>Libation's built-in color theme</value>
+    <comment>Configuration.ColorTheme [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_CombineNestedChapterTitles" xml:space="preserve">
     <value>Combine nested chapter titles</value>

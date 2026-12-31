@@ -25,7 +25,7 @@ public class ChardonnayThemePersister : JsonFilePersister<ChardonnayTheme>
 		{
 			return System.IO.File.Exists(jsonPath)
 				? new ChardonnayThemePersister(jsonPath)
-				: new ChardonnayThemePersister(ChardonnayTheme.GetLiveTheme(), jsonPath);
+				: new ChardonnayThemePersister(App.GetColorTheme(Configuration.Instance.ColorTheme), jsonPath);
 		}
 		catch (Exception ex)
 		{
@@ -33,7 +33,7 @@ public class ChardonnayThemePersister : JsonFilePersister<ChardonnayTheme>
 			{
 				Serilog.Log.Logger.Error(ex, $"Failed to open {jsonPath}. Overwriting with empty file.");
 				FileUtility.SaferDelete(jsonPath);
-				return new ChardonnayThemePersister(ChardonnayTheme.GetLiveTheme(), jsonPath);
+				return new ChardonnayThemePersister(App.GetColorTheme(Configuration.Instance.ColorTheme), jsonPath);
 			}
 			catch (Exception ex2)
 			{
@@ -41,6 +41,19 @@ public class ChardonnayThemePersister : JsonFilePersister<ChardonnayTheme>
 				return null;
 			}
 		}
+	}
+
+	/// <summary>
+	/// The saved colors of both variants. An item the file has no color for, because the item is newer than the file,
+	/// gets the color of the selected built-in theme.
+	/// </summary>
+	public static ChardonnayTheme GetSavedTheme()
+	{
+		var theme = App.GetColorTheme(Configuration.Instance.ColorTheme);
+		using var persister = Create();
+		if (persister is not null)
+			ColorThemes.Copy(persister.Target, theme);
+		return theme;
 	}
 
 	/// <summary> Store colors as #ARGB values so that the json file is easier to manually edit </summary>

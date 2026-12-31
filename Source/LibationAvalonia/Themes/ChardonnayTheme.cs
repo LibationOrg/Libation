@@ -31,7 +31,7 @@ public class ChardonnayTheme : IUpdatable, ICloneable
 	/// <summary>Whether a fluent theme reload has been deferred by <see cref="ApplyTheme(ThemeVariant, bool)"/></summary>
 	private static bool fluentReloadDeferred;
 
-	private ChardonnayTheme()
+	internal ChardonnayTheme()
 	{
 		ThemeColors = FluentVariants.ToDictionary(t => t, _ => new Dictionary<string, Color>());
 	}
