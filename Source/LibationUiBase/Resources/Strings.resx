@@ -1431,6 +1431,15 @@ Are you sure you want to remove the following {0}?
   <data name="ImageDisplayDialog_SaveSoverImage" xml:space="preserve">
     <value>Save Cover Image</value>
   </data>
+  <data name="Important_Color" xml:space="preserve">
+    <value>Color:</value>
+  </data>
+  <data name="Important_ColorTip" xml:space="preserve">
+    <value>Saving a new color replaces any colors you edited yourself.</value>
+  </data>
+  <data name="Important_SaveBeforeEditingColors" xml:space="preserve">
+    <value>Save the settings first to edit the new color theme.</value>
+  </data>
   <data name="ImportantSettingsVM_DisabledWhenRunningAsAFlatpak" xml:space="preserve">
     <value>Disabled when running as a Flatpak (avoids login crash). Use external browser instead.</value>
   </data>
@@ -1448,12 +1457,6 @@ Are you sure you want to remove the following {0}?
   </data>
   <data name="Important_BooksLocation" xml:space="preserve">
     <value>Books Location</value>
-  </data>
-  <data name="Important_Color" xml:space="preserve">
-    <value>Color:</value>
-  </data>
-  <data name="Important_ColorTip" xml:space="preserve">
-    <value>Saving a new color replaces any colors you edited yourself.</value>
   </data>
   <data name="Important_DisplaySettings" xml:space="preserve">
     <value>Display Settings</value>
@@ -1478,9 +1481,6 @@ Are you sure you want to remove the following {0}?
   </data>
   <data name="Important_OpenLogFolder" xml:space="preserve">
     <value>Open Log Folder</value>
-  </data>
-  <data name="Important_SaveBeforeEditingColors" xml:space="preserve">
-    <value>Save the settings first to edit the new color theme.</value>
   </data>
   <data name="Important_Theme" xml:space="preserve">
     <value>Theme:</value>
@@ -1601,6 +1601,14 @@ Would you like to create new install settings in this folder?
   <data name="LiberatedStatusBatchManualDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
     <value>To download again next time: change to Download Pending
 To not download: change to Downloaded</value>
+  </data>
+  <data name="LiberateStatusButton_Pdf" xml:space="preserve">
+    <value>PDF</value>
+    <comment>Short label beside the glass: the title has a PDF. Little room.</comment>
+  </data>
+  <data name="LiberateStatusButton_Plus" xml:space="preserve">
+    <value>Plus</value>
+    <comment>Short label beside the glass: the title came with Audible Plus. Little room.</comment>
   </data>
   <data name="LibraryStatsText_AllBooksBackedUp" xml:space="preserve">
     <value>All {0} backed up</value>
@@ -2065,6 +2073,12 @@ Please move or delete the account settings file &apos;{0}&apos;
   <data name="MainWindow_ScanLibraryOfSomeAccounts" xml:space="preserve">
     <value>Scan Library of _Some Accounts</value>
   </data>
+  <data name="MainWindow_SearchByTitleAuthorNarrator" xml:space="preserve">
+    <value>Search by title, author, narrator, or filter</value>
+  </data>
+  <data name="MainWindow_SearchHelp" xml:space="preserve">
+    <value>Search help</value>
+  </data>
   <data name="MainWindow_SetBookDownloadedStatusManually" xml:space="preserve">
     <value>Set book &apos;Downloaded&apos; status manually...</value>
   </data>
@@ -2094,6 +2108,9 @@ Please move or delete the account settings file &apos;{0}&apos;
   </data>
   <data name="MainWindow_Settings4" xml:space="preserve">
     <value>_Settings...</value>
+  </data>
+  <data name="MainWindow_ShowOrHideTheQueue" xml:space="preserve">
+    <value>Show or hide the queue</value>
   </data>
   <data name="MainWindow_StartLibationWith1stFilterDefault" xml:space="preserve">
     <value>Start Libation with 1st filter Default</value>
@@ -2468,6 +2485,9 @@ Check &quot;Remember in Settings&quot; to save your choice in Download/Decrypt s
   </data>
   <data name="ProcessQueueControl_Message" xml:space="preserve">
     <value>Message</value>
+  </data>
+  <data name="ProcessQueueControl_NothingInTheQueue" xml:space="preserve">
+    <value>Nothing in the queue. Click an empty glass to download that book.</value>
   </data>
   <data name="ProcessQueueControl_ProcessQueue" xml:space="preserve">
     <value>Process Queue</value>
@@ -3244,7 +3264,7 @@ After you make your selections, get started by importing your library.
 Go to Import &gt; Scan Library 
  
 Download your entire library from the &quot;Liberate&quot; menu or 
-liberate your books one at a time by clicking the stoplight.</value>
+liberate your books one at a time by clicking the wine glass.</value>
   </data>
   <data name="SetupDialog_WelcomeToLibation" xml:space="preserve">
     <value>Welcome to Libation</value>
@@ -3303,8 +3323,8 @@ liberate your books one at a time by clicking the stoplight.</value>
   <data name="ThemePickerDialog_Save" xml:space="preserve">
     <value>Save</value>
   </data>
-  <data name="ThemePickerDialog_SelectTheChardonnayThemeJsonFile" xml:space="preserve">
-    <value>Select the ChardonnayTheme.json file</value>
+  <data name="ThemePickerDialog_SelectAThemeFile" xml:space="preserve">
+    <value>Select a theme file</value>
   </data>
   <data name="ThemePickerDialog_ThemeEditor" xml:space="preserve">
     <value>Theme Editor</value>

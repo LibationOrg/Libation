@@ -61,12 +61,32 @@ public class ColorThemesTests
 	}
 
 	[TestMethod]
+	[DataRow("#0078D7", "#FFFFFF")] // the usual Windows accent
+	[DataRow("#FFB900", "#000000")]
+	public void The_default_theme_keeps_the_old_colors_and_newer_items_follow_the_accent(string accent, string onAccent)
+	{
+		var live = new ChardonnayThemeBuilder()
+			.Set("Accent", accent).Set("RegionColor", "#FFFFFF").Set("BaseHigh", "#000000").Set("HyperlinkNew", "Blue")
+			.Set("AccentFillBrush", "#123456").Set("OnAccentFillBrush", "#123456").Theme;
+		var theme = ColorThemes.CreateDefault(live);
+
+		foreach (var variant in Variants)
+		{
+			foreach (var name in new[] { "Accent", "RegionColor", "BaseHigh", "HyperlinkNew" })
+				Assert.AreEqual(live.GetColor(variant, name), theme.GetColor(variant, name), name);
+			Assert.AreEqual(Color.Parse(accent), theme.GetColor(variant, "AccentFillBrush"));
+			Assert.AreEqual(Color.Parse(onAccent), theme.GetColor(variant, "OnAccentFillBrush"));
+			Assert.IsGreaterThanOrEqualTo(4.2, Contrast(theme.GetColor(variant, "OnAccentFillBrush"), Color.Parse(accent)));
+		}
+	}
+
+	[TestMethod]
 	public void Each_color_scheme_looks_different()
 		=> Assert.AreEqual(ColorSchemes.Count(), ColorSchemes.Select(c => ColorThemes.Create((Configuration.ColorScheme)c[0])!.GetColor(ThemeVariant.Dark, "Accent")).Distinct().Count());
 
 	[TestMethod]
 	[DynamicData(nameof(ColorSchemes))]
-	public void Text_is_readable(Configuration.ColorScheme colorScheme)
+	public void Text_and_buttons_are_readable(Configuration.ColorScheme colorScheme)
 	{
 		var theme = ColorThemes.Create(colorScheme)!;
 		foreach (var variant in Variants)
@@ -78,13 +98,33 @@ public class ColorThemesTests
 			readable("BaseHigh", "RegionColor");
 			readable("BaseMedium", "RegionColor");
 			readable("HyperlinkNew", "RegionColor");
+			readable("OnAccentFillBrush", "AccentFillBrush");
+			readable("BaseHigh", "DataGridRowSelectedBackgroundBrush");
+			Assert.IsGreaterThanOrEqualTo(1.15, Contrast(color("RowRuleBrush"), color("RegionColor")), $"{variant} row rule");
+		}
+	}
 
-			//the grid paints a selected row with 60% of the accent
-			var (accent, region) = (color("Accent"), color("RegionColor"));
-			byte mix(byte a, byte b) => (byte)Math.Round(0.6 * a + 0.4 * b);
-			var selectedRow = Color.FromRgb(mix(accent.R, region.R), mix(accent.G, region.G), mix(accent.B, region.B));
-			Assert.IsGreaterThanOrEqualTo(4.5, Contrast(color("BaseHigh"), selectedRow), $"{variant} text on a selected row");
-			Assert.IsGreaterThanOrEqualTo(3.0, Contrast(accent, region), $"{variant} accent");
+	[TestMethod]
+	public void FillMissing_keeps_the_colors_a_theme_has()
+	{
+		var theme = ColorThemes.Create(Configuration.ColorScheme.Green)!;
+		ColorThemes.FillMissing(theme, ColorThemes.Create(Configuration.ColorScheme.Red)!);
+
+		AssertSameColors(ColorThemes.Create(Configuration.ColorScheme.Green)!, theme);
+	}
+
+	[TestMethod]
+	public void FillMissing_makes_new_items_follow_an_older_themes_own_colors()
+	{
+		var theme = new ChardonnayThemeBuilder().Set("Accent", "#FFFF00").Set("RegionColor", "#102030").Set("BaseHigh", "#F0F0F0").Theme;
+		ColorThemes.FillMissing(theme, ColorThemes.Create(Configuration.ColorScheme.Blue)!);
+
+		foreach (var variant in Variants)
+		{
+			Assert.AreEqual(Color.Parse("#FFFF00"), theme.GetColor(variant, "AccentFillBrush"));
+			Assert.AreEqual(Colors.Black, theme.GetColor(variant, "OnAccentFillBrush"), "text on yellow");
+			Assert.AreEqual(Color.Parse("#1F2E3D"), theme.GetColor(variant, "QueuePaneBrush"), "background with a little of the text color");
+			Assert.IsEmpty(ColorThemes.Create(Configuration.ColorScheme.Blue)!.GetThemeColors(variant).Keys.Where(n => theme.GetColor(variant, n) == default));
 		}
 	}
 
@@ -106,11 +146,14 @@ public class ColorThemesTests
 		}
 	}
 
-	private static void AssertSameColors(ChardonnayTheme expected, ChardonnayTheme actual)
+	internal static void AssertSameColors(ChardonnayTheme expected, ChardonnayTheme actual)
 	{
 		foreach (var variant in Variants)
-			CollectionAssert.AreEquivalent(expected.GetThemeColors(variant).ToArray(), actual.GetThemeColors(variant).ToArray(), variant.ToString());
+			AssertSameColors(expected, actual, variant);
 	}
+
+	internal static void AssertSameColors(ChardonnayTheme expected, ChardonnayTheme actual, ThemeVariant variant)
+		=> CollectionAssert.AreEquivalent(expected.GetThemeColors(variant).ToArray(), actual.GetThemeColors(variant).ToArray(), variant.ToString());
 
 	private static double Contrast(Color a, Color b)
 	{

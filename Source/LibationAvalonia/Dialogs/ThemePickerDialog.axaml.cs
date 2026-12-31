@@ -53,7 +53,7 @@ public partial class ThemePickerDialog : DialogWindow
 		{
 			var openFileDialogOptions = new FilePickerOpenOptions
 			{
-				Title = Strings.ThemePickerDialog_SelectTheChardonnayThemeJsonFile,
+				Title = Strings.ThemePickerDialog_SelectAThemeFile,
 				AllowMultiple = false,
 				FileTypeFilter =
 				[
@@ -72,6 +72,7 @@ public partial class ThemePickerDialog : DialogWindow
 
 			using (var theme = new ChardonnayThemePersister(selectedFile))
 			{
+				ColorThemes.FillMissing(theme.Target, App.GetColorTheme(LibationFileManager.Configuration.Instance.ColorTheme));
 				ResetTheme(theme.Target);
 			}
 
@@ -90,7 +91,7 @@ public partial class ThemePickerDialog : DialogWindow
 			var options = new FilePickerSaveOptions
 			{
 				Title = Strings.ThemePickerDialog_WhereToExportLibrary,
-				SuggestedFileName = $"ChardonnayTheme",
+				SuggestedFileName = "ChardonnayTheme",
 				DefaultExtension = "json",
 				ShowOverwritePrompt = true,
 				FileTypeChoices =

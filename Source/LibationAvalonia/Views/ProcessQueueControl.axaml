@@ -10,7 +10,7 @@
 	x:DataType="vmbase:ProcessQueueViewModel"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="650"
-	Background="{DynamicResource SystemRegionColor}"
+	Background="{DynamicResource QueuePaneBrush}"
 	x:Class="LibationAvalonia.Views.ProcessQueueControl">
 	<UserControl.Resources>
 		<views:DecimalConverter x:Key="myConverter" />
@@ -19,19 +19,20 @@
 		<TabControl Grid.Row="0">
 			<TabControl.Styles>
 				<Style Selector="TabControl /template/ ItemsPresenter#PART_ItemsPresenter">
-					<Setter Property="Height" Value="33"/>
+					<Setter Property="Height" Value="42"/>
 				</Style>
 				<Style Selector="TabItem /template/ Border#PART_LayoutRoot">
-					<Setter Property="Height" Value="33"/>
+					<Setter Property="Height" Value="42"/>
 				</Style>
 			</TabControl.Styles>
 			<!-- Queue Tab -->
 			<TabItem>
 				<TabItem.Header>
-					<TextBlock FontSize="14" VerticalAlignment="Center" Text="{x:Static res:Strings.ProcessQueueControl_ProcessQueue}" />
+					<TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.ProcessQueueControl_ProcessQueue}" />
 				</TabItem.Header>
-				<Grid ColumnDefinitions="*" RowDefinitions="*,72">
-					<Border Grid.Column="0" Grid.Row="0" BorderThickness="1" BorderBrush="{DynamicResource SystemBaseMediumColor}" Background="{DynamicResource SystemRegionColor}">
+				<Grid ColumnDefinitions="*" RowDefinitions="*,88">
+					<Border Grid.Column="0" Grid.Row="0">
+						<Panel>
 						<ScrollViewer
 							Name="scroller"
 							HorizontalScrollBarVisibility="Disabled"
@@ -50,18 +51,28 @@
 								</ItemsControl.ItemTemplate>
 							</ItemsControl>
 						</ScrollViewer>
+						<TextBlock
+							IsVisible="{Binding !#QueueListControl.ItemCount}"
+							MaxWidth="250"
+							HorizontalAlignment="Center"
+							VerticalAlignment="Center"
+							TextAlignment="Center"
+							TextWrapping="Wrap"
+							FontSize="14"
+							LineHeight="21"
+							Foreground="{DynamicResource SystemBaseMediumColor}"
+							Text="{x:Static res:Strings.ProcessQueueControl_NothingInTheQueue}" />
+						</Panel>
 					</Border>
-					<!-- The pane is a fixed 400px, which is not enough for the settings and both buttons
+					<!-- The pane is a fixed 420px, which is not enough for the settings and both buttons
 					     on one line - Cancel All was the one that got clipped, down to "Ca". The two
 					     spinners get a full-width row of their own, and the buttons sit under them in
 					     Auto columns so that neither can be squeezed by whatever is beside it. -->
-					<Grid Grid.Column="0" Grid.Row="1" RowDefinitions="Auto,*">
+					<Grid Grid.Column="0" Grid.Row="1" Margin="4,8,4,4" RowDefinitions="Auto,*">
 						<Grid.Styles>
-							<Style Selector="NumericUpDown#PART_Spinner">
-								<Setter Property="Background" Value="Black"/>
-							</Style>
 							<Style Selector="TextBlock.settingLabel">
-								<Setter Property="FontSize" Value="11" />
+								<Setter Property="FontSize" Value="12.5" />
+								<Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
 								<Setter Property="Margin" Value="0,0,6,0" />
 								<Setter Property="VerticalAlignment" Value="Center" />
 								<Setter Property="HorizontalAlignment" Value="Right" />
@@ -74,7 +85,7 @@
 								Grid.Column="1"
 								Classes="SmallNumericUpDown"
 								MinWidth="86"
-								FontSize="12"
+								FontSize="13"
 								HorizontalContentAlignment="Center"
 								VerticalContentAlignment="Center"
 								ToolTip.Tip="{x:Static res:Strings.ProcessQueueControl_HowManyBooksToDownloadAnd}"
@@ -103,7 +114,7 @@
 								Grid.Column="4"
 								Classes="SmallNumericUpDown"
 								MinWidth="86"
-								FontSize="12"
+								FontSize="13"
 								HorizontalContentAlignment="Center"
 								VerticalContentAlignment="Center"
 								TextConverter="{StaticResource myConverter}"
@@ -116,10 +127,10 @@
 						<!-- The checkbox takes what the buttons leave and wraps its label, so a longer translation
 						     can't push Clear Finished out of the pane. -->
 						<Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
-							<Button Name="cancelAllBtn" Grid.Column="0" FontSize="12" VerticalAlignment="Stretch" Click="CancelAllBtn_Click" Content="{x:Static res:Strings.ProcessQueueControl_CancelAll}" />
+							<Button Name="cancelAllBtn" Classes="quiet" Grid.Column="0" FontSize="13" VerticalAlignment="Stretch" Click="CancelAllBtn_Click" Content="{x:Static res:Strings.ProcessQueueControl_CancelAll}" />
 							<CheckBox
 								Grid.Column="1"
-								FontSize="12"
+								FontSize="13"
 								Margin="10,0,10,0"
 								HorizontalAlignment="Left"
 								VerticalAlignment="Center"
@@ -127,7 +138,7 @@
 								ToolTip.Tip="{x:Static res:Strings.ProcessQueueControl_KeepActiveDownloadsScrolledIntoView}">
 								<TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.ProcessQueueControl_AutoScroll}" />
 							</CheckBox>
-							<Button Grid.Column="2" FontSize="12" VerticalAlignment="Stretch" Click="ClearFinishedBtn_Click" Content="{x:Static res:Strings.ProcessQueueControl_ClearFinished}" />
+							<Button Grid.Column="2" Classes="quiet" FontSize="13" VerticalAlignment="Stretch" Click="ClearFinishedBtn_Click" Content="{x:Static res:Strings.ProcessQueueControl_ClearFinished}" />
 						</Grid>
 					</Grid>
 				</Grid>
@@ -135,10 +146,10 @@
 			<!-- Log Tab -->
 			<TabItem>
 				<TabItem.Header>
-					<TextBlock FontSize="14" VerticalAlignment="Center" Text="{x:Static res:Strings.ProcessQueueControl_QueueLog}" />
+					<TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.ProcessQueueControl_QueueLog}" />
 				</TabItem.Header>
 				<Grid ColumnDefinitions="*" RowDefinitions="*,Auto">
-					<Border Grid.Column="0" Grid.Row="0" BorderThickness="1" BorderBrush="{DynamicResource SystemBaseMediumColor}" Background="{DynamicResource SystemRegionColor}">
+					<Border Grid.Column="0" Grid.Row="0">
 						<DataGrid AutoGenerateColumns="False" ItemsSource="{Binding LogEntries}">
 							<DataGrid.Columns>
 								<DataGridTextColumn SortMemberPath="LogDate" Header="{x:Static res:Strings.ProcessQueueControl_Timestamp}" CanUserSort="True" Binding="{Binding LogDateString}" Width="90"/>
@@ -156,8 +167,8 @@
 					</Border>
 					<!-- Copy takes what Clear leaves and wraps its label, so a longer translation can't cut it off. -->
 					<DockPanel Grid.Column="0" Grid.Row="1" MinHeight="40">
-						<Button DockPanel.Dock="Right" FontSize="12" Click="ClearLogBtn_Click" Content="{x:Static res:Strings.ProcessQueueControl_ClearLog}" />
-						<Button FontSize="12" HorizontalAlignment="Left" Click="LogCopyBtn_Click">
+						<Button DockPanel.Dock="Right" FontSize="13" Click="ClearLogBtn_Click" Content="{x:Static res:Strings.ProcessQueueControl_ClearLog}" />
+						<Button FontSize="13" HorizontalAlignment="Left" Click="LogCopyBtn_Click">
 							<TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.ProcessQueueControl_CopyLogEntriesToClipboard}" />
 						</Button>
 					</DockPanel>

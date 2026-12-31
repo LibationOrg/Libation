@@ -16,10 +16,9 @@
 		<DataGrid
 			Name="productsGrid"
 			ClipboardCopyMode="IncludeHeader"
-			GridLinesVisibility="All"
 			AutoGenerateColumns="False"
 			ItemsSource="{Binding GridEntries}"
-			CanUserSortColumns="True" BorderThickness="3"
+			CanUserSortColumns="True"
 			CanUserResizeColumns="True"
 			LoadingRow="ProductsDisplay_LoadingRow"
 			CanUserReorderColumns="True">
@@ -64,7 +63,7 @@
 					<Setter Property="VerticalAlignment" Value="Center"/>
 					<Setter Property="HorizontalAlignment" Value="Stretch"/>
 					<Setter Property="TextWrapping" Value="Wrap"/>
-					<Setter Property="Padding" Value="4"/>
+					<Setter Property="Padding" Value="8,4"/>
 				</Style>
 				<Style Selector="DataGridCell Path">
 					<Setter Property="Stretch" Value="Uniform" />
@@ -111,7 +110,9 @@
 								BookStatus="{Binding Liberate.BookStatus}"
 								PdfStatus="{Binding Liberate.PdfStatus}"
 								IsUnavailable="{Binding Liberate.IsUnavailable}"
-								ButtonImage="{Binding Liberate.ButtonImage}"
+								IsSeries="{Binding Liberate.IsSeries}"
+								Expanded="{Binding Liberate.Expanded}"
+								IsPlus="{Binding LibraryBook.IsAudiblePlus}"
 								Click="LiberateButton_Click" />
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
@@ -123,7 +124,10 @@
 				<controls:DataGridTemplateColumnExt Header="{x:Static res:Strings.ProductsDisplay_Cover2}" CanUserResize="False" CanUserSort="False" SortMemberPath="Cover">
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate x:DataType="uibase:GridEntry">
-							<Image Opacity="{Binding Liberate.Opacity}" Tapped="Cover_Click" Source="{Binding Cover}" ToolTip.Tip="{x:Static res:Strings.ProductsDisplay_ClickToSeeFullSize}" />
+							<Border CornerRadius="4" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6">
+								<Image Opacity="{Binding Liberate.Opacity}" Tapped="Cover_Click" Source="{Binding Cover}" Cursor="Hand"
+								       RenderOptions.BitmapInterpolationMode="HighQuality" ToolTip.Tip="{x:Static res:Strings.ProductsDisplay_ClickToSeeFullSize}" />
+							</Border>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
 					<controls:DataGridTemplateColumnExt.ClipboardContentBinding>
@@ -134,9 +138,13 @@
 				<controls:DataGridTemplateColumnExt Header="{x:Static res:Strings.ProductsDisplay_Title}" MinWidth="10" Width="{Binding TitleWidth, Mode=TwoWay}" CanUserSort="True" SortMemberPath="Title">
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate x:DataType="uibase:GridEntry">
-							<Panel Opacity="{Binding Liberate.Opacity}">
-								<TextBlock Classes="h1" Text="{Binding Title}" />
-							</Panel>
+							<StackPanel Opacity="{Binding Liberate.Opacity}" VerticalAlignment="Center" ToolTip.Tip="{Binding Title}">
+								<TextBlock Classes="h1" Text="{Binding Title}" Padding="8,0" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+								           FontFamily="{StaticResource BookFontFamily}" FontWeight="Medium" />
+								<TextBlock Text="{Binding Series}" Padding="8,3,8,0" MaxLines="1" TextTrimming="CharacterEllipsis"
+								           Foreground="{DynamicResource SystemBaseMediumColor}"
+								           IsVisible="{Binding Series, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+							</StackPanel>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
 					<controls:DataGridTemplateColumnExt.ClipboardContentBinding>
@@ -345,6 +353,8 @@
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate x:DataType="uibase:GridEntry">
 							<Button
+								Classes="quiet"
+								Margin="6"
 								IsVisible="{Binding !Liberate.IsSeries}"
 								VerticalAlignment="Stretch"
 								HorizontalAlignment="Stretch"

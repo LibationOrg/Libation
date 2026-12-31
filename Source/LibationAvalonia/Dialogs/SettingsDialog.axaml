@@ -46,6 +46,10 @@
 						<Setter Property="VerticalAlignment" Value="Center" />
 					</Style>
 				</Style>
+				<!-- keeps the scrollbar off the controls -->
+				<Style Selector="ScrollViewer > :is(UserControl)">
+					<Setter Property="Margin" Value="0,0,20,0" />
+				</Style>
 			</TabControl.Styles>
 
 			<TabItem>

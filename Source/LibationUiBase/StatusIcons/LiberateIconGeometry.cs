@@ -1,8 +1,8 @@
 namespace LibationUiBase.StatusIcons;
 
 /// <summary>
-/// The vector artwork and palette for the Liberate column's icons. These are the single source of
-/// truth for both UIs; <see cref="StatusImageGenerator"/> rasterizes them.
+/// The vector artwork for the Liberate column's icons in Classic, which
+/// <see cref="StatusImageGenerator"/> rasterizes. Chardonnay draws a glass instead, see <see cref="GridView.StatusGlass"/>.
 /// </summary>
 /// <remarks>
 /// Path data is SVG path mini-language, and is filled using the even-odd rule so that nested

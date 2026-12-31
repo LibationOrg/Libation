@@ -5,8 +5,7 @@ using System.Collections.Generic;
 namespace LibationUiBase.StatusIcons;
 
 /// <summary>
-/// Rasterizes the Liberate column's icons from <see cref="LiberateIconGeometry"/> so that every UI
-/// displays the same image. Renderings are cached; there are only a couple dozen of them.
+/// Rasterizes Classic's Liberate column icons from <see cref="LiberateIconGeometry"/>. Renderings are cached; there are only a couple dozen of them.
 /// </summary>
 public static class StatusImageGenerator
 {

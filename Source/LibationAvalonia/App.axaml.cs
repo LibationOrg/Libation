@@ -77,6 +77,8 @@ public class App : Application
 				return;
 			}
 
+			ApplyDefaultTheme();
+
 			// Another instance already owns this folder. No database work has been done in this process,
 			// so just tell the user and shut down instead of racing on shared files. See issue #1931.
 			if (IsAnotherInstanceRunning)
@@ -107,6 +109,13 @@ public class App : Application
 
 		base.OnFrameworkInitializationCompleted();
 	}
+
+	/// <summary>
+	/// Setup and error dialogs can open before the saved theme is read. Kept out of the caller for the same
+	/// reason as <see cref="TranslateSharedText"/>: the color themes are new in LibationFileManager.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void ApplyDefaultTheme() => GetColorTheme(Configuration.ColorScheme.Default).ApplyTheme(ThemeVariant.Default);
 
 	/// <summary>
 	/// The text Libation shares with Classic and the CLI is English unless an app asks for translations. Kept out of
@@ -256,7 +265,7 @@ public class App : Application
 
 	/// <summary>The colors of a built-in theme. The default ones come from Fluent and App.axaml, as they did before there was a choice.</summary>
 	public static ChardonnayTheme GetColorTheme(Configuration.ColorScheme colorTheme)
-		=> ColorThemes.Create(colorTheme) ?? (ChardonnayTheme?)DefaultThemeColors?.Clone() ?? ChardonnayTheme.GetLiveTheme();
+		=> ColorThemes.Create(colorTheme) ?? ColorThemes.CreateDefault(DefaultThemeColors ?? ChardonnayTheme.GetLiveTheme());
 
 	/// <summary>Show a color theme without saving it. <see cref="ApplySavedTheme"/> undoes it.</summary>
 	public static void PreviewColorTheme(Configuration.ColorScheme colorTheme)

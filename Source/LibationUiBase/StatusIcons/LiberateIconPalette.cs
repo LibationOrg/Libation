@@ -3,8 +3,8 @@ using SkiaSharp;
 namespace LibationUiBase.StatusIcons;
 
 /// <summary>
-/// The Liberate icon colors for one theme variant. These mirror the brushes both UIs' themes
-/// declare, so the generated icons match the surrounding chrome.
+/// The Liberate icon colors for one theme variant. These match Classic's own colors, so
+/// that the generated icons fit the surrounding window.
 /// </summary>
 internal readonly struct LiberateIconPalette
 {

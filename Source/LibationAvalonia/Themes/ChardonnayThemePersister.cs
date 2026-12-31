@@ -1,4 +1,5 @@
 ﻿using Avalonia.Media;
+using Avalonia.Styling;
 using Dinah.Core.IO;
 using FileManager;
 using LibationFileManager;
@@ -43,16 +44,19 @@ public class ChardonnayThemePersister : JsonFilePersister<ChardonnayTheme>
 		}
 	}
 
-	/// <summary>
-	/// The saved colors of both variants. An item the file has no color for, because the item is newer than the file,
-	/// gets the color of the selected built-in theme.
-	/// </summary>
+	/// <summary>The saved colors of both variants, with a color for every item, and without items that no longer exist.</summary>
 	public static ChardonnayTheme GetSavedTheme()
 	{
 		var theme = App.GetColorTheme(Configuration.Instance.ColorTheme);
 		using var persister = Create();
-		if (persister is not null)
-			ColorThemes.Copy(persister.Target, theme);
+		if (persister is null)
+			return theme;
+
+		var saved = (ChardonnayTheme)persister.Target.Clone();
+		ColorThemes.FillMissing(saved, theme);
+		foreach (var variant in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+			foreach (var name in theme.GetThemeColors(variant).Keys)
+				theme.SetColor(variant, name, saved.GetColor(variant, name));
 		return theme;
 	}
 

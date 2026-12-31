@@ -1,33 +1,93 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:res="using:LibationUiBase.Resources"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 xmlns:vm="clr-namespace:LibationAvalonia.ViewModels"
              mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="200" MinWidth="37" MinHeight="40"
 			 Background="Transparent"
-			 x:DataType="vm:LiberateStatusButtonViewModel"
              x:Class="LibationAvalonia.Views.LiberateStatusButton">
 
+	<UserControl.Resources>
+		<StreamGeometry x:Key="GlassBowl">M7,2 H25 C27.5,10 28.5,25 16,26.5 C3.5,25 4.5,10 7,2 Z</StreamGeometry>
+		<StreamGeometry x:Key="GlassStem">M16,26.5 V43 M8.5,44 H23.5</StreamGeometry>
+	</UserControl.Resources>
+
+	<!-- Fill and Stretch are set on the paths themselves, because the grid styles every Path in a cell -->
 	<UserControl.Styles>
+		<!-- the fill level carries the status, so it reads without relying on color -->
+		<Style Selector="Path#wine">
+			<Setter Property="IsVisible" Value="False" />
+		</Style>
+		<Style Selector="Path.outline">
+			<Setter Property="Stroke" Value="{DynamicResource GlassOutlineBrush}" />
+			<Setter Property="StrokeThickness" Value="1.8" />
+			<Setter Property="StrokeLineCap" Value="Round" />
+			<Setter Property="StrokeJoin" Value="Round" />
+		</Style>
+		<Style Selector="Grid.half Path#wine">
+			<Setter Property="IsVisible" Value="True" />
+			<Setter Property="Clip"><RectangleGeometry Rect="0,17,32,12" /></Setter>
+		</Style>
+		<Style Selector="Grid.full Path#wine">
+			<Setter Property="IsVisible" Value="True" />
+			<Setter Property="Clip"><RectangleGeometry Rect="0,8,32,20" /></Setter>
+		</Style>
+		<Style Selector="Grid.full Path.outline">
+			<Setter Property="Stroke" Value="{DynamicResource SystemBaseMediumHighColor}" />
+		</Style>
+		<Style Selector="Grid.error Path.outline">
+			<Setter Property="Stroke" Value="{DynamicResource SystemErrorTextColor}" />
+		</Style>
+		<Style Selector="Grid.unavailable">
+			<Setter Property="Opacity" Value="0.4" />
+		</Style>
+
+		<Style Selector="TextBlock.mark">
+			<Setter Property="FontSize" Value="10.5" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
+		</Style>
+		<Style Selector="TextBlock.mark.have">
+			<Setter Property="Foreground" Value="{DynamicResource AccentFillBrush}" />
+		</Style>
+
 		<Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
-			<Setter Property="Background" Value="{DynamicResource SystemChromeDisabledLowColor}" />
-			<Setter Property="BorderBrush" Value="{DynamicResource SystemChromeDisabledLowColor}" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderBrush" Value="Transparent" />
 		</Style>
 	</UserControl.Styles>
 
 	<Button
 		Name="button"
+		Classes="quiet"
+		Margin="6"
 		HorizontalAlignment="Stretch"
 		VerticalAlignment="Stretch"
+		HorizontalContentAlignment="Center"
 		Padding="0"
-		IsEnabled="{Binding	IsButtonEnabled}" Click="Button_Click" >
+		Click="Button_Click" >
 
-		<Grid RowDefinitions="*,8*,*">
-			<Image
-				Grid.Row="1"
-				Stretch="Uniform"
-				RenderOptions.BitmapInterpolationMode="HighQuality"
-				Source="{Binding ButtonImage}" />
-		</Grid>
+		<!-- drawn for a cell at normal grid size, and scaled with it -->
+		<Viewbox Stretch="Uniform">
+			<Panel Width="78" Height="74">
+				<Viewbox Name="seriesMark" Width="14" Height="14" IsVisible="False">
+					<Path Name="chevron" Classes="outline" Stretch="None" Fill="{x:Null}" Width="16" Height="16" Data="M5,2 L11,8 L5,14" />
+				</Viewbox>
+
+				<StackPanel Name="bookMark" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+						<Grid Name="glass" Width="32" Height="46">
+							<Path Name="wine" Stretch="None" VerticalAlignment="Top" Fill="{DynamicResource AccentFillBrush}" Data="{StaticResource GlassBowl}" />
+							<Path Classes="outline" Stretch="None" VerticalAlignment="Top" Fill="{x:Null}" Data="{StaticResource GlassBowl}" />
+							<Path Classes="outline" Stretch="None" VerticalAlignment="Top" Fill="{x:Null}" Data="{StaticResource GlassStem}" />
+							<TextBlock Name="errorMark" IsVisible="False" Text="!" FontSize="16" FontWeight="SemiBold" Margin="0,3,0,0"
+							           HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{DynamicResource SystemErrorTextColor}" />
+						</Grid>
+					<StackPanel Name="marks" VerticalAlignment="Center" Spacing="3">
+						<TextBlock Name="plusMark" Classes="mark" Text="{x:Static res:Strings.LiberateStatusButton_Plus}" IsVisible="False" />
+						<TextBlock Name="pdfMark" Classes="mark" Text="{x:Static res:Strings.LiberateStatusButton_Pdf}" IsVisible="False" />
+					</StackPanel>
+				</StackPanel>
+			</Panel>
+		</Viewbox>
 	</Button>
 </UserControl>

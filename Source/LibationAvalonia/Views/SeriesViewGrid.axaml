@@ -12,12 +12,10 @@
 	
 	<DataGrid
 		ClipboardCopyMode="IncludeHeader"
-		GridLinesVisibility="All"
 		AutoGenerateColumns="False"
 		ItemsSource="{Binding SeriesEntries}"
 		CanUserSortColumns="True"
-		CanUserReorderColumns="True"
-		BorderThickness="3">
+		CanUserReorderColumns="True">
 
 		<DataGrid.Styles>
 			<Style Selector="DataGridCell">

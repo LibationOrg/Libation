@@ -507,7 +507,7 @@ eine passende Audiodatei gefunden wird.</value>
   <data name="Help_LocateAudiobooksDialog" xml:space="preserve">
     <value>Libation durchsucht alle .m4b- und .mp3-Dateien in einem Ordner nach Audiodateien, die zu Büchern in Libations Datenbank gehören.
 
-Findet Libation eine Hörbuchdatei zu einem deiner Bücher, wird das Buch als „Befreit“ markiert (grüne Ampel).
+Findet Libation eine Hörbuchdatei zu einem deiner Bücher, wird das Buch als „Befreit“ markiert.
 
 Damit eine Audiodatei erkannt wird, muss das Buch in Libations Datenbank stehen. Wenn du Libation gerade neu installiert hast, füge zuerst alle deine Audible-Konten hinzu und scanne sie.
 

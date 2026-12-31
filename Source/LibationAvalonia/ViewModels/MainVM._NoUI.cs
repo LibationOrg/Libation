@@ -1,5 +1,4 @@
-﻿using Avalonia.Styling;
-using LibationFileManager;
+﻿using LibationFileManager;
 using LibationUiBase;
 using System.IO;
 
@@ -23,6 +22,5 @@ partial class MainVM
 		PictureStorage.SetDefaultImage(PictureSize.Native, ms3.ToArray());
 
 		BaseUtil.SetLoadImageDelegate(AvaloniaUtils.TryLoadImageOrDefault);
-		BaseUtil.SetIsDarkModeDelegate(() => App.Current.ActualThemeVariant == ThemeVariant.Dark);
 	}
 }
