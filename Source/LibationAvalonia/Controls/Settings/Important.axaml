@@ -103,6 +103,12 @@
 				
 			</WrapPanel>
 
+			<CheckBox
+				IsChecked="{Binding EnableIPv6, Mode=TwoWay}"
+				ToolTip.Tip="{Binding EnableIPv6Tip}">
+				<TextBlock Text="{Binding EnableIPv6Text}" />
+			</CheckBox>
+
 		</StackPanel>
 
 		<controls:GroupBox

@@ -116,6 +116,7 @@ public static class LibationScaffolding
 		{
 			config.LoadPersistentSettings(config.LibationFiles.SettingsFilePath);
 		}
+		ApplyIPv6Setting(config);
 		config.ValidateEnumSettings();
 		DeleteOpenSqliteFiles(config);
 		AudibleApiStorage.EnsureAccountsSettingsFileExists();
@@ -126,6 +127,21 @@ public static class LibationScaffolding
 		//
 
 		Migrations.migrate_to_v12_0_1(config);
+	}
+
+	private const string DisableIPv6Switch = "System.Net.DisableIPv6";
+
+	/// <summary>
+	/// The executables' project files turn IPv6 off because it stopped some users from reaching Audible (#889).
+	/// .NET reads the switch once, at the first use of any socket, so this runs as soon as settings are loaded.
+	/// On Linux, Avalonia's D-Bus connection counts too: if settings load after Avalonia has started, as in first-run
+	/// setup, HTTP may only use IPv6 from the next start.
+	/// </summary>
+	private static void ApplyIPv6Setting(Configuration config)
+	{
+		// When the setting is off, leave the switch alone: a custom build may have turned IPv6 on itself.
+		if (config.EnableIPv6)
+			AppContext.SetSwitch(DisableIPv6Switch, false);
 	}
 
 	/// <summary>
@@ -391,7 +407,7 @@ public static class LibationScaffolding
 			AudibleFileStorage.DecryptInProgressDirectory,
 			DecryptInProgressFiles = fileCount(AudibleFileStorage.DecryptInProgressDirectory),
 
-			disableIPv6 = AppContext.TryGetSwitch("System.Net.DisableIPv6", out bool disableIPv6Value),
+			disableIPv6 = AppContext.TryGetSwitch(DisableIPv6Switch, out bool disableIPv6Value) && disableIPv6Value,
 		});
 
 		if (InteropFactory.InteropFunctionsType is null)

@@ -40,6 +40,7 @@ public class ImportantSettingsVM : ViewModelBase
 		UseWebView = config.UseWebView;
 		CheckForUpgradesAtStartup = config.CheckForUpgradesAtStartup;
 		CheckForPreRelease = config.CheckForPreRelease;
+		EnableIPv6 = config.EnableIPv6;
 		LoggingLevel = config.LogLevel;
 		GridScaleFactor = scaleFactorToLinearRange(config.GridScaleFactor);
 		GridFontScaleFactor = scaleFactorToLinearRange(config.GridFontScaleFactor);
@@ -86,6 +87,7 @@ public class ImportantSettingsVM : ViewModelBase
 		config.UseWebView = UseWebView;
 		config.CheckForUpgradesAtStartup = CheckForUpgradesAtStartup;
 		config.CheckForPreRelease = CheckForPreRelease;
+		config.EnableIPv6 = EnableIPv6;
 		config.LogLevel = LoggingLevel;
 		config.TokenStorageMethod = SelectedTokenStorageMethod;
 		config.UiLanguage = SelectedLanguage.Name;
@@ -173,6 +175,8 @@ public class ImportantSettingsVM : ViewModelBase
 	public string CheckForUpgradesAtStartupTip { get; } = Configuration.GetHelpText(nameof(Configuration.CheckForUpgradesAtStartup));
 	public string CheckForPreReleaseText { get; } = SettingsText.Label(nameof(Configuration.CheckForPreRelease));
 	public string CheckForPreReleaseTip { get; } = Configuration.GetHelpText(nameof(Configuration.CheckForPreRelease));
+	public string EnableIPv6Text { get; } = SettingsText.Label(nameof(Configuration.EnableIPv6));
+	public string EnableIPv6Tip { get; } = Configuration.GetHelpText(nameof(Configuration.EnableIPv6));
 	public Serilog.Events.LogEventLevel[] LoggingLevels { get; } = Enum.GetValues<Serilog.Events.LogEventLevel>();
 	public string GridScaleFactorText { get; } = SettingsText.Label(nameof(Configuration.GridScaleFactor));
 	public string GridFontScaleFactorText { get; } = SettingsText.Label(nameof(Configuration.GridFontScaleFactor));
@@ -209,6 +213,7 @@ public class ImportantSettingsVM : ViewModelBase
 	public bool UseWebView { get; set; }
 	public bool CheckForUpgradesAtStartup { get; set; }
 	public bool CheckForPreRelease { get; set; }
+	public bool EnableIPv6 { get; set; }
 	public Serilog.Events.LogEventLevel LoggingLevel { get; set; }
 
 	public bool EncryptTokens

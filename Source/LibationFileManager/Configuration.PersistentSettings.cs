@@ -124,6 +124,9 @@ public partial class Configuration
 	[Description("Opt in to pre-release updates (not fully tested/may be unstable)")]
 	public bool CheckForPreRelease { get => GetNonString(defaultValue: false); set => SetNonString(value); }
 
+	[Description("Allow IPv6 connections (takes effect after restarting Libation)")]
+	public bool EnableIPv6 { get => GetNonString(defaultValue: false); set => SetNonString(value); }
+
 	[Description("Location for book storage. Includes destination of newly liberated books")]
 	public LongPath? Books
 	{

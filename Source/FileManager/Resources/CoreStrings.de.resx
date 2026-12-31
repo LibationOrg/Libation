@@ -471,6 +471,12 @@ nach der Änderung und füge es wieder hinzu (oder führe
 login-external aus). Die iPhone-Option kann Widevine nicht
 nutzen.</value>
   </data>
+  <data name="Help_EnableIPv6" xml:space="preserve">
+    <value>Wenn aktiviert, kann Libation auch IPv6 nutzen. Das ist
+standardmäßig aus, weil IPv6 in manchen Netzwerken nicht
+richtig funktioniert und Libation Audible dann nicht
+erreicht. Aktiviere es, wenn dein Netzwerk nur IPv6 hat.</value>
+  </data>
   <data name="Help_FindBetterQualityBooks" xml:space="preserve">
     <value>Prüft für alle befreiten Hörbücher in deiner Bibliothek, ob
 es auf den Audible-Servern ein Audioformat in höherer

@@ -56,6 +56,7 @@ namespace LibationWinForms.Dialogs
 			loggingLevelCb = new System.Windows.Forms.ComboBox();
 			tabControl = new System.Windows.Forms.TabControl();
 			tab1ImportantSettings = new System.Windows.Forms.TabPage();
+			enableIPv6Cbox = new System.Windows.Forms.CheckBox();
 			preReleaseCbox = new System.Windows.Forms.CheckBox();
 			checkForUpgradesCbox = new System.Windows.Forms.CheckBox();
 			themeLbl = new System.Windows.Forms.Label();
@@ -507,6 +508,7 @@ namespace LibationWinForms.Dialogs
 			// 
 			tab1ImportantSettings.AutoScroll = true;
 			tab1ImportantSettings.BackColor = System.Drawing.SystemColors.Window;
+			tab1ImportantSettings.Controls.Add(enableIPv6Cbox);
 			tab1ImportantSettings.Controls.Add(preReleaseCbox);
 			tab1ImportantSettings.Controls.Add(checkForUpgradesCbox);
 			tab1ImportantSettings.Controls.Add(themeLbl);
@@ -525,6 +527,16 @@ namespace LibationWinForms.Dialogs
 			tab1ImportantSettings.Size = new System.Drawing.Size(856, 457);
 			tab1ImportantSettings.TabIndex = 0;
 			tab1ImportantSettings.Text = "Important settings";
+			// 
+			// enableIPv6Cbox
+			// 
+			enableIPv6Cbox.AutoSize = true;
+			enableIPv6Cbox.Location = new System.Drawing.Point(6, 594);
+			enableIPv6Cbox.Name = "enableIPv6Cbox";
+			enableIPv6Cbox.Size = new System.Drawing.Size(92, 19);
+			enableIPv6Cbox.TabIndex = 15;
+			enableIPv6Cbox.Text = "[Enable IPv6]";
+			enableIPv6Cbox.UseVisualStyleBackColor = true;
 			// 
 			// preReleaseCbox
 			// 
@@ -685,10 +697,10 @@ namespace LibationWinForms.Dialogs
 			conversionSettingsGb.Controls.Add(conversionSettingsDescLbl);
 			conversionSettingsGb.Controls.Add(exportConversionSettingsBtn);
 			conversionSettingsGb.Controls.Add(importConversionSettingsBtn);
-			conversionSettingsGb.Location = new System.Drawing.Point(6, 595);
+			conversionSettingsGb.Location = new System.Drawing.Point(6, 620);
 			conversionSettingsGb.Name = "conversionSettingsGb";
 			conversionSettingsGb.Size = new System.Drawing.Size(810, 90);
-			conversionSettingsGb.TabIndex = 15;
+			conversionSettingsGb.TabIndex = 16;
 			conversionSettingsGb.TabStop = false;
 			conversionSettingsGb.Text = "[Conversion settings]";
 			//
@@ -2135,6 +2147,7 @@ namespace LibationWinForms.Dialogs
 		private System.Windows.Forms.Label absFolderLbl;
 		private System.Windows.Forms.ComboBox absFolderCb;
 		private System.Windows.Forms.CheckBox preReleaseCbox;
+		private System.Windows.Forms.CheckBox enableIPv6Cbox;
 		private System.Windows.Forms.GroupBox conversionSettingsGb;
 		private System.Windows.Forms.Label conversionSettingsDescLbl;
 		private System.Windows.Forms.Button exportConversionSettingsBtn;

@@ -44,8 +44,10 @@ public partial class SettingsDialog
 		gridFontScaleFactorLbl.Text = desc(nameof(config.GridFontScaleFactor));
 		checkForUpgradesCbox.Text = desc(nameof(config.CheckForUpgradesAtStartup));
 		preReleaseCbox.Text = desc(nameof(config.CheckForPreRelease));
+		enableIPv6Cbox.Text = desc(nameof(config.EnableIPv6));
 		toolTip.SetToolTip(checkForUpgradesCbox, Configuration.GetHelpText(nameof(config.CheckForUpgradesAtStartup)));
 		toolTip.SetToolTip(preReleaseCbox, Configuration.GetHelpText(nameof(config.CheckForPreRelease)));
+		toolTip.SetToolTip(enableIPv6Cbox, Configuration.GetHelpText(nameof(config.EnableIPv6)));
 
 		conversionSettingsGb.Text = ConversionSettingsUi.SectionLabel;
 		conversionSettingsDescLbl.Text = ConversionSettingsUi.SectionDescription;
@@ -83,6 +85,7 @@ public partial class SettingsDialog
 		overwriteExistingCbox.Checked = config.OverwriteExisting;
 		checkForUpgradesCbox.Checked = config.CheckForUpgradesAtStartup;
 		preReleaseCbox.Checked = config.CheckForPreRelease;
+		enableIPv6Cbox.Checked = config.EnableIPv6;
 		gridScaleFactorTbar.Value = scaleFactorToLinearRange(config.GridScaleFactor);
 		gridFontScaleFactorTbar.Value = scaleFactorToLinearRange(config.GridFontScaleFactor);
 
@@ -265,6 +268,7 @@ public partial class SettingsDialog
 		config.OverwriteExisting = overwriteExistingCbox.Checked;
 		config.CheckForUpgradesAtStartup = checkForUpgradesCbox.Checked;
 		config.CheckForPreRelease = preReleaseCbox.Checked;
+		config.EnableIPv6 = enableIPv6Cbox.Checked;
 
 		config.CreationTime = (creationTimeCb.SelectedItem as EnumDisplay<Configuration.DateTimeSource>)?.Value ?? Configuration.DateTimeSource.File;
 		config.LastWriteTime = (lastWriteTimeCb.SelectedItem as EnumDisplay<Configuration.DateTimeSource>)?.Value ?? Configuration.DateTimeSource.File;

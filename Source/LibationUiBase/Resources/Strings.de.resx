@@ -2943,6 +2943,10 @@ Serie</value>
     <value>Globales Limit für die Download-Geschwindigkeit in Byte pro Sekunde.</value>
     <comment>Configuration.DownloadSpeedLimit [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_EnableIPv6" xml:space="preserve">
+    <value>IPv6-Verbindungen erlauben (gilt erst nach einem Neustart von Libation)</value>
+    <comment>Configuration.EnableIPv6 [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_FileDownloadQuality" xml:space="preserve">
     <value>Von Audible angeforderte Audioqualität:</value>
     <comment>Configuration.FileDownloadQuality [Description]. The English must match it.</comment>

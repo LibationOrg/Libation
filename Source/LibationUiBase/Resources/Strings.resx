@@ -2942,6 +2942,10 @@ Order</value>
     <value>Global download speed limit in bytes per second.</value>
     <comment>Configuration.DownloadSpeedLimit [Description]. The English must match it.</comment>
   </data>
+  <data name="Setting_EnableIPv6" xml:space="preserve">
+    <value>Allow IPv6 connections (takes effect after restarting Libation)</value>
+    <comment>Configuration.EnableIPv6 [Description]. The English must match it.</comment>
+  </data>
   <data name="Setting_FileDownloadQuality" xml:space="preserve">
     <value>Audio quality to request from Audible:</value>
     <comment>Configuration.FileDownloadQuality [Description]. The English must match it.</comment>
