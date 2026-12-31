@@ -1188,8 +1188,8 @@ Display this help message again in the future?</value>
     <value>Use Widevine?</value>
   </data>
   <data name="GridContextMenu_AboutToRemoveManyFromAudible" xml:space="preserve">
-    <value>Libation is about to remove {0} from your Audible account. The only way to get them back
-is to re-add them to your Audible Library through the Audible website or app.
+    <value>Libation is about to remove {0} from your Audible library. The only way to get them back
+is to re-add them through the Audible website or app.
 
 Are you sure you want to remove the following {0}?
 
@@ -1197,8 +1197,8 @@ Are you sure you want to remove the following {0}?
     <comment>{0} = book count, e.g. &quot;3 books&quot;, {1} = book titles</comment>
   </data>
   <data name="GridContextMenu_AboutToRemoveOneFromAudible" xml:space="preserve">
-    <value>Libation is about to remove {0} from your Audible account. The only way to get it back
-is to re-add it to your Audible Library through the Audible website or app.
+    <value>Libation is about to remove {0} from your Audible library. The only way to get it back
+is to re-add it through the Audible website or app.
 
 Are you sure you want to remove the following {0}?
 
@@ -1233,7 +1233,7 @@ Are you sure you want to remove the following {0}?
     <value>Error saving book&apos;s location</value>
   </data>
   <data name="GridContextMenu_FailedToDeleteFromLibation" xml:space="preserve">
-    <value>Failed to delete {0} from Libation.
+    <value>Failed to delete {0} from Libation's library.
 
 {1}</value>
     <comment>{0} = booksStr, {1} = removedFromAudible.AggregateTitles()</comment>
@@ -1243,7 +1243,7 @@ Are you sure you want to remove the following {0}?
     <comment>{0} = booksStr</comment>
   </data>
   <data name="GridContextMenu_FailedToRemoveFromAudible" xml:space="preserve">
-    <value>Failed to remove {0} from Audible.
+    <value>Failed to remove {0} from your Audible library.
 
 {1}</value>
     <comment>{0} = booksStr, {1} = failedToRemove.AggregateTitles()</comment>
@@ -2594,10 +2594,10 @@ Wait for them to finish, or cancel the current queue, then try the upload again.
     <value>_Copy Row Contents</value>
   </data>
   <data name="ProductsDisplay_CouldNotRemoveBooksFromAudible" xml:space="preserve">
-    <value>Could not remove books from Audible.</value>
+    <value>Could not remove books from your Audible library.</value>
   </data>
   <data name="ProductsDisplay_CouldNotRemoveBooksFromThe" xml:space="preserve">
-    <value>Could not remove books from the library.</value>
+    <value>Could not remove books from Libation's library.</value>
   </data>
   <data name="ProductsDisplay_CouldNotUpdateDownloadStatus" xml:space="preserve">
     <value>Could not update download status.</value>
@@ -3435,7 +3435,7 @@ from Libation</value>
     <value>Restore</value>
   </data>
   <data name="TrashBinDialog_SearchDeletedBooks" xml:space="preserve">
-    <value>Search Deleted Books:</value>
+    <value>Search Trash Bin:</value>
   </data>
   <data name="TrashBinDialog_TrashBin" xml:space="preserve">
     <value>Trash Bin</value>

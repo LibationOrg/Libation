@@ -115,7 +115,7 @@
 			label2.Name = "label2";
 			label2.Size = new System.Drawing.Size(123, 15);
 			label2.TabIndex = 0;
-			label2.Text = "Search Deleted Books:";
+			label2.Text = "Search Trash Bin:";
 			// 
 			// textBox1
 			// 

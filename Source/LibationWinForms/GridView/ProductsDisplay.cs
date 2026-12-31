@@ -221,7 +221,7 @@ public partial class ProductsDisplay : UserControl
 		{
 			int removedCount = await ctx.RemoveAsync();
 			await RemoveToTrashDialog.ShowIfNeededAsync(this, removedCount);
-		}, "Could not remove books from the library.");
+		}, "Could not remove books from Libation's library.");
 		ctxMenu.Items.Add(removeMenuItem);
 
 		#endregion
@@ -319,7 +319,7 @@ public partial class ProductsDisplay : UserControl
 		{
 			ctxMenu.Items.Add(new ToolStripSeparator());
 			var removeFromAudibleMenuItem = new ToolStripMenuItem() { Text = ctx.RemoveFromAudibleText, Enabled = ctx.RemoveFromAudibleEnabled };
-			removeFromAudibleMenuItem.Click += async (_, _) => await RunLibraryOperationAsync(ctx.RemoveFromAudibleAsync, "Could not remove books from Audible.");
+			removeFromAudibleMenuItem.Click += async (_, _) => await RunLibraryOperationAsync(ctx.RemoveFromAudibleAsync, "Could not remove books from your Audible library.");
 			ctxMenu.Items.Add(removeFromAudibleMenuItem);
 		}
 

@@ -52,7 +52,7 @@
     <comment>{0} = p.LatestRelease</comment>
   </data>
   <data name="AboutDialog_ViewReleaseNotes" xml:space="preserve">
-    <value>Versionshinweise anzeigen</value>
+    <value>Neuerungen anzeigen</value>
   </data>
   <data name="AccountsDialog_AccountHasNotBeenAuthenticatedYet" xml:space="preserve">
     <value>Das Konto wurde noch nicht authentifiziert. Starte einen Scan, um dich anzumelden.</value>
@@ -99,7 +99,7 @@ E-Mail/Login</value>
     <value>Authentifiziere dieses Konto (z. B. durch einen Bibliotheksscan), bevor du es nach audible-cli exportierst.</value>
   </data>
   <data name="AccountsDialog_BlankAccount" xml:space="preserve">
-    <value>Konto fehlt</value>
+    <value>Konto-ID fehlt</value>
   </data>
   <data name="AccountsDialog_BlankRegion" xml:space="preserve">
     <value>Region fehlt</value>
@@ -259,7 +259,7 @@ Um dich mit einem Amazon-Konto anzumelden, schließe dieses Fenster, öffne Eins
     <value>Bitrate der Quelle übernehmen?</value>
   </data>
   <data name="Audio_MaxAudioSampleRate" xml:space="preserve">
-    <value>Maximale Abtastrate:</value>
+    <value>Maximale Samplerate:</value>
   </data>
   <data name="Audio_Mp3EncodingOptions" xml:space="preserve">
     <value>MP3-Kodierungsoptionen</value>
@@ -342,7 +342,7 @@ entfernen</value>
 Titel, die bereits heruntergeladen sind oder beim letzten Bibliotheksscan fehlten, werden nicht eingereiht.</value>
   </data>
   <data name="BackupRequest_MarkItDownloadPendingToTry" xml:space="preserve">
-    <value>markiere ihn als „Download ausstehend“, um es erneut zu versuchen</value>
+    <value>markiere die Titel als „Noch nicht heruntergeladen“, um es erneut zu versuchen</value>
   </data>
   <data name="BackupRequest_None" xml:space="preserve">
     <value>keine</value>
@@ -352,7 +352,7 @@ Titel, die bereits heruntergeladen sind oder beim letzten Bibliotheksscan fehlte
     <comment>{0} = title count, e.g. "3 titles"</comment>
   </data>
   <data name="BackupRequest_PreviouslyFailedToDownload" xml:space="preserve">
-    <value>Download zuvor fehlgeschlagen</value>
+    <value>Zuvor fehlgeschlagene Downloads</value>
   </data>
   <data name="BackupRequest_TitlesWaitingToRetryAfterA" xml:space="preserve">
     <value>Titel, die nach einem kürzlichen Fehler auf einen neuen Versuch warten</value>
@@ -370,7 +370,7 @@ Titel, die bereits heruntergeladen sind oder beim letzten Bibliotheksscan fehlte
     <value>Ignorieren</value>
   </data>
   <data name="BadBookActionDialog_RememberThisChoiceInSettings" xml:space="preserve">
-    <value>Diese Auswahl in den Einstellungen merken</value>
+    <value>Diese Auswahl in den Einstellungen speichern</value>
   </data>
   <data name="BadBookActionDialog_Retry" xml:space="preserve">
     <value>Wiederholen</value>
@@ -387,7 +387,7 @@ Titel, die bereits heruntergeladen sind oder beim letzten Bibliotheksscan fehlte
   </data>
   <data name="BookDetailsDialog_BookRating" xml:space="preserve">
     <value>&#xD;
-Bewertung des Buchs:&#xD;
+Buchbewertung:&#xD;
 {0}</value>
     <comment>{0} = bookRating</comment>
   </data>
@@ -403,7 +403,7 @@ Audible-ID: {7}</value>
     <comment>{0} = title, {1} = authors, {2} = narrators, {3} = length, {4} = categories, {5} = purchase date, {6} = language, {7} = Audible ID</comment>
   </data>
   <data name="BookDetailsDialog_DownloadPending" xml:space="preserve">
-    <value>Download ausstehend</value>
+    <value>Noch nicht heruntergeladen</value>
   </data>
   <data name="BookDetailsDialog_Downloaded" xml:space="preserve">
     <value>Heruntergeladen</value>
@@ -447,7 +447,7 @@ Serie: {0}</value>
     <value>Tags werden durch Leerzeichen getrennt. Jedes Tag kann Buchstaben, Ziffern und Unterstriche enthalten</value>
   </data>
   <data name="BookDetailsDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
-    <value>Beim nächsten Mal erneut herunterladen: auf „Download ausstehend“ setzen
+    <value>Beim nächsten Mal erneut herunterladen: auf „Noch nicht heruntergeladen“ setzen
 Nicht herunterladen: auf „Heruntergeladen“ setzen</value>
   </data>
   <data name="BookRecordsDialog_AllFiles" xml:space="preserve">
@@ -549,16 +549,16 @@ Nicht herunterladen: auf „Heruntergeladen“ setzen</value>
     <value>Audible meldet, dass dieses Konto gedrosselt wird. Das kann auch bei einer alten Geräteregistrierung vorkommen. Versuche zuerst diese Schritte zur Behebung.</value>
   </data>
   <data name="ContentLicenseDeniedUserMessage_ContentLicenseDenied" xml:space="preserve">
-    <value>Inhaltslizenz verweigert</value>
+    <value>Lizenz verweigert</value>
   </data>
   <data name="ContentLicenseDeniedUserMessage_ThisMayBeATemporaryInterruption" xml:space="preserve">
     <value>Möglicherweise ist der Dienst nur vorübergehend gestört. Wenn die Audible-App den Titel abspielen kann, versuche diese Schritte, um die Registrierung zu erneuern.</value>
   </data>
   <data name="ContentLicenseDeniedUserMessage_ThisTitleIsFromTheAudible" xml:space="preserve">
-    <value>Dieser Titel stammt aus dem Audible-Plus-Katalog. Möglicherweise ist er nicht mehr in Plus enthalten oder Audible begrenzt die Downloads. Prüfe deinen Zugriff in der Audible-App. Wenn der Titel dort läuft, versuche diese Schritte zur Behebung.</value>
+    <value>Dieser Titel stammt aus dem Audible-Plus-Katalog. Möglicherweise ist er nicht mehr in Plus enthalten, oder Audible lässt gerade keine weiteren Downloads zu. Prüfe in der Audible-App, ob du noch Zugriff hast. Wenn der Titel dort läuft, versuche die folgenden Schritte.</value>
   </data>
   <data name="ContentLicenseDeniedUserMessage_YouWereDeniedAContentLicense" xml:space="preserve">
-    <value>Für {0} wurde dir eine Inhaltslizenz verweigert
+    <value>Für {0} wurde dir die Lizenz verweigert
 
 Audible hat eine Drosselung wegen der veralteten Geräteregistrierung deines Kontos gemeldet.
 
@@ -568,7 +568,7 @@ Du musst keine Konten löschen. Beim nächsten Scannen oder Befreien wirst du ei
     <comment>{0} = bookTitleWithSubtitle</comment>
   </data>
   <data name="ContentLicenseDeniedUserMessage_YouWereDeniedAContentLicense2" xml:space="preserve">
-    <value>Für {0} wurde dir eine Inhaltslizenz verweigert
+    <value>Für {0} wurde dir die Lizenz verweigert
 
 {1}
 
@@ -580,55 +580,55 @@ Du musst keine Konten löschen. Beim nächsten Scannen oder Befreien wirst du ei
     <comment>{0} = title, {1} = diagnosis, {2} = AppScaffolding.LicenseRecoveryGuidance.Explanation, {3} = AppScaffolding.LicenseRecoveryGuidance.BuildSteps(locale, updateStatus, hasAdditionalMarketplaces: hasAdditionalMarketplaces), {4} = AppScaffolding.LicenseRecoveryGuidance.Fallback, {5} = AppendSuggestion()</comment>
   </data>
   <data name="ConversionSettingsUi_CouldNotExport" xml:space="preserve">
-    <value>Die Umwandlungseinstellungen konnten nicht exportiert werden:&#xD;
+    <value>Die Konvertierungseinstellungen konnten nicht exportiert werden:&#xD;
 {0}</value>
     <comment>{0} = error message</comment>
   </data>
   <data name="ConversionSettingsUi_CouldNotImport" xml:space="preserve">
-    <value>Die Umwandlungseinstellungen konnten nicht importiert werden. Es wurde nichts geändert.&#xD;
+    <value>Die Konvertierungseinstellungen konnten nicht importiert werden. Es wurde nichts geändert.&#xD;
 &#xD;
 {0}</value>
     <comment>{0} = error message</comment>
   </data>
   <data name="ConversionSettingsUi_CouldNotReadFile" xml:space="preserve">
-    <value>Die Datei mit den Umwandlungseinstellungen konnte nicht gelesen werden. Es wurde nichts geändert.&#xD;
+    <value>Die Datei mit den Konvertierungseinstellungen konnte nicht gelesen werden. Es wurde nichts geändert.&#xD;
 &#xD;
 {0}</value>
     <comment>{0} = error message</comment>
   </data>
   <data name="ConversionSettingsUi_ExportButtonText" xml:space="preserve">
-    <value>Umwandlungseinstellungen exportieren...</value>
+    <value>Konvertierungseinstellungen exportieren...</value>
   </data>
   <data name="ConversionSettingsUi_ExportButtonToolTip" xml:space="preserve">
-    <value>Speichere zuerst diesen Einstellungsdialog. Speichere danach die Einstellungen zur Dateiumwandlung in einer JSON-Datei, die auf einem anderen Computer oder von anderen Libation-Nutzern importiert werden kann.</value>
+    <value>Speichere zuerst diesen Einstellungsdialog. Speichere danach die Konvertierungseinstellungen in einer JSON-Datei, die auf einem anderen Computer oder von anderen Libation-Nutzern importiert werden kann.</value>
   </data>
   <data name="ConversionSettingsUi_ExportCaption" xml:space="preserve">
-    <value>Umwandlungseinstellungen exportieren</value>
+    <value>Konvertierungseinstellungen exportieren</value>
   </data>
   <data name="ConversionSettingsUi_ExportFailedCaption" xml:space="preserve">
     <value>Export fehlgeschlagen</value>
   </data>
   <data name="ConversionSettingsUi_ExportSucceeded" xml:space="preserve">
-    <value>Die Umwandlungseinstellungen wurden gespeichert in:&#xD;
+    <value>Die Konvertierungseinstellungen wurden gespeichert in:&#xD;
 {0}&#xD;
 &#xD;
 Gib diese Datei an deine Gruppe weiter oder importiere sie auf einem anderen Computer.</value>
     <comment>{0} = path of the file</comment>
   </data>
   <data name="ConversionSettingsUi_ExportSucceededCaption" xml:space="preserve">
-    <value>Umwandlungseinstellungen exportiert</value>
+    <value>Konvertierungseinstellungen exportiert</value>
   </data>
   <data name="ConversionSettingsUi_ImportButtonText" xml:space="preserve">
-    <value>Umwandlungseinstellungen importieren...</value>
+    <value>Konvertierungseinstellungen importieren...</value>
   </data>
   <data name="ConversionSettingsUi_ImportButtonToolTip" xml:space="preserve">
-    <value>Lädt Einstellungen zur Dateiumwandlung aus einer JSON-Datei, die auf einem anderen Computer oder von anderen Libation-Nutzern exportiert wurde. Speichere zuerst diesen Einstellungsdialog, damit nicht gespeicherte Änderungen nicht überschrieben werden.</value>
+    <value>Lädt Konvertierungseinstellungen aus einer JSON-Datei, die auf einem anderen Computer oder von anderen Libation-Nutzern exportiert wurde. Speichere zuerst diesen Einstellungsdialog, damit nicht gespeicherte Änderungen nicht überschrieben werden.</value>
   </data>
   <data name="ConversionSettingsUi_ImportCaption" xml:space="preserve">
-    <value>Umwandlungseinstellungen importieren</value>
+    <value>Konvertierungseinstellungen importieren</value>
   </data>
   <data name="ConversionSettingsUi_ImportConfirmBody" xml:space="preserve">
-    <value>Umwandlungseinstellungen aus dieser Datei importieren?&#xD;
+    <value>Konvertierungseinstellungen aus dieser Datei importieren?&#xD;
 &#xD;
 Dadurch werden deine Namensvorlagen, Ersatzzeichen, Audioqualität und Korrekturoptionen aktualisiert. Einstellungen, die nicht in der Datei stehen, und alle anderen Einstellungen bleiben unverändert.</value>
   </data>
@@ -636,24 +636,24 @@ Dadurch werden deine Namensvorlagen, Ersatzzeichen, Audioqualität und Korrektur
     <value>Import fehlgeschlagen</value>
   </data>
   <data name="ConversionSettingsUi_ImportSucceeded" xml:space="preserve">
-    <value>Die Umwandlungseinstellungen wurden importiert aus:&#xD;
+    <value>Die Konvertierungseinstellungen wurden importiert aus:&#xD;
 {0}&#xD;
 &#xD;
 Die importierten Einstellungen sind bereits gespeichert und gelten ab dem nächsten Buch, das du befreist.</value>
     <comment>{0} = path of the file</comment>
   </data>
   <data name="ConversionSettingsUi_ImportSucceededCaption" xml:space="preserve">
-    <value>Umwandlungseinstellungen importiert</value>
+    <value>Konvertierungseinstellungen importiert</value>
   </data>
   <data name="ConversionSettingsUi_Notes" xml:space="preserve">
     <value>Hinweise:</value>
     <comment>Heading of a list</comment>
   </data>
   <data name="ConversionSettingsUi_SectionDescription" xml:space="preserve">
-    <value>Teile Namensvorlagen, Ersatzzeichen, Audioqualität und Korrekturoptionen als JSON-Datei. Pfade, Konten, Token, Audiobookshelf-Zugangsdaten und Fensteranordnung sind nie enthalten. Exportiert werden die gespeicherten Einstellungen. Speichere diesen Dialog also vor dem Export.</value>
+    <value>Teile Namensvorlagen, Ersatzzeichen, Audioqualität und Korrekturoptionen als JSON-Datei. Pfade, Konten, Tokens, Audiobookshelf-Zugangsdaten und Fensteranordnung sind nie enthalten. Exportiert werden die gespeicherten Einstellungen. Speichere diesen Dialog also vor dem Export.</value>
   </data>
   <data name="ConversionSettingsUi_SectionLabel" xml:space="preserve">
-    <value>Einstellungen zur Dateiumwandlung</value>
+    <value>Konvertierungseinstellungen</value>
   </data>
   <data name="ConversionSettingsUi_Warnings" xml:space="preserve">
     <value>Warnungen:</value>
@@ -845,8 +845,7 @@ Zeichen</value>
     <value>NTFS:</value>
   </data>
   <data name="EditReplacementChars_ReplacementText" xml:space="preserve">
-    <value>Ersatz-
-text</value>
+    <value>Ersatztext</value>
   </data>
   <data name="EditReplacementChars_Save" xml:space="preserve">
     <value>Speichern</value>
@@ -898,10 +897,10 @@ System:</value>
 Audible-Plus-Titel</value>
   </data>
   <data name="EntryStatus_BookDownloadPending" xml:space="preserve">
-    <value>Buch-Download ausstehend</value>
+    <value>Buch noch nicht heruntergeladen</value>
   </data>
   <data name="EntryStatus_BookDownloadedERROR" xml:space="preserve">
-    <value>FEHLER beim Buch-Download</value>
+    <value>FEHLER beim Herunterladen des Buchs</value>
   </data>
   <data name="EntryStatus_ClickToCollapse" xml:space="preserve">
     <value>Zum Einklappen klicken</value>
@@ -927,7 +926,7 @@ Es gibt keinen weiteren Versuch</value>
   </data>
   <data name="EntryStatus_PDFDownloadPending" xml:space="preserve">
     <value>&#xD;
-PDF-Download ausstehend</value>
+PDF noch nicht heruntergeladen</value>
   </data>
   <data name="EntryStatus_PDFDownloaded" xml:space="preserve">
     <value>&#xD;
@@ -1073,7 +1072,7 @@ Bibliotheksscan nicht gefunden wurde</value>
     <value>ASIN</value>
   </data>
   <data name="FindBetterQualityBooksDialog_AnErrorOccurredWhileMarkingBooks" xml:space="preserve">
-    <value>Beim Markieren der Bücher als „Download ausstehend“ ist ein Fehler aufgetreten. Weitere Informationen findest du in den Protokollen.</value>
+    <value>Beim Markieren der Bücher als „Noch nicht heruntergeladen“ ist ein Fehler aufgetreten. Weitere Informationen findest du in den Protokollen.</value>
   </data>
   <data name="FindBetterQualityBooksDialog_AnErrorOccurredWhileScanningFor" xml:space="preserve">
     <value>Bei der Suche nach Büchern in besserer Qualität ist ein Fehler aufgetreten. Weitere Informationen findest du in den Protokollen.</value>
@@ -1141,17 +1140,17 @@ Libation hat deine Download-Einstellungen automatisch auf höhere Audioqualität
 Libation hat in deinen Einstellungen automatisch die Anforderung von xHE-AAC-Audio aktiviert.</value>
   </data>
   <data name="FindBetterQualityBooksViewModel_Mark1BookAsDownloadPending" xml:space="preserve">
-    <value>1 Buch als „Download ausstehend“ markieren</value>
+    <value>1 Buch als „Noch nicht heruntergeladen“ markieren</value>
   </data>
   <data name="FindBetterQualityBooksViewModel_MarkBooksAsDownloadPending" xml:space="preserve">
-    <value>{0} Bücher als „Download ausstehend“ markieren</value>
+    <value>{0} Bücher als „Noch nicht heruntergeladen“ markieren</value>
     <comment>{0} = value</comment>
   </data>
   <data name="FindBetterQualityBooksViewModel_Marked1BookAsDownloadPending" xml:space="preserve">
-    <value>1 Buch wurde als „Download ausstehend“ markiert.</value>
+    <value>1 Buch wurde als „Noch nicht heruntergeladen“ markiert.</value>
   </data>
   <data name="FindBetterQualityBooksViewModel_MarkedBooksAsDownloadPending" xml:space="preserve">
-    <value>{0} Bücher wurden als „Download ausstehend“ markiert.</value>
+    <value>{0} Bücher wurden als „Noch nicht heruntergeladen“ markiert.</value>
     <comment>{0} = MarkedCount</comment>
   </data>
   <data name="FindBetterQualityBooksViewModel_OfScanned" xml:space="preserve">
@@ -1176,7 +1175,7 @@ Mit der Option „Widevine verwenden“ werden Widevine-geschützte Formate abge
 
 Klicke zum Starten auf „Audible nach höherer Audioqualität durchsuchen“.
 
-Klicke danach auf „X Bücher als ‚Download ausstehend‘ markieren“, damit Libation diese Bücher im besseren Format erneut herunterlädt.
+Klicke danach auf „X Bücher als ‚Noch nicht heruntergeladen‘ markieren“, damit Libation diese Bücher im besseren Format erneut herunterlädt.
 
 Beim Markieren werden Widevine und xHE-AAC automatisch eingestellt, und bei Bedarf wirst du aufgefordert, dich neu anzumelden, damit die besseren Audiodaten heruntergeladen werden.
 
@@ -1188,8 +1187,8 @@ Diesen Hinweis künftig wieder anzeigen?</value>
     <value>Widevine verwenden?</value>
   </data>
   <data name="GridContextMenu_AboutToRemoveManyFromAudible" xml:space="preserve">
-    <value>Libation ist dabei, {0} aus deinem Audible-Konto zu entfernen. Du kannst sie nur zurückbekommen,
-indem du sie über die Audible-Website oder -App wieder zu deiner Audible-Bibliothek hinzufügst.
+    <value>Libation ist dabei, {0} aus deiner Audible-Bibliothek zu entfernen. Du kannst sie nur zurückbekommen,
+indem du sie über die Audible-Website oder -App wieder hinzufügst.
 
 Möchtest du wirklich {0} entfernen?
 
@@ -1197,8 +1196,8 @@ Möchtest du wirklich {0} entfernen?
     <comment>{0} = book count, e.g. &quot;3 books&quot;, {1} = book titles</comment>
   </data>
   <data name="GridContextMenu_AboutToRemoveOneFromAudible" xml:space="preserve">
-    <value>Libation ist dabei, {0} aus deinem Audible-Konto zu entfernen. Du kannst es nur zurückbekommen,
-indem du es über die Audible-Website oder -App wieder zu deiner Audible-Bibliothek hinzufügst.
+    <value>Libation ist dabei, {0} aus deiner Audible-Bibliothek zu entfernen. Du kannst es nur zurückbekommen,
+indem du es über die Audible-Website oder -App wieder hinzufügst.
 
 Möchtest du wirklich {0} entfernen?
 
@@ -1233,7 +1232,7 @@ Möchtest du wirklich {0} entfernen?
     <value>Fehler beim Speichern des Speicherorts</value>
   </data>
   <data name="GridContextMenu_FailedToDeleteFromLibation" xml:space="preserve">
-    <value>Libation konnte {0} nicht aus Libation löschen.
+    <value>Libation konnte {0} nicht aus der eigenen Bibliothek löschen.
 
 {1}</value>
     <comment>{0} = booksStr, {1} = removedFromAudible.AggregateTitles()</comment>
@@ -1243,7 +1242,7 @@ Möchtest du wirklich {0} entfernen?
     <comment>{0} = booksStr</comment>
   </data>
   <data name="GridContextMenu_FailedToRemoveFromAudible" xml:space="preserve">
-    <value>Libation konnte {0} nicht aus Audible entfernen.
+    <value>Libation konnte {0} nicht aus deiner Audible-Bibliothek entfernen.
 
 {1}</value>
     <comment>{0} = booksStr, {1} = failedToRemove.AggregateTitles()</comment>
@@ -1271,7 +1270,7 @@ Möchtest du wirklich {0} entfernen?
     <comment>{0} = book title</comment>
   </data>
   <data name="GridContextMenu_MarkAsDownloadPending" xml:space="preserve">
-    <value>Als „Download {0}ausstehend“ markieren</value>
+    <value>Als „{0}Noch nicht heruntergeladen“ markieren</value>
     <comment>{0} = Accelerator</comment>
   </data>
   <data name="GridContextMenu_MarkAsDownloaded" xml:space="preserve">
@@ -1279,7 +1278,7 @@ Möchtest du wirklich {0} entfernen?
     <comment>{0} = Accelerator</comment>
   </data>
   <data name="GridContextMenu_MarkPDFAsDownloadPending" xml:space="preserve">
-    <value>PDF als „Download ausstehend“ markieren</value>
+    <value>PDF als „Noch nicht heruntergeladen“ markieren</value>
   </data>
   <data name="GridContextMenu_MarkPDFAsDownloaded" xml:space="preserve">
     <value>PDF als „Heruntergeladen“ markieren</value>
@@ -1424,7 +1423,7 @@ Möchtest du wirklich {0} entfernen?
     <value>Anzeigeeinstellungen anwenden</value>
   </data>
   <data name="Important_AuthenticationTokens" xml:space="preserve">
-    <value>Authentifizierungs-Token</value>
+    <value>Authentifizierungs-Tokens</value>
   </data>
   <data name="Important_BooksLocation" xml:space="preserve">
     <value>Bücherordner</value>
@@ -1457,7 +1456,7 @@ Möchtest du wirklich {0} entfernen?
     <value>Design:</value>
   </data>
   <data name="LastDownloadStatus_DoubleClickToOpenVRelease" xml:space="preserve">
-    <value>Doppelklicken, um die Versionshinweise zu v{0} zu öffnen</value>
+    <value>Doppelklicken, um die Neuerungen in v{0} anzuzeigen</value>
     <comment>{0} = LastDownloadedVersion!.ToVersionString()</comment>
   </data>
   <data name="LastDownloadStatus_FileV" xml:space="preserve">
@@ -1478,7 +1477,7 @@ Libation v{3}</value>
     <value>Speicherort der Libation-Dateien</value>
   </data>
   <data name="LibationFilesDialog_FlatpakDoesNotKeepFilesInThisFolder" xml:space="preserve">
-    <value>Flatpak behält Dateien in diesem Ordner nicht. Die Einstellungen und die Bibliothek von Libation würden beim Schließen von Libation gelöscht:
+    <value>Flatpak behält Dateien in diesem Ordner nicht. Beim Schließen von Libation würden deine Einstellungen und deine Bibliothek gelöscht:
 {0}
 
 Wähle einen Ordner innerhalb eines dieser Ordner:
@@ -1543,7 +1542,7 @@ Möchtest du neue Einstellungen in diesem Ordner anlegen?
     <value>Wenn die Audiodatei gefunden wird, das Buch als „Heruntergeladen“ markieren</value>
   </data>
   <data name="LiberatedStatusBatchAutoDialog_IfTheAudioFileCannotBe" xml:space="preserve">
-    <value>Wenn die Audiodatei nicht gefunden wird, das Buch als „Download ausstehend“ markieren</value>
+    <value>Wenn die Audiodatei nicht gefunden wird, das Buch als „Noch nicht heruntergeladen“ markieren</value>
   </data>
   <data name="LiberatedStatusBatchAutoDialog_LiberatedStatusWhetherTheBookHas" xml:space="preserve">
     <value>Befreiungsstatus: ob das Buch heruntergeladen wurde</value>
@@ -1555,7 +1554,7 @@ Möchtest du neue Einstellungen in diesem Ordner anlegen?
     <value>Buch</value>
   </data>
   <data name="LiberatedStatusBatchManualDialog_DownloadPending" xml:space="preserve">
-    <value>Download ausstehend</value>
+    <value>Noch nicht heruntergeladen</value>
   </data>
   <data name="LiberatedStatusBatchManualDialog_Downloaded" xml:space="preserve">
     <value>Heruntergeladen</value>
@@ -1570,7 +1569,7 @@ Möchtest du neue Einstellungen in diesem Ordner anlegen?
     <value>Speichern</value>
   </data>
   <data name="LiberatedStatusBatchManualDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
-    <value>Beim nächsten Mal erneut herunterladen: auf „Download ausstehend“ setzen
+    <value>Beim nächsten Mal erneut herunterladen: auf „Noch nicht heruntergeladen“ setzen
 Nicht herunterladen: auf „Heruntergeladen“ setzen</value>
   </data>
   <data name="LibraryStatsText_AllBooksBackedUp" xml:space="preserve">
@@ -2291,7 +2290,7 @@ Libation neu starten.</value>
 - IGNORIEREN: Dieses Buch dauerhaft ignorieren. Mit den übrigen Büchern in der Warteschlange fortfahren. (Es gibt später keinen weiteren Versuch.)
 
 Wähle „Auf alle übrigen Bücher in dieser Warteschlange anwenden“, damit deine Auswahl für den Rest dieser Warteschlange gilt.
-Wähle „Diese Auswahl in den Einstellungen merken“, um deine Auswahl in den Einstellungen unter Download/Entschlüsselung zu speichern.</value>
+Wähle „Diese Auswahl in den Einstellungen speichern“, damit sie auch künftig gilt (Einstellungen unter Download/Entschlüsselung).</value>
     <comment>{0} = details</comment>
   </data>
   <data name="ProcessBookViewModel_Cancelled" xml:space="preserve">
@@ -2350,15 +2349,15 @@ Wähle „Diese Auswahl in den Einstellungen merken“, um deine Auswahl in den 
     <comment>{0} = error message</comment>
   </data>
   <data name="ProcessBookViewModel_LogLicenseDenied" xml:space="preserve">
-    <value>{0}:  Inhaltslizenz verweigert. Prüfe in deinem Audible-Konto, ob du Zugriff auf diesen Titel hast. - {1}</value>
+    <value>{0}:  Lizenz verweigert. Prüfe in deinem Audible-Konto, ob du Zugriff auf diesen Titel hast. - {1}</value>
     <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book</comment>
   </data>
   <data name="ProcessBookViewModel_LogPlusDenied" xml:space="preserve">
-    <value>{0}:  Inhaltslizenz für diesen Titel aus dem Audible-Plus-Katalog verweigert. Prüfe in der Audible-App, ob du Zugriff hast. Wenn er dort läuft, registriere das Gerät neu: {2}. Bei starker Plus-Nutzung musst du manchmal auch 24 bis 48 Stunden warten, gelegentlich ein paar Tage. - {1}</value>
+    <value>{0}:  Lizenz für diesen Titel aus dem Audible-Plus-Katalog verweigert. Prüfe in der Audible-App, ob du Zugriff hast. Wenn er dort läuft, registriere das Gerät neu: {2}. Bei starker Plus-Nutzung musst du manchmal auch 24 bis 48 Stunden warten, gelegentlich ein paar Tage. - {1}</value>
     <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book, {2} = web address</comment>
   </data>
   <data name="ProcessBookViewModel_LogPossibleOutage" xml:space="preserve">
-    <value>{0}:  Inhaltslizenz verweigert. Möglicherweise gibt es eine vorübergehende Störung. Wenn die Audible-App den Titel abspielt, registriere das Gerät neu: {2}. Sonst kann es helfen, 24 bis 48 Stunden zu warten, manchmal ein paar Tage. - {1}</value>
+    <value>{0}:  Lizenz verweigert. Möglicherweise gibt es eine vorübergehende Störung. Wenn die Audible-App den Titel abspielt, registriere das Gerät neu: {2}. Sonst kann es helfen, 24 bis 48 Stunden zu warten, manchmal ein paar Tage. - {1}</value>
     <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book, {2} = web address</comment>
   </data>
   <data name="ProcessBookViewModel_LogStepBegin" xml:space="preserve">
@@ -2458,7 +2457,7 @@ Wähle „Diese Auswahl in den Einstellungen merken“, um deine Auswahl in den 
 
 {0}
 
-Trage das im Hauptfenster von Libation unter Einstellungen &gt; Audiobookshelf ein und versuche es dann erneut.</value>
+Trage das im Hauptfenster von Libation unter Einstellungen -&gt; Audiobookshelf ein und versuche es dann erneut.</value>
     <comment>{0} = list of what is missing, one per line</comment>
   </data>
   <data name="ProcessQueueViewModel_AudiobookshelfNotConfigured" xml:space="preserve">
@@ -2496,7 +2495,7 @@ Dort gespeicherte Dateien werden beim Schließen von Libation gelöscht. Ändere
   <data name="ProcessQueueViewModel_LibationCouldNotQueueADownload" xml:space="preserve">
     <value>Libation konnte keinen Download für diesen Titel einreihen.
 
-Wenn er herunterladbar sein sollte: Prüfe, ob er bereits befreit ist, markiere ihn als „Download ausstehend“ oder prüfe, ob ein Bibliotheksscan nötig ist.</value>
+Wenn er herunterladbar sein sollte: Prüfe, ob er bereits befreit ist, markiere ihn als „Noch nicht heruntergeladen“ oder prüfe, ob ein Bibliotheksscan nötig ist.</value>
   </data>
   <data name="ProcessQueueViewModel_LibationWasUnableToCreateThe" xml:space="preserve">
     <value>Libation konnte den Bücherordner nicht erstellen:
@@ -2594,10 +2593,10 @@ Warte, bis sie fertig sind, oder brich die aktuelle Warteschlange ab. Versuche d
     <value>Zeileninhalt kopie_ren</value>
   </data>
   <data name="ProductsDisplay_CouldNotRemoveBooksFromAudible" xml:space="preserve">
-    <value>Bücher konnten nicht aus Audible entfernt werden.</value>
+    <value>Bücher konnten nicht aus deiner Audible-Bibliothek entfernt werden.</value>
   </data>
   <data name="ProductsDisplay_CouldNotRemoveBooksFromThe" xml:space="preserve">
-    <value>Bücher konnten nicht aus der Bibliothek entfernt werden.</value>
+    <value>Bücher konnten nicht aus der Bibliothek von Libation entfernt werden.</value>
   </data>
   <data name="ProductsDisplay_CouldNotUpdateDownloadStatus" xml:space="preserve">
     <value>Download-Status konnte nicht aktualisiert werden.</value>
@@ -2623,8 +2622,7 @@ Warte, bis sie fertig sind, oder brich die aktuelle Warteschlange ab. Versuche d
 bis</value>
   </data>
   <data name="ProductsDisplay_IsSpatial" xml:space="preserve">
-    <value>Raum-
-klang</value>
+    <value>Raumklang</value>
   </data>
   <data name="ProductsDisplay_LastDownload" xml:space="preserve">
     <value>Letzter
@@ -3042,7 +3040,7 @@ Verwende am besten keinen Ordner, der in Echtzeit gesichert wird, z. B. Dropbox,
     <comment>Configuration.MaxConcurrentDownloads [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_MaxSampleRate" xml:space="preserve">
-    <value>Maximale Abtastrate</value>
+    <value>Maximale Samplerate</value>
     <comment>Configuration.MaxSampleRate [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_MaximumFileDuration" xml:space="preserve">
@@ -3115,7 +3113,7 @@ Verwende am besten keinen Ordner, der in Echtzeit gesichert wird, z. B. Dropbox,
     <comment>Configuration.ThemeVariant [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_TokenStorageMethod" xml:space="preserve">
-    <value>Authentifizierungs-Token verschlüsselt speichern. Wenn deaktiviert, werden sie im Klartext gespeichert.</value>
+    <value>Authentifizierungs-Tokens verschlüsselt speichern. Wenn deaktiviert, werden sie im Klartext gespeichert.</value>
     <comment>Configuration.TokenStorageMethod [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_UiLanguage" xml:space="preserve">
@@ -3319,25 +3317,25 @@ befreie deine Bücher einzeln, indem du auf die Ampel klickst.</value>
     <value>Dies ist eine weitere Option</value>
   </data>
   <data name="TokenStorageSettingsUi_AuthenticationTokensWillBeStoredAs" xml:space="preserve">
-    <value>Authentifizierungs-Token werden als lesbarer Klartext in AccountsSettings.json gespeichert.</value>
+    <value>Authentifizierungs-Tokens werden als lesbarer Klartext in AccountsSettings.json gespeichert.</value>
   </data>
   <data name="TokenStorageSettingsUi_ConfirmTokenConversion" xml:space="preserve">
     <value>Token-Umwandlung bestätigen</value>
   </data>
   <data name="TokenStorageSettingsUi_ConvertExistingTokens" xml:space="preserve">
-    <value>Vorhandene Token umwandeln?</value>
+    <value>Vorhandene Tokens umwandeln?</value>
   </data>
   <data name="TokenStorageSettingsUi_ConvertExistingTokensInAccountsSettingsJson" xml:space="preserve">
-    <value>Vorhandene Token in AccountsSettings.json an die ausgewählte Speichermethode anpassen.</value>
+    <value>Vorhandene Tokens in AccountsSettings.json an die ausgewählte Speichermethode anpassen.</value>
   </data>
   <data name="TokenStorageSettingsUi_DecryptAndReSaveExistingEncrypted" xml:space="preserve">
-    <value>Vorhandene verschlüsselte Authentifizierungs-Token entschlüsseln und als Klartext neu speichern? Dadurch sind diese Token in der Datei mit den Kontoeinstellungen lesbar.</value>
+    <value>Vorhandene verschlüsselte Authentifizierungs-Tokens entschlüsseln und als Klartext neu speichern? Dadurch sind diese Tokens in der Datei mit den Kontoeinstellungen lesbar.</value>
   </data>
   <data name="TokenStorageSettingsUi_EncryptAndReSaveExistingPlaintext" xml:space="preserve">
-    <value>Vorhandene Authentifizierungs-Token im Klartext verschlüsseln und neu speichern, damit sie der aktuellen Einstellung entsprechen?</value>
+    <value>Vorhandene Authentifizierungs-Tokens im Klartext verschlüsseln und neu speichern, damit sie der aktuellen Einstellung entsprechen?</value>
   </data>
   <data name="TokenStorageSettingsUi_EncryptedTokenStorageRequiresAnOS" xml:space="preserve">
-    <value>Die verschlüsselte Token-Speicherung braucht einen Schlüsselspeicher des Betriebssystems. Der ist nicht verfügbar. Token können nicht verschlüsselt gespeichert werden.</value>
+    <value>Die verschlüsselte Token-Speicherung braucht einen Schlüsselspeicher des Betriebssystems. Der ist nicht verfügbar. Tokens können nicht verschlüsselt gespeichert werden.</value>
   </data>
   <data name="TokenStorageSettingsUi_EncryptedTokenStorageRequiresAnOS2" xml:space="preserve">
     <value>Die verschlüsselte Token-Speicherung braucht einen Schlüsselspeicher des Betriebssystems. Der ist nicht verfügbar: {0}</value>
@@ -3350,7 +3348,7 @@ befreie deine Bücher einzeln, indem du auf die Ampel klickst.</value>
     <value>Schlüssel exportiert</value>
   </data>
   <data name="TokenStorageSettingsUi_ExistingAuthenticationTokensWereUpdatedTo" xml:space="preserve">
-    <value>Die vorhandenen Authentifizierungs-Token wurden an die ausgewählte Speichermethode angepasst.</value>
+    <value>Die vorhandenen Authentifizierungs-Tokens wurden an die ausgewählte Speichermethode angepasst.</value>
   </data>
   <data name="TokenStorageSettingsUi_ExportEncryptionKey" xml:space="preserve">
     <value>Schlüssel exportieren...</value>
@@ -3364,7 +3362,7 @@ befreie deine Bücher einzeln, indem du auf die Ampel klickst.</value>
   <data name="TokenStorageSettingsUi_ExportTheEncryptionMasterKeyTo" xml:space="preserve">
     <value>Den Hauptschlüssel der Verschlüsselung in eine Datei exportieren, um ihn in Docker oder auf einem anderen Computer zu verwenden?&#xD;
 &#xD;
-Mit dieser Datei kann jeder die verschlüsselten Token in AccountsSettings.json entschlüsseln. Behandle sie wie ein Passwort.</value>
+Mit dieser Datei kann jeder die verschlüsselten Tokens in AccountsSettings.json entschlüsseln. Behandle sie wie ein Passwort.</value>
   </data>
   <data name="TokenStorageSettingsUi_ExportTheOSBoundEncryptionMaster" xml:space="preserve">
     <value>Exportiert den an das Betriebssystem gebundenen Hauptschlüssel der Verschlüsselung in eine Datei, für Docker oder einen anderen Computer. Behandle die Datei wie ein Passwort.</value>
@@ -3376,13 +3374,13 @@ Fehlgeschlagene Kategorien: {1}</value>
     <comment>{0} = error, {1} = category list</comment>
   </data>
   <data name="TokenStorageSettingsUi_NewAndRefreshedAuthenticationTokensWill" xml:space="preserve">
-    <value>Neue und erneuerte Authentifizierungs-Token werden ab jetzt verschlüsselt gespeichert. Möchtest du auch vorhandene Klartext-Token verschlüsseln und neu speichern?</value>
+    <value>Neue und erneuerte Authentifizierungs-Tokens werden ab jetzt verschlüsselt gespeichert. Möchtest du auch vorhandene Klartext-Tokens verschlüsseln und neu speichern?</value>
   </data>
   <data name="TokenStorageSettingsUi_NewAndRefreshedAuthenticationTokensWill2" xml:space="preserve">
-    <value>Neue und erneuerte Authentifizierungs-Token werden ab jetzt im Klartext gespeichert. Möchtest du auch vorhandene verschlüsselte Token entschlüsseln und neu speichern? Dadurch sind diese Token in der Datei mit den Kontoeinstellungen lesbar.</value>
+    <value>Neue und erneuerte Authentifizierungs-Tokens werden ab jetzt im Klartext gespeichert. Möchtest du auch vorhandene verschlüsselte Tokens entschlüsseln und neu speichern? Dadurch sind diese Tokens in der Datei mit den Kontoeinstellungen lesbar.</value>
   </data>
   <data name="TokenStorageSettingsUi_StoreAuthenticationTokensEncryptedUncheckingThis" xml:space="preserve">
-    <value>Authentifizierungs-Token verschlüsselt speichern. Wenn deaktiviert, werden sie im Klartext gespeichert.</value>
+    <value>Authentifizierungs-Tokens verschlüsselt speichern. Wenn deaktiviert, werden sie im Klartext gespeichert.</value>
   </data>
   <data name="TokenStorageSettingsUi_TokenConversionFailed" xml:space="preserve">
     <value>Token-Umwandlung fehlgeschlagen</value>
@@ -3394,10 +3392,10 @@ Fehlgeschlagene Kategorien: {1}</value>
     <value>Die Token-Umwandlung ist fehlgeschlagen. Die ursprüngliche Datei AccountsSettings.json wurde nicht verändert.</value>
   </data>
   <data name="TokenStorageSettingsUi_TokensUpdated" xml:space="preserve">
-    <value>Token aktualisiert</value>
+    <value>Tokens aktualisiert</value>
   </data>
   <data name="TokenStorageSettingsUi_UpdateExistingStoredTokens" xml:space="preserve">
-    <value>Vorhandene gespeicherte Token aktualisieren</value>
+    <value>Vorhandene gespeicherte Tokens aktualisieren</value>
   </data>
   <data name="TokenStorageSettingsUi_WroteMasterKeyToForDocker" xml:space="preserve">
     <value>Der Hauptschlüssel wurde gespeichert in:&#xD;
@@ -3436,7 +3434,7 @@ Libation löschen</value>
     <value>Wiederherstellen</value>
   </data>
   <data name="TrashBinDialog_SearchDeletedBooks" xml:space="preserve">
-    <value>Gelöschte Bücher suchen:</value>
+    <value>Papierkorb durchsuchen:</value>
   </data>
   <data name="TrashBinDialog_TrashBin" xml:space="preserve">
     <value>Papierkorb</value>
@@ -3537,7 +3535,7 @@ Lade die unten stehende Version herunter und installiere sie selbst. Wenn Window
   <data name="Upgrader_FlatpakManagesUpdates" xml:space="preserve">
     <value>Eine neue Version ist verfügbar, aber Libation kann sie nicht selbst installieren: Flatpak verwaltet die Updates dieser Installation.
 
-Führe `flatpak update` aus (oder verwende deine Softwareverwaltung), um die neue Version zu installieren. Der Link unten öffnet die GitHub-Seite dieser Version mit den Versionshinweisen.</value>
+Führe `flatpak update` aus (oder verwende deine Softwareverwaltung), um die neue Version zu installieren. Der Link unten öffnet die GitHub-Seite mit den Neuerungen dieser Version.</value>
     <comment>Keep `flatpak update` as it is: it is a command</comment>
   </data>
   <data name="Upgrader_FlatpakRunUpdate" xml:space="preserve">

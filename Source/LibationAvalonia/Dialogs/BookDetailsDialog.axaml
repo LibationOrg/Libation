@@ -88,7 +88,7 @@
 
 					<controls:WheelComboBox
 						Grid.Column="1"
-						Width="150"
+						MinWidth="150"
 						MinHeight="25"
 						Height="25"
 						VerticalAlignment="Center"
@@ -113,7 +113,7 @@
 						Grid.Column="4"
 						MinHeight="25"
 						Height="25"
-						Width="150"
+						MinWidth="150"
 						VerticalAlignment="Center"
 						SelectedItem="{Binding PdfLiberatedSelectedItem, Mode=TwoWay}"
 						ItemsSource="{Binding PdfLiberatedItems}">

@@ -24,10 +24,10 @@
     <comment>Used in place of an account name.</comment>
   </data>
   <data name="AccountDecrypt_ConvertToPlaintext" xml:space="preserve">
-    <value>Oder in Klartext umwandeln: Entferne unter Einstellungen &gt; Wichtige Einstellungen das Häkchen bei „Authentifizierungs-Token verschlüsselt speichern“, wandle die vorhandenen Token um, wenn du dazu aufgefordert wirst, und kopiere dann die aktualisierte AccountsSettings.json erneut.</value>
+    <value>Oder in Klartext umwandeln: Entferne unter Einstellungen -&gt; Wichtige Einstellungen das Häkchen bei „Authentifizierungs-Tokens verschlüsselt speichern“, wandle die vorhandenen Tokens um, wenn du dazu aufgefordert wirst, und kopiere dann die aktualisierte AccountsSettings.json erneut.</value>
   </data>
   <data name="AccountDecrypt_CouldNotDecrypt" xml:space="preserve">
-    <value>Die verschlüsselten Authentifizierungs-Token in AccountsSettings.json konnten auf diesem Computer nicht entschlüsselt werden.</value>
+    <value>Die verschlüsselten Authentifizierungs-Tokens in AccountsSettings.json konnten auf diesem Computer nicht entschlüsselt werden.</value>
   </data>
   <data name="AccountDecrypt_Details" xml:space="preserve">
     <value>Details: {0}</value>
@@ -37,10 +37,10 @@
     <value>Fehler beim Laden der Kontoeinstellungen</value>
   </data>
   <data name="AccountDecrypt_KeepEncrypted" xml:space="preserve">
-    <value>Token verschlüsselt lassen: Exportiere auf dem Computer, der die Datei erstellt hat, den Hauptschlüssel (Einstellungen &gt; Wichtige Einstellungen &gt; Schlüssel exportieren... oder LibationCli export-master-key libation-master.key). Kopiere die Schlüsseldatei dann in den Docker-/Konfigurationsordner neben AccountsSettings.json (oder setze LIBATION_MASTER_KEY_FILE / LIBATION_MASTER_KEY).</value>
+    <value>Tokens verschlüsselt lassen: Exportiere auf dem Computer, der die Datei erstellt hat, den Hauptschlüssel (Einstellungen -&gt; Wichtige Einstellungen -&gt; Schlüssel exportieren... oder LibationCli export-master-key libation-master.key). Kopiere die Schlüsseldatei dann in den Docker-/Konfigurationsordner neben AccountsSettings.json (oder setze LIBATION_MASTER_KEY_FILE / LIBATION_MASTER_KEY).</value>
   </data>
   <data name="AccountDecrypt_KeyDoesNotTravel" xml:space="preserve">
-    <value>Der Schlüssel liegt im Schlüsselspeicher des Betriebssystems, auf dem die Token verschlüsselt wurden (z. B. Windows DPAPI). Er wird nicht mitkopiert, wenn du die Datei nach Docker oder auf einen anderen Computer kopierst.</value>
+    <value>Der Schlüssel liegt im Schlüsselspeicher des Betriebssystems, auf dem die Tokens verschlüsselt wurden (z. B. Windows DPAPI). Er wird nicht mitkopiert, wenn du die Datei nach Docker oder auf einen anderen Computer kopierst.</value>
   </data>
   <data name="AccountDecrypt_ReAuthenticate" xml:space="preserve">
     <value>Oder melde dich auf diesem Computer/in diesem Container mit LibationCli login-external oder import-account neu an.</value>
@@ -125,39 +125,39 @@ Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</v
     <comment>{0} and {1} = two of the entries below</comment>
   </data>
   <data name="BulkSetDownloadStatus_AreYouSure" xml:space="preserve">
-    <value>Möchtest du wirklich {0} setzen?</value>
+    <value>Möchtest du wirklich {0} markieren?</value>
     <comment>{0} = one or two of the entries below, like: 3 books to 'Downloaded'</comment>
   </data>
   <data name="BulkSetDownloadStatus_BooksToDownloaded" xml:space="preserve">
-    <value>{0} Bücher auf „Heruntergeladen“</value>
+    <value>{0} Bücher als „Heruntergeladen“</value>
     <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="BulkSetDownloadStatus_BooksToPending" xml:space="preserve">
-    <value>{0} Bücher auf „Download ausstehend“</value>
+    <value>{0} Bücher als „Noch nicht heruntergeladen“</value>
     <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="BulkSetDownloadStatus_OneBookToDownloaded" xml:space="preserve">
-    <value>{0} Buch auf „Heruntergeladen“</value>
+    <value>{0} Buch als „Heruntergeladen“</value>
     <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="BulkSetDownloadStatus_OneBookToPending" xml:space="preserve">
-    <value>{0} Buch auf „Download ausstehend“</value>
+    <value>{0} Buch als „Noch nicht heruntergeladen“</value>
     <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="BulkSetDownloadStatus_OnePdfToDownloaded" xml:space="preserve">
-    <value>{0} PDF auf „Heruntergeladen“</value>
+    <value>{0} PDF als „Heruntergeladen“</value>
     <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="BulkSetDownloadStatus_OnePdfToPending" xml:space="preserve">
-    <value>{0} PDF auf „Download ausstehend“</value>
+    <value>{0} PDF als „Noch nicht heruntergeladen“</value>
     <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="BulkSetDownloadStatus_PdfsToDownloaded" xml:space="preserve">
-    <value>{0} PDFs auf „Heruntergeladen“</value>
+    <value>{0} PDFs als „Heruntergeladen“</value>
     <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="BulkSetDownloadStatus_PdfsToPending" xml:space="preserve">
-    <value>{0} PDFs auf „Download ausstehend“</value>
+    <value>{0} PDFs als „Noch nicht heruntergeladen“</value>
     <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
   </data>
   <data name="ConversionSettings_EmptyText" xml:space="preserve">
@@ -184,7 +184,7 @@ Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</v
     <comment>{0} = an entry in the file, like ReplacementCharacters[3], {1} = JSON property name</comment>
   </data>
   <data name="ConversionSettings_ExpectedFormat" xml:space="preserve">
-    <value>Die Datei ist keine Libation-Datei mit Umwandlungseinstellungen (erwartet: "{0}": "{1}").</value>
+    <value>Die Datei ist keine Libation-Datei mit Konvertierungseinstellungen (erwartet: "{0}": "{1}").</value>
     <comment>{0} = JSON property name, {1} = its value</comment>
   </data>
   <data name="ConversionSettings_FileIsEmpty" xml:space="preserve">
@@ -223,7 +223,7 @@ Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</v
     <comment>{0} = setting name in the file</comment>
   </data>
   <data name="ConversionSettings_MustBeObjectWithReplacement" xml:space="preserve">
-    <value>Die Einstellung „{0}“ muss ein Objekt mit einem Array "Replacement" sein.</value>
+    <value>Die Einstellung „{0}“ muss ein Objekt mit einer Liste "Replacement" sein.</value>
     <comment>{0} = setting name in the file</comment>
   </data>
   <data name="ConversionSettings_MustBeOneOf" xml:space="preserve">
@@ -247,7 +247,7 @@ Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</v
     <comment>{0} = setting name in the file, {1} and {2} = lowest and highest value</comment>
   </data>
   <data name="ConversionSettings_MustContainReplacement" xml:space="preserve">
-    <value>Die Einstellung „{0}“ muss ein Array "Replacement" enthalten.</value>
+    <value>In der Einstellung „{0}“ fehlt die Liste "Replacement".</value>
     <comment>{0} = setting name in the file</comment>
   </data>
   <data name="ConversionSettings_NewerVersion" xml:space="preserve">
@@ -259,7 +259,7 @@ Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</v
     <comment>{0} = setting name in the file</comment>
   </data>
   <data name="ConversionSettings_NotASettingsFile" xml:space="preserve">
-    <value>Die Datei ist keine Libation-Datei mit Umwandlungseinstellungen.</value>
+    <value>Die Datei ist keine Libation-Datei mit Konvertierungseinstellungen.</value>
   </data>
   <data name="ConversionSettings_NotValidJson" xml:space="preserve">
     <value>Die Datei enthält kein gültiges JSON: {0}</value>
@@ -289,7 +289,7 @@ Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</v
     <comment>{0} = setting name in the file, {1} = JSON property name</comment>
   </data>
   <data name="ConversionSettings_UnknownTopLevelProperty" xml:space="preserve">
-    <value>Unbekannte Eigenschaft „{0}“ auf der obersten Ebene. Das ist keine Libation-Datei mit Umwandlungseinstellungen.</value>
+    <value>Unbekannte Eigenschaft „{0}“ auf der obersten Ebene. Das ist keine Libation-Datei mit Konvertierungseinstellungen.</value>
     <comment>{0} = JSON property name</comment>
   </data>
   <data name="ConversionSettings_UnsupportedValue" xml:space="preserve">
@@ -315,27 +315,27 @@ Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</v
     <value>Bei Audible gibt es noch keine Audiodatei zum Herunterladen</value>
   </data>
   <data name="DeferredDownload_InDays" xml:space="preserve">
-    <value>in etwa {0} Tagen ({1:d})</value>
+    <value>in ungefähr {0} Tagen ({1:d})</value>
     <comment>{0} = number of days, {1} = the date. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
   </data>
   <data name="DeferredDownload_InHours" xml:space="preserve">
-    <value>in etwa {0} Stunden</value>
+    <value>in ungefähr {0} Stunden</value>
     <comment>{0} = number of hours. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
   </data>
   <data name="DeferredDownload_InMinutes" xml:space="preserve">
-    <value>in etwa {0} Minuten</value>
+    <value>in ungefähr {0} Minuten</value>
     <comment>{0} = number of minutes. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
   </data>
   <data name="DeferredDownload_InOneDay" xml:space="preserve">
-    <value>in etwa {0} Tag ({1:d})</value>
+    <value>in ungefähr einem Tag ({1:d})</value>
     <comment>{0} = 1, {1} = the date. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
   </data>
   <data name="DeferredDownload_InOneHour" xml:space="preserve">
-    <value>in etwa {0} Stunde</value>
+    <value>in ungefähr einer Stunde</value>
     <comment>{0} = 1. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
   </data>
   <data name="DeferredDownload_InOneMinute" xml:space="preserve">
-    <value>in etwa {0} Minute</value>
+    <value>in ungefähr einer Minute</value>
     <comment>{0} = 1. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
   </data>
   <data name="DeferredDownload_LicenseDenied" xml:space="preserve">
@@ -381,7 +381,7 @@ Das Buch kann nicht heruntergeladen werden. {1} ist nicht bekannt. Importiere da
     <value>Das heruntergeladene PDF ist leer</value>
   </data>
   <data name="DownloadPdf_NoPdf" xml:space="preserve">
-    <value>Audible hat kein PDF zu diesem Titel, obwohl es in der Bibliothek aufgeführt ist. Libation fragt nicht mehr danach. Setze das PDF auf „Download ausstehend“, um es noch einmal zu versuchen.</value>
+    <value>Audible hat kein PDF zu diesem Titel, obwohl es in der Bibliothek aufgeführt ist. Libation fragt nicht mehr danach. Setze das PDF auf „Noch nicht heruntergeladen“, um es noch einmal zu versuchen.</value>
   </data>
   <data name="DownloadPdf_NotAPdf" xml:space="preserve">
     <value>Was Audible geliefert hat, ist kein PDF. Es wurde nichts gespeichert, und das PDF gilt weiterhin als nicht heruntergeladen.</value>
@@ -486,7 +486,7 @@ zum erneuten Herunterladen markieren.</value>
   <data name="Help_ImportPlusTitles" xml:space="preserve">
     <value>Wenn aktiviert, werden Bücher aus dem Audible-Plus-Katalog (Titel, die du über deine Mitgliedschaft streamst oder ausleihst und nicht gekauft hast) in Libation importiert.
 
-Wenn Audible eine Inhaltslizenz verweigert, die Audible-App den Titel aber abspielen kann, melde die Libation-Geräte ab und lege das Konto neu an: https://getlibation.com/docs/advanced/device-registration#how-to-register-an-account-again . Starke Plus-Nutzung kann außerdem zu vorübergehenden Beschränkungen führen: Warte 24 bis 48 Stunden, manchmal ein paar Tage. Wenn das Problem bestehen bleibt, melde es mit Protokollen auf Libations GitHub-Seite.</value>
+Wenn Audible die Lizenz verweigert, die Audible-App den Titel aber abspielen kann, melde die Libation-Geräte ab und lege das Konto neu an: https://getlibation.com/docs/advanced/device-registration#how-to-register-an-account-again . Starke Plus-Nutzung kann außerdem zu vorübergehenden Beschränkungen führen: Warte 24 bis 48 Stunden, manchmal ein paar Tage. Wenn das Problem bestehen bleibt, melde es mit Protokollen auf Libations GitHub-Seite.</value>
   </data>
   <data name="Help_LameDownsampleMono" xml:space="preserve">
     <value>Die meisten „Stereo“-Hörbücher enthalten auf beiden
@@ -676,7 +676,7 @@ Möglicherweise ist etwas schiefgegangen. Libation hat diese Bücher deshalb nic
     <comment>{0} = download page address</comment>
   </data>
   <data name="LicenseRecovery_RetryTheDownload" xml:space="preserve">
-    <value>Versuche den Download erneut (setze ihn bei Bedarf auf „Download ausstehend“).</value>
+    <value>Versuche den Download erneut (setze ihn bei Bedarf auf „Noch nicht heruntergeladen“).</value>
   </data>
   <data name="LicenseRecovery_ScanAndSignIn" xml:space="preserve">
     <value>Starte einen Scan und melde dich an, wenn du dazu aufgefordert wirst. Dabei wird das Gerät neu registriert.</value>
@@ -694,7 +694,7 @@ Möglicherweise ist etwas schiefgegangen. Libation hat diese Bücher deshalb nic
     <comment>{0} = download page address</comment>
   </data>
   <data name="MasterKeyExport_KeyNotFound" xml:space="preserve">
-    <value>Der Hauptschlüssel kann nicht exportiert werden, weil er nicht gefunden wurde. Verschlüssele die Token auf diesem Computer mindestens einmal (Einstellungen &gt; Wichtige Einstellungen, Token verschlüsselt speichern), damit es einen Schlüssel gibt, und versuche es dann erneut.</value>
+    <value>Der Hauptschlüssel kann nicht exportiert werden, weil er nicht gefunden wurde. Verschlüssele die Tokens auf diesem Computer mindestens einmal (Einstellungen -&gt; Wichtige Einstellungen, Tokens verschlüsselt speichern), damit es einen Schlüssel gibt, und versuche es dann erneut.</value>
   </data>
   <data name="MasterKeyExport_StoreUnavailable" xml:space="preserve">
     <value>Der Hauptschlüssel kann nicht exportiert werden, weil der Schlüsselspeicher des Betriebssystems nicht verfügbar ist.</value>
@@ -898,7 +898,7 @@ Land: {1}</value>
     <value>Sprache des Betriebssystems</value>
   </data>
   <data name="TemplateTag_SampleRate" xml:space="preserve">
-    <value>Abtastrate (Hz) des zuletzt heruntergeladenen Hörbuchs</value>
+    <value>Samplerate (Hz) des zuletzt heruntergeladenen Hörbuchs</value>
   </data>
   <data name="TemplateTag_Series" xml:space="preserve">
     <value>Alle Serien, zu denen das Buch gehört (falls vorhanden)</value>
