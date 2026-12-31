@@ -142,8 +142,13 @@ internal class GridEntryBindingList : BindingList<GridEntry>, IBindingListView
 
 	private void SearchEngineCommands_SearchEngineUpdated(object? sender, EventArgs e)
 	{
-		var searchResultSet = SearchEngine?.GetSearchResultSet(FilterString);
+		var searchString = FilterString;
+		var searchResultSet = SearchEngine?.GetSearchResultSet(searchString);
 		var filterResults = AllItems().FilterEntries(searchResultSet);
+
+		// The user filtered by something else meanwhile, and that search already used the updated index.
+		if (FilterString != searchString)
+			return;
 
 		if (FilteredInGridEntries.SearchSetsDiffer(filterResults))
 		{

@@ -7,8 +7,8 @@ namespace LibationFileManager;
 
 /// <summary>
 /// Process-wide guard that prevents more than one Libation instance from running against the same
-/// LibationFiles folder at the same time. Concurrent instances race on the SQLite database, the
-/// Lucene search index, and the log file, which can corrupt state (see issue #1931).
+/// LibationFiles folder at the same time. Concurrent instances race on the SQLite database
+/// and the log file, which can corrupt state (see issue #1931).
 /// <para/>
 /// The lock is keyed on the LibationFiles location, so separate portable installs that use different
 /// folders may still run simultaneously. The returned instance must be kept alive for the lifetime of

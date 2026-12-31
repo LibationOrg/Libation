@@ -14,7 +14,6 @@ namespace LibationUiBase.SeriesView;
 internal class AyceButton : SeriesButton
 {
 	//Making this event and field static prevents concurrent additions to the library.
-	//Search engine indexer does not support concurrent re-indexing.
 	private static event EventHandler? ButtonEnabled;
 	private static bool globalEnabled = true;
 

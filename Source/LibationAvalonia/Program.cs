@@ -75,7 +75,7 @@ static class Program
 
 			if (App.StartupRecoveryNotice is null)
 			{
-				// Prevent a second instance from racing on the same database, search index, and log file.
+				// Prevent a second instance from racing on the same database and log file.
 				// Hold the lock for the whole process; skip all database access when we are not the first
 				// instance so the running copy's state is never touched. See issue #1931.
 				SingleInstanceLock = AcquireInstanceLock(config);

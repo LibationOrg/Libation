@@ -62,7 +62,7 @@ static class Program
 
 			KeepSharedTextInEnglish();
 
-			// Prevent a second instance from racing on the same database, search index, and log file.
+			// Prevent a second instance from racing on the same database and log file.
 			// Bail out before any database access when we are not the first instance. See issue #1931.
 			singleInstanceLock = SingleInstance.TryAcquire(config.LibationFiles.Location);
 			if (!singleInstanceLock.IsFirstInstance)

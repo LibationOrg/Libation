@@ -77,13 +77,13 @@ partial class MainVM
 
 		Serilog.Log.Logger.Error(failure, "Error performing filtering. {@namedFilter} {@lastGoodFilter}", namedFilter, lastGoodFilter);
 
-		if (SearchIndexRecovery.IsIndexUnavailable(failure))
-			await MessageBox.Show(SearchIndexRecovery.ManualRecoveryInstructions, SearchIndexRecovery.Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+		if (failure is LibraryUnreadableException)
+			await MessageBox.Show(string.Format(Strings.Filter_CouldNotReadLibrary, failure.Message), Strings.Filter_CouldNotReadLibraryCaption, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		else
 			await MessageBox.Show(string.Format(Strings.MainVM_BadFilterString, tryFilter, failure.Message), Strings.MainVM_BadFilterString2, MessageBoxButtons.OK, MessageBoxIcon.Error);
 
 		// Restore the last filter that worked, then give up on filtering entirely. Recursing into PerformFilter
-		// here never terminated when the search index rather than the query was at fault, because that fails for
+		// here never terminated when the library rather than the query was at fault, because that fails for
 		// every filter including the one being restored. An empty filter never reaches the search engine.
 		if (lastGoodSearch.Length > 0 && await applyFilterAsync(lastGoodFilter) is null)
 			return;

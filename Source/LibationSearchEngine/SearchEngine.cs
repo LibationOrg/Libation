@@ -1,6 +1,5 @@
 ﻿using DataLayer;
 using Dinah.Core;
-using FileManager;
 using LibationFileManager;
 using Lucene.Net.Analysis.Standard;
 using Lucene.Net.Documents;
@@ -9,9 +8,7 @@ using Lucene.Net.Search;
 using Lucene.Net.Store;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Threading;
 
 namespace LibationSearchEngine;
 
@@ -88,72 +85,68 @@ public class SearchEngine
 	#endregion
 
 	#region create and update index
-	/// <summary>create new. ie: full re-index</summary>
-	/// <returns>How many books could not be indexed, and so cannot be found by search or filter.</returns>
+	private readonly RAMDirectory index = new();
+
+	/// <summary>
+	/// Indexes these books in memory. The database stays the only copy on disk, so there is nothing to lock, damage or
+	/// fall out of step between runs.
+	/// </summary>
 	/// <remarks>
-	/// One book is not allowed to cost the rest their place in the index. Disposing the writer commits
-	/// whatever it already holds, so letting a single bad book escape the loop used to leave a silently
-	/// truncated index behind: every book after the failure was missing from it, and a missing book is
-	/// worse than an unsearchable one, because a negated filter drops it from the grid entirely.
+	/// One bad book must not cost the others their place. A missing book is worse than an unsearchable one, because a
+	/// negated filter drops it from the grid entirely.
 	/// </remarks>
-	public int CreateNewIndex(IEnumerable<LibraryBook> library, bool overwrite = true)
+	public SearchEngine(IEnumerable<LibraryBook> library)
 	{
-		var libraryList = library.ToList();
-
-		var failures = createIndex(libraryList, overwrite);
-
-		if (overwrite)
+		// Each thread indexes its own part of the library. Threads sharing one writer would add the books in a different
+		// order every time, and books that match a query equally well are listed in that order.
+		var books = library.ToArray();
+		var booksPerThread = int.Max(minBooksPerThread, books.Length / maxThreads + 1);
+		if (books.Length <= booksPerThread)
 		{
-			try { File.WriteAllText(SchemaFilePath, schemaFingerprint); }
-			catch (Exception ex) { Serilog.Log.Logger.Warning(ex, "Could not record the search index schema."); }
+			indexBooks(index, books);
+			return;
 		}
 
-		return failures;
+		var parts = books
+			.Chunk(booksPerThread)
+			.AsParallel()
+			.AsOrdered()
+			.WithDegreeOfParallelism(maxThreads)
+			.Select(chunk =>
+			{
+				var part = new RAMDirectory();
+				indexBooks(part, chunk);
+				return part;
+			})
+			.ToArray();
+
+		using (var analyzer = new StandardAnalyzer(Version))
+		using (var ixWriter = new IndexWriter(index, analyzer, create: true, IndexWriter.MaxFieldLength.UNLIMITED))
+			ixWriter.AddIndexesNoOptimize(parts);
+
+		foreach (var part in parts)
+			part.Dispose();
 	}
 
-	private int createIndex(List<LibraryBook> libraryList, bool overwrite)
-	{
-		// location of index/create the index
-		using var index = getIndex();
+	private static readonly int maxThreads = int.Min(8, Environment.ProcessorCount);
+	private const int minBooksPerThread = 100;
 
+	private static void indexBooks(RAMDirectory directory, LibraryBook[] books)
+	{
 		// analyzer for tokenizing text. same analyzer should be used for indexing and searching
 		using var analyzer = new StandardAnalyzer(Version);
-		using var ixWriter = openWriterForRebuild(index, analyzer, overwrite);
+		using var ixWriter = new IndexWriter(directory, analyzer, create: true, IndexWriter.MaxFieldLength.UNLIMITED);
 
-		var failures = 0;
-
-		foreach (var libraryBook in libraryList)
+		foreach (var libraryBook in books)
 		{
 			try
 			{
-				var doc = createBookIndexDocument(libraryBook);
-				ixWriter.AddDocument(doc);
+				ixWriter.AddDocument(createBookIndexDocument(libraryBook));
 			}
 			catch (Exception ex)
 			{
-				failures++;
 				Serilog.Log.Logger.Error(ex, "Could not add {Book} to the search index. It will not be found by search or filter, and a negated filter will hide it.", describeForLog(libraryBook));
 			}
-		}
-
-		return failures;
-	}
-
-	private static readonly string schemaFingerprint
-		= string.Join("\n", FieldIndexRules.Select(r => $"{r.FieldType}:{string.Join(",", r.FieldNames)}"));
-
-	private string SchemaFilePath => Path.Combine(SearchEngineDirectory, "schema.txt");
-
-	/// <summary>False when the index was built under different field rules, or has no schema record.</summary>
-	public bool IsIndexSchemaCurrent()
-	{
-		try
-		{
-			return File.Exists(SchemaFilePath) && File.ReadAllText(SchemaFilePath) == schemaFingerprint;
-		}
-		catch
-		{
-			return false;
 		}
 	}
 
@@ -171,146 +164,6 @@ public class SearchEngine
 	}
 
 	/// <summary>
-	/// How many books the index holds, or -1 when there is no index to read. This should always equal the number
-	/// of books a rebuild would write; when it is short, the missing books are invisible to search and are hidden
-	/// from the grid by any negated filter.
-	/// </summary>
-	public int GetIndexedBookCount()
-	{
-		try
-		{
-			using var index = getIndex();
-			if (!IndexReader.IndexExists(index))
-				return -1;
-
-			using var reader = IndexReader.Open(index, readOnly: true);
-			return reader.NumDocs();
-		}
-		catch (Exception ex)
-		{
-			Serilog.Log.Logger.Debug(ex, "Could not count the documents in the search index");
-			return -1;
-		}
-	}
-
-	/// <summary>
-	/// Opens the writer for a full re-index, waiting out lock conflicts and repairing an index Lucene cannot open.
-	/// </summary>
-	private IndexWriter openWriterForRebuild(Lucene.Net.Store.Directory index, StandardAnalyzer analyzer, bool overwrite)
-	{
-		IndexWriter open() => new(index, analyzer, overwrite || !IndexReader.IndexExists(index), IndexWriter.MaxFieldLength.UNLIMITED);
-
-		try
-		{
-			return waitOutLockConflicts(open);
-		}
-		catch (Exception ex) when (!isTransientLockConflict(ex))
-		{
-			// Passing overwrite/create to IndexWriter does not repair an unreadable index: its IndexFileDeleter
-			// reads every segments_* file in the directory and only tolerates missing ones, so a single unreadable
-			// segments file -- even a stale one from an older commit -- keeps the whole directory unusable until it
-			// is deleted. This is a full re-index, so nothing on disk is worth preserving.
-			// warning, not error: the index is a cache of the database, so rebuilding it resolves this
-			Serilog.Log.Logger.Warning(ex, "Search index at {Path} could not be opened. Deleting it and rebuilding from the library.", SearchEngineDirectory);
-
-			if (deleteAllSearchIndexFiles(SearchEngineDirectory) is { Count: > 0 } undeletable)
-				throw new IOException($"The search index at '{SearchEngineDirectory}' is damaged and could not be deleted automatically. Close Libation, delete that folder, then restart. Undeletable file(s): {string.Join(", ", undeletable)}", ex);
-
-			// the repair, not the failed open, gets a fresh allowance of lock retries
-			return waitOutLockConflicts(open);
-		}
-	}
-
-	private static IndexWriter waitOutLockConflicts(Func<IndexWriter> open)
-	{
-		// Exponential backoff for lock conflicts: 400 ms, 800 ms, 1600 ms, 3200 ms. 6.4 sec total before giving up.
-		const int maxAttempts = 5;
-		const int baseDelayMs = 400;
-
-		for (var attempt = 1; ; attempt++)
-		{
-			try
-			{
-				return open();
-			}
-			catch (Exception ex) when (isTransientLockConflict(ex) && attempt < maxAttempts)
-			{
-				var delayMs = baseDelayMs * (1 << (attempt - 1));
-				Serilog.Log.Logger.Warning(ex, "Search index lock conflict (attempt {Attempt}/{Max}), retrying in {Delay}ms", attempt, maxAttempts, delayMs);
-				Thread.Sleep(delayMs);
-			}
-		}
-	}
-
-	/// <summary>
-	/// True when the index could not be opened because something else is holding it -- a second Libation instance,
-	/// antivirus, a backup agent -- which is worth waiting out rather than repairing.
-	/// <see cref="LockObtainFailedException"/> derives from <see cref="IOException"/>, so a bare
-	/// <c>IOException</c> check cannot tell a lock conflict apart from a damaged index. Nor can the type alone:
-	/// Windows raises a sharing violation on the lock file before Lucene turns it into a
-	/// <see cref="LockObtainFailedException"/>, so a plain <see cref="IOException"/> naming the lock file counts
-	/// too. Matching the file name rather than the wording keeps that working on non-English Windows.
-	/// </summary>
-	private static bool isTransientLockConflict(Exception ex)
-		=> ex is LockObtainFailedException
-		|| (ex is IOException && ex.Message.Contains(IndexWriter.WRITE_LOCK_NAME, StringComparison.OrdinalIgnoreCase))
-		// Windows may report "file in use" as UnauthorizedAccessException
-		|| ex is UnauthorizedAccessException;
-
-	/// <summary>
-	/// True when Lucene cannot read the index and the only cure is deleting it and rebuilding from the database.
-	/// <list type="bullet">
-	/// <item><see cref="CorruptIndexException"/>: eg. checksum mismatch in the segments file.</item>
-	/// <item>A truncated or zero-length <c>segments_*</c> file, which Lucene 3 reports as a plain
-	/// <see cref="IOException"/> from <c>BufferedIndexInput.Refill</c> rather than as a
-	/// <see cref="CorruptIndexException"/>. Matched by message because the type is shared with
-	/// <see cref="LockObtainFailedException"/>, which must keep retrying instead.</item>
-	/// <item>Lucene 3 parses <c>segments_*</c> filenames in the index directory. Cloud sync (eg. OneDrive) can leave
-	/// debris or conflict copies whose names break that parser, throwing <see cref="ArgumentException"/> with a
-	/// message like "Invalid or unsupported character in number", hence this string check.</item>
-	/// </list>
-	/// </summary>
-	public static bool IsRecoverableCorruptIndexException(Exception ex)
-		=> ex is CorruptIndexException
-		|| (ex is IOException && !isTransientLockConflict(ex) && ex.Message.Contains("read past EOF", StringComparison.OrdinalIgnoreCase))
-		|| (ex is ArgumentException aex && aex.Message.Contains("character in number", StringComparison.OrdinalIgnoreCase));
-
-	/// <summary>
-	/// Best-effort delete of everything under the index directory. Returns the <c>segments_*</c> files that survived:
-	/// Lucene rebuilds happily in an empty directory, and ignores leftover segment data, but any segments file it
-	/// cannot read keeps the directory permanently unusable.
-	/// </summary>
-	private static List<string> deleteAllSearchIndexFiles(string searchEngineDirectory)
-	{
-		if (!System.IO.Directory.Exists(searchEngineDirectory))
-			return [];
-
-		foreach (var file in System.IO.Directory.GetFiles(searchEngineDirectory, "*", SearchOption.AllDirectories))
-			FileUtility.TrySaferDelete(file);
-
-		foreach (var dir in System.IO.Directory.GetDirectories(searchEngineDirectory, "*", SearchOption.AllDirectories).OrderByDescending(d => d.Length))
-		{
-			try
-			{
-				System.IO.Directory.Delete(dir);
-			}
-			catch (Exception ex)
-			{
-				Serilog.Log.Logger.Warning(ex, "Could not remove search index subdirectory {Dir}", dir);
-			}
-		}
-
-		return System.IO.Directory.Exists(searchEngineDirectory)
-			? [.. System.IO.Directory.GetFiles(searchEngineDirectory, "segments*", SearchOption.AllDirectories)]
-			: [];
-	}
-
-	public SearchEngine(string? directory = null)
-	{
-		SearchEngineDirectory = directory ?? new DirectoryInfo(Configuration.Instance.LibationFiles.Location).CreateSubdirectoryEx("SearchEngine").FullName;
-	}
-
-	/// <summary>
 	/// Replaces the entries of these books, or adds the missing ones. All of them go into one commit, which costs
 	/// more than indexing a book does.
 	/// </summary>
@@ -318,14 +171,8 @@ public class SearchEngine
 	/// <param name="removedProductIds">Books whose entries are deleted.</param>
 	public void UpdateBooks(IEnumerable<LibraryBook> books, IEnumerable<string>? removedProductIds = null)
 	{
-		using var index = getIndex();
-
-		// Throws if a data file is damaged. A writer would not notice until it commits, and then it never releases
-		// the write lock, which also blocks the rebuild that repairs the index.
-		IndexReader.Open(index, readOnly: true).Dispose();
-
 		using var analyzer = new StandardAnalyzer(Version);
-		using var ixWriter = waitOutLockConflicts(() => new IndexWriter(index, analyzer, create: false, IndexWriter.MaxFieldLength.UNLIMITED));
+		using var ixWriter = new IndexWriter(index, analyzer, create: false, IndexWriter.MaxFieldLength.UNLIMITED);
 
 		foreach (var productId in removedProductIds ?? [])
 			ixWriter.DeleteDocuments(new Term(_ID_, productId));
@@ -401,7 +248,6 @@ public class SearchEngine
 	{
 		var defaultField = ALL;
 
-		using var index = getIndex();
 		using var searcher = new IndexSearcher(index);
 		var query = analyzer.GetQuery(defaultField, searchString);
 
@@ -457,10 +303,4 @@ public class SearchEngine
 		//}
 	}
 	#endregion
-
-	private Lucene.Net.Store.Directory getIndex() => FSDirectory.Open(SearchEngineDirectory);
-
-	//Defaults  to "LibationFiles/SearchEngine, but can be overridden
-	//in constructor for use in TrashBinDialog search
-	private string SearchEngineDirectory { get; }
 }

@@ -308,7 +308,7 @@ public static class LibraryCommands
 		await ImportGate.WaitAsync();
 		try
 		{
-			return importSingleToDb(item, accountId, localeName);
+			return await Task.Run(() => importSingleToDb(item, accountId, localeName));
 		}
 		finally
 		{

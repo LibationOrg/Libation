@@ -27,6 +27,7 @@ public class UserDefinedItemOverwriteTests
 		previousDirectory = Environment.GetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR);
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, directory);
 		MigratedDatabase.CreateIn(directory);
+		SearchEngineCommands.Reset();
 		Configuration.CreateMockInstance();
 		using var context = DbContexts.GetContext();
 		var book = new Book(new AudibleProductId(Asin), "Title", "", "", 600,
@@ -51,12 +52,12 @@ public class UserDefinedItemOverwriteTests
 	public async Task a_forced_download_that_was_not_saved_does_not_reach_the_search_index()
 	{
 		await Load().UpdateBookStatusAsync(LiberatedStatus.Liberated);
-		SearchEngineCommands.FullReIndex();
+		await SearchEngineCommands.PrepareAsync();
 
 		var grid = Load();
 		grid.Book.UserDefinedItem.BookStatus = LiberatedStatus.NotLiberated;
 		await grid.UpdateTagsAsync("edited");
-		SearchEngineCommands.UpdateBooks([grid]);
+		SearchEngineCommands.OnBookUserDefinedItemCommitted([grid]);
 
 		Assert.AreEqual(1, SearchEngineCommands.Search("liberated AND tags:edited").Docs.Count());
 	}

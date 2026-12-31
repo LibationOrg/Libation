@@ -2,6 +2,7 @@ using DataLayer;
 using LibationFileManager;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -18,7 +19,8 @@ public static class StartupTempCleanup
 		=> Task.Run(async () =>
 		{
 			Run("stale upgrade files", () => UpgradeTempFiles.SweepStale(UpgradeTempFiles.DefaultStaleAge));
-			Run("stale trash-bin search indexes", () => ApplicationServices.TempSearchEngine.SweepStale(TimeSpan.FromDays(1)));
+			Run("search index from an earlier version", () => SweepOldSearchIndex(Path.Combine(Configuration.Instance.LibationFiles.Location, "SearchEngine")));
+			Run("trash search index from an earlier version", () => SweepOldSearchIndex(Path.Combine(Configuration.Instance.InProgress, "TempSearchEngine")));
 
 			if (libraryTask is not null)
 			{
@@ -29,6 +31,27 @@ public static class StartupTempCleanup
 				Run("stale partial downloads", () => SweepPartialDownloads(library));
 			}
 		});
+
+	/// <summary>
+	/// Libation used to keep its search indexes in folders and now keeps them in memory. A folder written to within
+	/// the last day stays, because an earlier version may still be using it.
+	/// </summary>
+	internal static int SweepOldSearchIndex(string folder)
+	{
+		if (!Directory.Exists(folder))
+			return 0;
+
+		var files = Directory.GetFiles(folder, "*", SearchOption.AllDirectories);
+
+		// Every Lucene index has files with such names. Without one, the folder may be the user's own.
+		if (!files.Any(f => Path.GetFileName(f).StartsWith("segments")))
+			return 0;
+		if (files.Max(File.GetLastWriteTimeUtc) > DateTime.UtcNow.AddDays(-1))
+			return 0;
+
+		Directory.Delete(folder, recursive: true);
+		return 1;
+	}
 
 	internal static int SweepPartialDownloads(IReadOnlyCollection<LibraryBook> library)
 	{

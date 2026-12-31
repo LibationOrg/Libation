@@ -224,7 +224,10 @@ public partial class MainWindow : ReactiveWindow<MainVM>
 			return;
 
 		if (QuickFilters.UseDefault)
+		{
+			await SearchEngineCommands.PrepareAsync(initialLibrary);
 			await vm.PerformFilter(QuickFilters.Filters.FirstOrDefault());
+		}
 
 		vm.BindToGridTask = Task.WhenAll(
 			vm.SetBackupCountsAsync(initialLibrary),
@@ -233,7 +236,7 @@ public partial class MainWindow : ReactiveWindow<MainVM>
 
 		await vm.BindToGridTask;
 
-		_ = SearchEngineCommands.PrepareAsync();
+		_ = SearchEngineCommands.PrepareAsync(initialLibrary);
 	}
 
 	public void ProductsDisplay_LiberateClicked(object _, IList<LibraryBook> libraryBook, Configuration config) => ViewModel?.LiberateClicked(libraryBook, config);

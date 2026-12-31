@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using AssertionHelper;
 using DataLayer;
 using LibationSearchEngine;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Directory = System.IO.Directory;
 
 namespace SearchEngineTests;
 
@@ -24,31 +22,6 @@ public class SubtitleSearchFieldTests
 	private const string COLON = "B0COLON0001";
 	private const string BOTH = "B0BOTH00001";
 
-	private string indexDirectory = null!;
-
-	[TestInitialize]
-	public void Initialize()
-	{
-		indexDirectory = Path.Combine(Path.GetTempPath(), "LibationSearchEngineTests", Guid.NewGuid().ToString("N"));
-		Directory.CreateDirectory(indexDirectory);
-		new SearchEngine(indexDirectory).CreateNewIndex(library);
-	}
-
-	[TestCleanup]
-	public void Cleanup()
-	{
-		try
-		{
-			if (Directory.Exists(indexDirectory))
-				Directory.Delete(indexDirectory, recursive: true);
-		}
-		catch (IOException)
-		{
-			// Windows refuses to delete a file Lucene still holds open, and a leftover temp directory is not
-			// worth failing a test over
-		}
-	}
-
 	private static LibraryBook book(string asin, string title, string? subtitle)
 	{
 		var contributor = Contributor.GetEmpty();
@@ -65,7 +38,7 @@ public class SubtitleSearchFieldTests
 	];
 
 	private string[] search(string query)
-		=> [.. new SearchEngine(indexDirectory).Search(query).Docs.Select(d => d.ProductId)];
+		=> [.. new SearchEngine(library).Search(query).Docs.Select(d => d.ProductId)];
 
 	/// <summary>Audible's own subtitle field, which every template except <c>&lt;title&gt;</c> leaves out.</summary>
 	[TestMethod]

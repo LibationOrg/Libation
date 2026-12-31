@@ -1069,6 +1069,15 @@ Bibliotheksscan nicht gefunden wurde</value>
     <value>{0} InnerExceptions ausgelassen.</value>
     <comment>{0} = count</comment>
   </data>
+  <data name="Filter_CouldNotReadLibrary" xml:space="preserve">
+    <value>Libation konnte deine Bibliothek nicht lesen und deshalb nicht filtern. Am Filter selbst liegt es nicht.&#xD;
+&#xD;
+{0}</value>
+    <comment>{0} = error message from the database</comment>
+  </data>
+  <data name="Filter_CouldNotReadLibraryCaption" xml:space="preserve">
+    <value>Bibliothek konnte nicht gelesen werden</value>
+  </data>
   <data name="FindBetterQualityBooksDialog_ASIN" xml:space="preserve">
     <value>ASIN</value>
   </data>
@@ -2715,18 +2724,6 @@ Die Standardauswahl änderst du unter: Einstellungen &gt; Konten</value>
   </data>
   <data name="ScanAccountsDialog_WhichAccounts" xml:space="preserve">
     <value>Welche Konten?</value>
-  </data>
-  <data name="SearchIndexRecovery_LibationCouldNotUseItsSearch" xml:space="preserve">
-    <value>Libation konnte den Suchindex nicht verwenden und nicht automatisch reparieren. Deine Bibliothek selbst ist in Ordnung. Betroffen sind nur Suche und Filter.
-
-So behebst du das Problem von Hand:
-1. Klicke in den Einstellungen auf „Protokollordner öffnen“
-2. Schließe Libation
-3. Lösche den Ordner SearchEngine, den du dort findest
-4. Starte Libation wieder</value>
-  </data>
-  <data name="SearchIndexRecovery_SearchIndexNeedsAttention" xml:space="preserve">
-    <value>Problem mit dem Suchindex</value>
   </data>
   <data name="SearchSyntaxDialog_AliceSAdventuresInWonderlandID" xml:space="preserve">
     <value>Alice's Adventures in

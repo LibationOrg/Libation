@@ -22,7 +22,6 @@ public partial class TrashBinDialog : Form
 		this.SetLibationIcon();
 		this.RestoreSizeAndLocation(Configuration.Instance);
 		this.FormClosing += (_, _) => this.SaveSizeAndLocation(Configuration.Instance);
-		this.FormClosed += (_, _) => SearchEngine.Dispose();
 
 		deletedCheckedLbl.Text = "";
 		plusBookcSheckedLbl.Text = "";

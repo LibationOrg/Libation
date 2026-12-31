@@ -380,8 +380,13 @@ public class ProductsDisplayViewModel : ViewModelBase
 	{
 		try
 		{
-			var searchResultSet = SearchEngine?.GetSearchResultSet(FilterString);
+			var searchString = FilterString;
+			var searchResultSet = SearchEngine?.GetSearchResultSet(searchString);
 			var filterResults = SOURCE.FilterEntries(searchResultSet);
+
+			// The user filtered by something else meanwhile, and that search already used the updated index.
+			if (FilterString != searchString)
+				return;
 
 			if (FilteredInGridEntries.SearchSetsDiffer(filterResults))
 			{

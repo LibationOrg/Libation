@@ -88,8 +88,6 @@ Some searches worth keeping as quick filters:
 - `HasSubtitle OR TitleHasColon` - everything shortening changes in any way
 - `-HasSubtitle AND -TitleHasColon` - the books shortening cannot change
 
-If these fields find nothing at all, your search index was built before they existed. Scanning your library rebuilds it, as does closing Libation and deleting the `SearchEngine` folder in your Libation files folder. The index is only a cache of your library, so deleting it is safe.
-
 Once you can see the affected books, you can decide what to do about them. If the only problem is colons inside Audible's titles, switching `<title short>` to `<audible title>` in Settings > Download/Decrypt fixes every one of them at once: it still leaves out Audible's subtitle, but it never cuts the title. If instead two books share a title and differ only by subtitle, use `<title>` for those books, or keep `<id>` in the template so their names stay unique. Either way, filter to the books you want handled differently, liberate them with one template, then restore your usual template for the rest.
 
 ### Auditing titles in a spreadsheet

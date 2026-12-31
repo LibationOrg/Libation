@@ -37,7 +37,6 @@ public partial class Form1 : Form
 		// eg: if one of these init'd productsGrid, then another can't reliably subscribe to it
 		Configure_BackupCounts();
 		Configure_ScanAuto();
-		Configure_SearchIndex();
 		Configure_ScanNotification();
 		Configure_VisibleBooks();
 		Configure_QuickFilters();
@@ -98,9 +97,14 @@ public partial class Form1 : Form
 	{
 		runBackupCountsAgain = true;
 		setBackupCounts(null, libraryBooks);
+
+		// The default filter runs on the UI thread as soon as the grid is filled, so its index has to be ready by then.
+		if (QuickFilters.UseDefault)
+			await SearchEngineCommands.PrepareAsync(libraryBooks);
+
 		await productsDisplay.DisplayAsync(libraryBooks);
 
-		_ = SearchEngineCommands.PrepareAsync();
+		_ = SearchEngineCommands.PrepareAsync(libraryBooks);
 	}
 
 	private void Form1_Load(object sender, EventArgs e)

@@ -24,6 +24,7 @@ public class TrashOperationsTests
 		previousDirectory = Environment.GetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR);
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, directory);
 		MigratedDatabase.CreateIn(directory);
+		SearchEngineCommands.Reset();
 		Configuration.CreateMockInstance();
 		using var context = DbContexts.GetContext();
 		var book = new Book(new AudibleProductId("B0TRASHTEST"), "Trash test", "", "Description", 600,
@@ -152,8 +153,7 @@ public class TrashOperationsTests
 			context.LibraryBooks.Add(new LibraryBook(duplicate, DateTime.UtcNow, "other-account"));
 			context.SaveChanges();
 		}
-		SearchEngineCommands.FullReIndex();
-		SearchEngineCommands.Search("trash"); // the first search repairs an index that misses books
+		Assert.AreEqual(2, Find("trash"));
 
 		LibraryBook[] selection = [Read()];
 		await selection.RemoveBooksAsync();
@@ -170,8 +170,8 @@ public class TrashOperationsTests
 	[TestMethod]
 	public async Task Search_finds_a_book_again_after_it_is_restored()
 	{
-		SearchEngineCommands.FullReIndex();
 		LibraryBook[] selection = [Read()];
+		CollectionAssert.AreEqual(new[] { "B0TRASHTEST", "B0UNSELECTED" }, Find("-tags:hidden"));
 
 		await selection.RemoveBooksAsync();
 		CollectionAssert.AreEqual(new[] { "B0UNSELECTED" }, Find("-tags:hidden"));

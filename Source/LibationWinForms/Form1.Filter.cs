@@ -1,6 +1,7 @@
 ﻿using ApplicationServices;
 using Dinah.Core.Threading;
 using LibationUiBase;
+using LibationUiBase.Resources;
 using LibationWinForms.Dialogs;
 using System;
 using System.Threading.Tasks;
@@ -46,13 +47,13 @@ public partial class Form1
 
 		Serilog.Log.Logger.Error(failure, "Error performing filtering. {@DebugInfo}", new { filterString, lastGoodFilter });
 
-		if (SearchIndexRecovery.IsIndexUnavailable(failure))
-			MessageBox.Show(this, SearchIndexRecovery.ManualRecoveryInstructions, SearchIndexRecovery.Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+		if (failure is LibraryUnreadableException)
+			MessageBox.Show(this, string.Format(Strings.Filter_CouldNotReadLibrary, failure.Message), Strings.Filter_CouldNotReadLibraryCaption, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		else
 			MessageBox.Show(this, $"Bad filter string:\r\n\r\n{failure.Message}", "Bad filter string", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
 		// Restore the last filter that worked, then give up on filtering entirely. Recursing into performFilter
-		// here never terminated when the search index rather than the query was at fault, because that fails for
+		// here never terminated when the library rather than the query was at fault, because that fails for
 		// every filter including the one being restored. An empty filter never reaches the search engine.
 		if (!string.IsNullOrEmpty(lastGoodFilter) && applyFilter(lastGoodFilter) is null)
 			return;

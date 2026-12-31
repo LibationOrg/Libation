@@ -87,13 +87,9 @@ The seeded books are not real, so do not click their stoplights - that queues a 
 
 #### The search index
 
-The script writes rows straight to SQLite, which leaves Libation's Lucene index untouched, so seeded books were invisible to every search and filter until the index caught up. That made the empty-grid states impossible to test properly: with nothing findable, every filter produced **No books match**, whether or not that was the right answer.
+Libation builds its search index in memory from the database each time it starts, so every seeded book can be found without further steps.
 
-So the script deletes the `SearchEngine` folder in your Libation files directory and lets Libation rebuild it. That is not a workaround for a bug - a missing index is a state Libation already handles. `SearchEngineCommands.performSafeQuery` catches the `FileNotFoundException`, runs a full re-index from the database, and retries the query, so the first search after seeding rebuilds and returns the seeded books.
-
-The rebuild reads `GetLibrary_Flat_NoTracking`, which filters on `IsDeleted`, so trashed books stay out of the index exactly as they do in a normal Libation session. Filtering for `Trashed` therefore finds nothing in the grid while the trash bin still holds three matches - which is the state the empty-search trash hint needs.
-
-If the folder cannot be deleted, the script says so and carries on rather than failing. That normally means Libation is still open; close it and delete the folder by hand.
+Trashed books stay out of the index. Filtering for `Trashed` therefore finds nothing in the grid while the trash bin still holds three matches, which is the state the empty-search trash hint needs.
 
 #### Books in the trash
 

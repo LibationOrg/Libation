@@ -41,7 +41,7 @@ public static class Setup
 
 		// The CLI remains intentionally unrestricted for scripting and parallel use. However, if a
 		// GUI owns this LibationFiles folder's single-instance lock, record an advisory warning so
-		// concurrent access is visible when diagnosing database/search-index issues.
+		// concurrent access is visible when diagnosing database issues.
 		using var guiInstanceCheck = SingleInstance.TryAcquire(config.LibationFiles.Location);
 		if (!guiInstanceCheck.IsFirstInstance)
 		{

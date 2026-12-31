@@ -1,12 +1,9 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using AssertionHelper;
 using DataLayer;
 using LibationSearchEngine;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Directory = System.IO.Directory;
 
 namespace SearchEngineTests;
 
@@ -22,30 +19,6 @@ public class IndexCompletenessTests
 	private const string PRESENT = "B0PRESENT01";
 	private const string ABSENT = "B0ABSENT001";
 	private const string THIRD = "B0THIRD0001";
-
-	private string indexDirectory = null!;
-
-	[TestInitialize]
-	public void Initialize()
-	{
-		indexDirectory = Path.Combine(Path.GetTempPath(), "LibationSearchEngineTests", Guid.NewGuid().ToString("N"));
-		Directory.CreateDirectory(indexDirectory);
-	}
-
-	[TestCleanup]
-	public void Cleanup()
-	{
-		try
-		{
-			if (Directory.Exists(indexDirectory))
-				Directory.Delete(indexDirectory, recursive: true);
-		}
-		catch (IOException)
-		{
-			// Windows refuses to delete a file Lucene still holds open, and a leftover temp directory is
-			// not worth failing a test over
-		}
-	}
 
 	private static LibraryBook book(string asin, bool absentFromLastScan = false)
 	{
@@ -63,71 +36,50 @@ public class IndexCompletenessTests
 	private static LibraryBook bookThatCannotBeIndexed()
 		=> (LibraryBook)Activator.CreateInstance(typeof(LibraryBook), nonPublic: true)!;
 
-	private string[] search(string query)
-		=> [.. new SearchEngine(indexDirectory).Search(query).Docs.Select(d => d.ProductId).Order()];
+	private static string[] search(SearchEngine engine, string query)
+		=> [.. engine.Search(query).Docs.Select(d => d.ProductId).Order()];
 
 	[TestMethod]
 	public void an_unindexable_book_does_not_cost_the_books_after_it_their_place()
 	{
-		List<LibraryBook> library = [book(PRESENT), bookThatCannotBeIndexed(), book(ABSENT, absentFromLastScan: true), book(THIRD)];
+		var engine = new SearchEngine([book(PRESENT), bookThatCannotBeIndexed(), book(ABSENT, absentFromLastScan: true), book(THIRD)]);
 
-		var failures = new SearchEngine(indexDirectory).CreateNewIndex(library);
-
-		failures.Should().Be(1);
-		search("*:*").Should().BeEquivalentTo([PRESENT, ABSENT, THIRD]);
-		search("Absent").Should().BeEquivalentTo([ABSENT]);
-		search("-Absent").Should().BeEquivalentTo([PRESENT, THIRD]);
+		search(engine, "*:*").Should().BeEquivalentTo([PRESENT, ABSENT, THIRD]);
+		search(engine, "Absent").Should().BeEquivalentTo([ABSENT]);
+		search(engine, "-Absent").Should().BeEquivalentTo([PRESENT, THIRD]);
 	}
 
 	[TestMethod]
 	public void an_unindexable_book_does_not_cost_the_books_after_it_their_update()
 	{
-		var engine = new SearchEngine(indexDirectory);
-		engine.CreateNewIndex([book(PRESENT), book(THIRD)]);
+		var engine = new SearchEngine([book(PRESENT), book(THIRD)]);
 
 		engine.UpdateBooks([bookThatCannotBeIndexed(), book(THIRD, absentFromLastScan: true)]);
 
-		search("Absent").Should().BeEquivalentTo([THIRD]);
-		search("*:*").Should().BeEquivalentTo([PRESENT, THIRD]);
-	}
-
-	[TestMethod]
-	public void a_library_that_indexes_cleanly_reports_no_failures()
-		=> new SearchEngine(indexDirectory).CreateNewIndex([book(PRESENT), book(ABSENT)]).Should().Be(0);
-
-	[TestMethod]
-	public void the_indexed_book_count_is_minus_one_before_there_is_an_index()
-		=> new SearchEngine(indexDirectory).GetIndexedBookCount().Should().Be(-1);
-
-	[TestMethod]
-	public void the_indexed_book_count_is_what_the_index_holds()
-	{
-		var engine = new SearchEngine(indexDirectory);
-		engine.CreateNewIndex([book(PRESENT), book(ABSENT), book(THIRD)]);
-
-		engine.GetIndexedBookCount().Should().Be(3);
+		search(engine, "Absent").Should().BeEquivalentTo([THIRD]);
+		search(engine, "*:*").Should().BeEquivalentTo([PRESENT, THIRD]);
 	}
 
 	/// <summary>
-	/// The signature from issue #1989, and the reason a short index has to be repaired rather than tolerated:
-	/// the two halves disagree, so the filter looks half-broken instead of looking like a stale index.
+	/// A library this size is indexed on several threads. The CLI lists equally good matches in this order, page by page.
 	/// </summary>
 	[TestMethod]
-	public void a_book_the_index_never_received_reads_as_a_half_working_filter()
+	public void a_large_library_is_indexed_completely_and_in_order()
 	{
-		// the absent book is in the library but never made it into the index
-		new SearchEngine(indexDirectory).CreateNewIndex([book(PRESENT), book(THIRD)]);
+		string[] ids = [.. Enumerable.Range(0, 1_003).Select(i => $"B0{i:D8}")];
 
-		// nothing to show, even though the library has an absent book
-		search("Absent").Should().BeEquivalentTo([]);
+		var engine = new SearchEngine(ids.Select(id => book(id)));
 
-		// and the negation quietly leaves it out, which is indistinguishable from working
-		search("-Absent").Should().BeEquivalentTo([PRESENT, THIRD]);
+		CollectionAssert.AreEqual(ids, engine.Search("*:*").Docs.Select(d => d.ProductId).ToArray());
+	}
 
-		// once the index holds the whole library, both halves agree
-		new SearchEngine(indexDirectory).CreateNewIndex([book(PRESENT), book(ABSENT, absentFromLastScan: true), book(THIRD)]);
+	[TestMethod]
+	public void an_empty_library_can_be_searched_and_added_to()
+	{
+		var engine = new SearchEngine([]);
+		search(engine, "*:*").Should().BeEquivalentTo([]);
 
-		search("Absent").Should().BeEquivalentTo([ABSENT]);
-		search("-Absent").Should().BeEquivalentTo([PRESENT, THIRD]);
+		engine.UpdateBooks([book(PRESENT)]);
+		search(engine, "*:*").Should().BeEquivalentTo([PRESENT]);
 	}
 }

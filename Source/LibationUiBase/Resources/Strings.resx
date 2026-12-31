@@ -1069,6 +1069,15 @@ the most recent library scan</value>
     <value>{0} inner exceptions omitted.</value>
     <comment>{0} = count</comment>
   </data>
+  <data name="Filter_CouldNotReadLibrary" xml:space="preserve">
+    <value>Libation could not read your library, so it could not apply the filter. Nothing is wrong with the filter itself.&#xD;
+&#xD;
+{0}</value>
+    <comment>{0} = error message from the database</comment>
+  </data>
+  <data name="Filter_CouldNotReadLibraryCaption" xml:space="preserve">
+    <value>Could not read the library</value>
+  </data>
   <data name="FindBetterQualityBooksDialog_ASIN" xml:space="preserve">
     <value>ASIN</value>
   </data>
@@ -2714,18 +2723,6 @@ To change default selections, go to: Settings &gt; Accounts</value>
   </data>
   <data name="ScanAccountsDialog_WhichAccounts" xml:space="preserve">
     <value>Which Accounts?</value>
-  </data>
-  <data name="SearchIndexRecovery_LibationCouldNotUseItsSearch" xml:space="preserve">
-    <value>Libation could not use its search index, and could not repair it automatically. Your library itself is fine; only searching and filtering are affected.
-
-To fix it by hand:
-1. In Settings, click &apos;Open log folder&apos;
-2. Close Libation
-3. Delete the SearchEngine folder you find there
-4. Start Libation again</value>
-  </data>
-  <data name="SearchIndexRecovery_SearchIndexNeedsAttention" xml:space="preserve">
-    <value>Search index needs attention</value>
   </data>
   <data name="SearchSyntaxDialog_AliceSAdventuresInWonderlandID" xml:space="preserve">
     <value>Alice&apos;s Adventures in
