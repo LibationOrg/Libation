@@ -774,6 +774,11 @@ public static class LibraryCommands
 	/// </summary>
 	public static event EventHandler<IEnumerable<LibraryBook>>? BookUserDefinedItemCommitted;
 
+	/// <summary>
+	/// Occurs when the user edits text metadata such as <see cref="Book.Title"/> or <see cref="Book.Description"/>.
+	/// </summary>
+	public static event EventHandler<IEnumerable<LibraryBook>>? BookMetadataCommitted;
+
 	#region Update book details
 	public static async Task<int> UpdateUserDefinedItemAsync(
 		this LibraryBook lb,
@@ -904,6 +909,59 @@ public static class LibraryCommands
 		catch (Exception ex)
 		{
 			Log.Logger.Error(ex, $"Error updating {nameof(Book.UserDefinedItem)}");
+			throw;
+		}
+	}
+
+	/// <summary>
+	/// Saves user-edited title and/or description for this book. Later library scans keep these values.
+	/// Null leaves a field unchanged; an empty description clears it.
+	/// </summary>
+	public static Task<int> UpdateBookMetadataAsync(this LibraryBook libraryBook, string? title = null, string? description = null)
+		=> Task.Run(() => updateBookMetadata(libraryBook, title, description));
+
+	private static int updateBookMetadata(LibraryBook libraryBook, string? title, string? description)
+	{
+		try
+		{
+			var trimmedTitle = string.IsNullOrWhiteSpace(title) ? null : title.Trim();
+			if (trimmedTitle is null && description is null)
+				return 0;
+
+			int qtyChanges;
+			using (var context = DbContexts.GetContext())
+			{
+				var dbBook = context.Books.FirstOrDefault(b => b.AudibleProductId == libraryBook.Book.AudibleProductId);
+				if (dbBook is null)
+					return 0;
+
+				if (trimmedTitle is not null)
+					dbBook.UpdateUserEditedTitle(trimmedTitle);
+
+				if (description is not null)
+					dbBook.UpdateUserEditedDescription(description);
+
+				qtyChanges = context.SaveChanges();
+			}
+
+			if (qtyChanges > 0)
+			{
+				// The grid rows hold detached copies. Update the copy the dialog was opened from before
+				// notifying the UI and search index.
+				if (trimmedTitle is not null)
+					libraryBook.Book.UpdateUserEditedTitle(trimmedTitle);
+
+				if (description is not null)
+					libraryBook.Book.UpdateUserEditedDescription(description);
+
+				BookMetadataCommitted?.Invoke(null, [libraryBook]);
+			}
+
+			return qtyChanges;
+		}
+		catch (Exception ex)
+		{
+			Log.Logger.Error(ex, "Error updating book title or description");
 			throw;
 		}
 	}

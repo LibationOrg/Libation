@@ -174,8 +174,17 @@ public class BookImporter : ItemsImporterBase
 	/// catalog, and "no summary" there can just as easily mean the response group was not asked for.
 	/// </para>
 	/// </summary>
+	internal static void syncTitle(Item item, Book book)
+	{
+		if (!book.HasUserEditedTitle)
+			book.UpdateTitle(item.Title, item.Subtitle);
+	}
+
 	internal static void syncDescription(Item item, Book book)
-		=> book.UpdateDescription(item.PlainTextDescription());
+	{
+		if (!book.HasUserEditedDescription)
+			book.UpdateDescription(item.PlainTextDescription());
+	}
 
 	/// <summary>
 	/// Brings a book's supplement into line with what this scan says about it.
@@ -219,7 +228,7 @@ public class BookImporter : ItemsImporterBase
 		book.UpdateLengthInMinutes(item.LengthInMinutes);
 
 		// Update the book titles, since formatting can change
-		book.UpdateTitle(item.Title, item.Subtitle);
+		syncTitle(item, book);
 
 		syncDescription(item, book);
 

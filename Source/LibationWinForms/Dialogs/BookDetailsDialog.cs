@@ -25,6 +25,8 @@ public partial class BookDetailsDialog : Form
 	public LiberatedStatus? PdfLiberatedStatus { get; private set; }
 
 	private string? originalTags;
+	private string? originalTitle;
+	private string? originalDescription;
 	private object? originalBookItem;
 	private object? originalPdfItem;
 
@@ -55,6 +57,7 @@ public partial class BookDetailsDialog : Form
 		{
 			field = value;
 			initDetails();
+			initTitleDescription();
 			initTags();
 			initLiberated();
 		}
@@ -99,6 +102,11 @@ public partial class BookDetailsDialog : Form
 			t += $"\r\nMy Rating:\r\n{myRating}";
 
 		this.detailsTb.Text = t;
+	}
+	private void initTitleDescription()
+	{
+		this.titleTb.Text = originalTitle = Book?.Title ?? "";
+		this.descriptionTb.Text = originalDescription = Book?.Description ?? "";
 	}
 	private void initTags() => this.newTagsTb.Text = originalTags = Book?.UserDefinedItem.Tags ?? "";
 	private void initLiberated()
@@ -150,6 +158,8 @@ public partial class BookDetailsDialog : Form
 
 	private async void saveBtn_Click(object sender, EventArgs e)
 	{
+		var newTitle = this.titleTb.Text != originalTitle ? this.titleTb.Text : null;
+		var newDescription = this.descriptionTb.Text != originalDescription ? this.descriptionTb.Text : null;
 		NewTags = this.newTagsTb.Text != originalTags ? this.newTagsTb.Text : null;
 		BookLiberatedStatus = bookLiberatedCb.SelectedItem is liberatedComboBoxItem bStatus && bStatus != originalBookItem ? bStatus.Status : null;
 		PdfLiberatedStatus = pdfLiberatedCb.Enabled && pdfLiberatedCb.SelectedItem is liberatedComboBoxItem pStatus && pStatus != originalPdfItem ? pStatus.Status : null;
@@ -157,14 +167,15 @@ public partial class BookDetailsDialog : Form
 		if (Entry is not { } entry)
 			return;
 
-		var (savedTags, savedBookItem, savedPdfItem) = (this.newTagsTb.Text, bookLiberatedCb.SelectedItem, pdfLiberatedCb.SelectedItem);
+		var (savedTitle, savedDescription, savedTags, savedBookItem, savedPdfItem) = (this.titleTb.Text, this.descriptionTb.Text, this.newTagsTb.Text, bookLiberatedCb.SelectedItem, pdfLiberatedCb.SelectedItem);
 
 		Invoke(() => saveBtn.Enabled = cancelBtn.Enabled = false);
+		await entry.LibraryBook.UpdateBookMetadataAsync(newTitle, newDescription);
 		await entry.LibraryBook.UpdateUserDefinedItemAsync(NewTags, BookLiberatedStatus, PdfLiberatedStatus);
 		// This window stays open after saving, so the next save compares against these.
 		// Unless another book was opened in it meanwhile, which has its own.
 		if (Entry == entry)
-			(originalTags, originalBookItem, originalPdfItem) = (savedTags, savedBookItem, savedPdfItem);
+			(originalTitle, originalDescription, originalTags, originalBookItem, originalPdfItem) = (savedTitle, savedDescription, savedTags, savedBookItem, savedPdfItem);
 		Invoke(() => saveBtn.Enabled = cancelBtn.Enabled = true);
 	}
 

@@ -70,6 +70,30 @@ public partial class ProductsGrid : UserControl
 		gridEntryDataGridView.CellContextMenuStripNeeded += GridEntryDataGridView_CellContextMenuStripNeeded;
 		removeGVColumn.Frozen = false;
 		defaultFont = gridEntryDataGridView.DefaultCellStyle.Font ?? gridEntryDataGridView.Font;
+		LibraryCommands.BookMetadataCommitted += ProductsGrid_BookMetadataCommitted;
+	}
+
+	private void ProductsGrid_BookMetadataCommitted(object? sender, IEnumerable<LibraryBook> books)
+	{
+		if (!InvokeRequired)
+		{
+			updateBookMetadata(books);
+			return;
+		}
+
+		if (!IsDisposed && IsHandleCreated)
+			BeginInvoke(() => updateBookMetadata(books));
+	}
+
+	private void updateBookMetadata(IEnumerable<LibraryBook> books)
+	{
+		if (bindingList is null)
+			return;
+
+		var bookEntries = GetAllBookEntries().ToDictionarySafe(b => b.AudibleProductId);
+		foreach (var book in books)
+			if (bookEntries.TryGetValue(book.Book.AudibleProductId, out var entry))
+				entry.UpdateBookMetadata();
 	}
 
 	#region Scaling

@@ -60,6 +60,12 @@ namespace DataLayer.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("HasUserEditedDescription")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("HasUserEditedTitle")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("IsAbridged")
                         .HasColumnType("INTEGER");
 

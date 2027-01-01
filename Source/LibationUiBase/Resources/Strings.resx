@@ -391,6 +391,9 @@ Book Rating:&#xD;
 {0}</value>
     <comment>{0} = bookRating</comment>
   </data>
+  <data name="BookDetailsDialog_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
   <data name="BookDetailsDialog_Details" xml:space="preserve">
     <value>Title: {0}
 Author(s): {1}
@@ -408,8 +411,8 @@ Audible ID: {7}</value>
   <data name="BookDetailsDialog_Downloaded" xml:space="preserve">
     <value>Downloaded</value>
   </data>
-  <data name="BookDetailsDialog_EditTags" xml:space="preserve">
-    <value>Edit Tags</value>
+  <data name="BookDetailsDialog_EditTitleDescriptionAndTags" xml:space="preserve">
+    <value>Edit title, description, and tags</value>
   </data>
   <data name="BookDetailsDialog_Error" xml:space="preserve">
     <value>Error</value>
@@ -445,6 +448,9 @@ Series: {0}</value>
   </data>
   <data name="BookDetailsDialog_TagsAreSeparatedByASpace" xml:space="preserve">
     <value>Tags are separated by a space. Each tag can contain letters, numbers, and underscores</value>
+  </data>
+  <data name="BookDetailsDialog_Title" xml:space="preserve">
+    <value>Title</value>
   </data>
   <data name="BookDetailsDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
     <value>To download again next time: change to Download Pending

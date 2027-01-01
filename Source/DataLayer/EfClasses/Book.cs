@@ -39,6 +39,10 @@ public class Book
 	private string? _titleWithSubtitle;
 	public string TitleWithSubtitle => _titleWithSubtitle ??= string.IsNullOrEmpty(Subtitle) ? Title : $"{Title}: {Subtitle}";
 	public string Description { get; private set; }
+	/// <summary>True once the user edits the title in Libation. Library scans then leave the title alone.</summary>
+	public bool HasUserEditedTitle { get; private set; }
+	/// <summary>True once the user edits the description in Libation. Library scans then leave the description alone.</summary>
+	public bool HasUserEditedDescription { get; private set; }
 	public int LengthInMinutes { get; private set; }
 	public ContentType ContentType { get; private set; }
 	public string Locale { get; private set; }
@@ -119,6 +123,15 @@ public class Book
 		_titleWithSubtitle = null;
 	}
 
+	/// <summary>Applies a user-edited title so later library scans do not replace it.</summary>
+	public void UpdateUserEditedTitle(string? title)
+	{
+		ArgumentValidator.EnsureNotNullOrWhiteSpace(title, nameof(title));
+		Title = title.Trim();
+		HasUserEditedTitle = true;
+		_titleWithSubtitle = null;
+	}
+
 	public void UpdateLengthInMinutes(int lengthInMinutes)
 		=> LengthInMinutes = lengthInMinutes;
 
@@ -127,6 +140,13 @@ public class Book
 		// don't overwrite with default values
 		if (!string.IsNullOrWhiteSpace(description))
 			Description = description.Trim();
+	}
+
+	/// <summary>Applies a user-edited description so later library scans do not replace it.</summary>
+	public void UpdateUserEditedDescription(string? description)
+	{
+		Description = description?.Trim() ?? "";
+		HasUserEditedDescription = true;
 	}
 
 	#region contributors, authors, narrators

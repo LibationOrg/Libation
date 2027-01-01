@@ -31,6 +31,10 @@
 			saveBtn = new System.Windows.Forms.Button();
 			newTagsTb = new System.Windows.Forms.TextBox();
 			tagsDescLbl = new System.Windows.Forms.Label();
+			titleLbl = new System.Windows.Forms.Label();
+			titleTb = new System.Windows.Forms.TextBox();
+			descLbl = new System.Windows.Forms.Label();
+			descriptionTb = new System.Windows.Forms.TextBox();
 			coverPb = new System.Windows.Forms.PictureBox();
 			detailsTb = new System.Windows.Forms.TextBox();
 			tagsGb = new System.Windows.Forms.GroupBox();
@@ -52,11 +56,11 @@
 			// saveBtn
 			// 
 			saveBtn.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
-			saveBtn.Location = new System.Drawing.Point(376, 427);
+			saveBtn.Location = new System.Drawing.Point(376, 566);
 			saveBtn.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			saveBtn.Name = "saveBtn";
 			saveBtn.Size = new System.Drawing.Size(88, 27);
-			saveBtn.TabIndex = 4;
+			saveBtn.TabIndex = 6;
 			saveBtn.Text = "Save";
 			saveBtn.UseVisualStyleBackColor = true;
 			saveBtn.Click += saveBtn_Click;
@@ -64,22 +68,62 @@
 			// newTagsTb
 			// 
 			newTagsTb.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			newTagsTb.Location = new System.Drawing.Point(7, 40);
+			newTagsTb.Location = new System.Drawing.Point(7, 173);
 			newTagsTb.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			newTagsTb.Name = "newTagsTb";
 			newTagsTb.ScrollBars = System.Windows.Forms.ScrollBars.Both;
 			newTagsTb.Size = new System.Drawing.Size(556, 23);
-			newTagsTb.TabIndex = 1;
+			newTagsTb.TabIndex = 5;
 			// 
 			// tagsDescLbl
 			// 
 			tagsDescLbl.AutoSize = true;
-			tagsDescLbl.Location = new System.Drawing.Point(7, 19);
+			tagsDescLbl.Location = new System.Drawing.Point(7, 153);
 			tagsDescLbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
 			tagsDescLbl.Name = "tagsDescLbl";
 			tagsDescLbl.Size = new System.Drawing.Size(459, 15);
-			tagsDescLbl.TabIndex = 0;
+			tagsDescLbl.TabIndex = 4;
 			tagsDescLbl.Text = "Tags are separated by a space. Each tag can contain letters, numbers, and underscores";
+			// 
+			// titleLbl
+			// 
+			titleLbl.AutoSize = true;
+			titleLbl.Location = new System.Drawing.Point(7, 20);
+			titleLbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+			titleLbl.Name = "titleLbl";
+			titleLbl.Size = new System.Drawing.Size(29, 15);
+			titleLbl.TabIndex = 0;
+			titleLbl.Text = "Title";
+			// 
+			// titleTb
+			// 
+			titleTb.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			titleTb.Location = new System.Drawing.Point(7, 40);
+			titleTb.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+			titleTb.Name = "titleTb";
+			titleTb.Size = new System.Drawing.Size(556, 23);
+			titleTb.TabIndex = 1;
+			// 
+			// descLbl
+			// 
+			descLbl.AutoSize = true;
+			descLbl.Location = new System.Drawing.Point(7, 70);
+			descLbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+			descLbl.Name = "descLbl";
+			descLbl.Size = new System.Drawing.Size(66, 15);
+			descLbl.TabIndex = 2;
+			descLbl.Text = "Description";
+			// 
+			// descriptionTb
+			// 
+			descriptionTb.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			descriptionTb.Location = new System.Drawing.Point(7, 90);
+			descriptionTb.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+			descriptionTb.Multiline = true;
+			descriptionTb.Name = "descriptionTb";
+			descriptionTb.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+			descriptionTb.Size = new System.Drawing.Size(556, 55);
+			descriptionTb.TabIndex = 3;
 			// 
 			// coverPb
 			// 
@@ -97,28 +141,32 @@
 			detailsTb.Name = "detailsTb";
 			detailsTb.ReadOnly = true;
 			detailsTb.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-			detailsTb.Size = new System.Drawing.Size(484, 202);
+			detailsTb.Size = new System.Drawing.Size(484, 196);
 			detailsTb.TabIndex = 3;
 			// 
 			// tagsGb
 			// 
 			tagsGb.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			tagsGb.Controls.Add(titleLbl);
+			tagsGb.Controls.Add(titleTb);
+			tagsGb.Controls.Add(descLbl);
+			tagsGb.Controls.Add(descriptionTb);
 			tagsGb.Controls.Add(tagsDescLbl);
 			tagsGb.Controls.Add(newTagsTb);
-			tagsGb.Location = new System.Drawing.Point(12, 220);
+			tagsGb.Location = new System.Drawing.Point(12, 216);
 			tagsGb.Name = "tagsGb";
-			tagsGb.Size = new System.Drawing.Size(570, 73);
+			tagsGb.Size = new System.Drawing.Size(570, 205);
 			tagsGb.TabIndex = 0;
 			tagsGb.TabStop = false;
-			tagsGb.Text = "Edit Tags";
+			tagsGb.Text = "Edit title, description, and tags";
 			// 
 			// cancelBtn
 			// 
 			cancelBtn.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
-			cancelBtn.Location = new System.Drawing.Point(494, 427);
+			cancelBtn.Location = new System.Drawing.Point(494, 566);
 			cancelBtn.Name = "cancelBtn";
 			cancelBtn.Size = new System.Drawing.Size(88, 27);
-			cancelBtn.TabIndex = 5;
+			cancelBtn.TabIndex = 7;
 			cancelBtn.Text = "Cancel";
 			cancelBtn.UseVisualStyleBackColor = true;
 			cancelBtn.Click += cancelBtn_Click;
@@ -131,7 +179,7 @@
 			liberatedGb.Controls.Add(bookLiberatedCb);
 			liberatedGb.Controls.Add(bookLiberatedLbl);
 			liberatedGb.Controls.Add(liberatedDescLbl);
-			liberatedGb.Location = new System.Drawing.Point(12, 299);
+			liberatedGb.Location = new System.Drawing.Point(12, 431);
 			liberatedGb.Name = "liberatedGb";
 			liberatedGb.Size = new System.Drawing.Size(570, 122);
 			liberatedGb.TabIndex = 1;
@@ -210,7 +258,7 @@
 			AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 			AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
 			CancelButton = cancelBtn;
-			ClientSize = new System.Drawing.Size(594, 466);
+			ClientSize = new System.Drawing.Size(594, 605);
 			Controls.Add(dolbyAtmosPb);
 			Controls.Add(audibleLink);
 			Controls.Add(liberatedGb);
@@ -242,6 +290,10 @@
 		private System.Windows.Forms.Button saveBtn;
         private System.Windows.Forms.TextBox newTagsTb;
         private System.Windows.Forms.Label tagsDescLbl;
+		private System.Windows.Forms.Label titleLbl;
+		private System.Windows.Forms.TextBox titleTb;
+		private System.Windows.Forms.Label descLbl;
+		private System.Windows.Forms.TextBox descriptionTb;
 		private System.Windows.Forms.PictureBox coverPb;
 		private System.Windows.Forms.TextBox detailsTb;
 		private System.Windows.Forms.GroupBox tagsGb;

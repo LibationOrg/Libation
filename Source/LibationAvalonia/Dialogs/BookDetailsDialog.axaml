@@ -4,8 +4,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="450"
-		MinWidth="550" MinHeight="450"
-		Width="650" Height="500"
+		MinWidth="550" MinHeight="550"
+		Width="650" Height="640"
         x:Class="LibationAvalonia.Dialogs.BookDetailsDialog"
 		xmlns:controls="clr-namespace:LibationAvalonia.Controls"
 		xmlns:dialogs="clr-namespace:LibationAvalonia.Dialogs"
@@ -45,12 +45,18 @@
 		</Grid>
 		
 		<controls:GroupBox
-			Label="{x:Static res:Strings.BookDetailsDialog_EditTags}"
+			Label="{x:Static res:Strings.BookDetailsDialog_EditTitleDescriptionAndTags}"
 			Grid.Row="1"
 			Margin="10,0,10,0">
 			
 			<StackPanel Orientation="Vertical">
-				<TextBlock FontSize="12" VerticalAlignment="Top" TextWrapping="Wrap" Text="{x:Static res:Strings.BookDetailsDialog_TagsAreSeparatedByASpace}" />
+				<TextBlock FontSize="12" Margin="0,0,0,3" Text="{x:Static res:Strings.BookDetailsDialog_Title}" />
+				<TextBox MinHeight="25" FontSize="12" Name="titleTbox" Text="{Binding TitleText, Mode=TwoWay}" />
+
+				<TextBlock FontSize="12" Margin="0,8,0,3" Text="{x:Static res:Strings.BookDetailsDialog_Description}" />
+				<TextBox MinHeight="60" MaxHeight="100" AcceptsReturn="True" TextWrapping="Wrap" FontSize="12" Name="descriptionTbox" Text="{Binding DescriptionText, Mode=TwoWay}" />
+
+				<TextBlock FontSize="12" Margin="0,8,0,0" VerticalAlignment="Top" TextWrapping="Wrap" Text="{x:Static res:Strings.BookDetailsDialog_TagsAreSeparatedByASpace}" />
 
 				<TextBox Margin="0,5,0,5"
 					MinHeight="25"

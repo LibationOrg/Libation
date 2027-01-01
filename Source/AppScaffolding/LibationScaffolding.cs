@@ -419,6 +419,9 @@ public static class LibationScaffolding
 		LibraryCommands.BookUserDefinedItemCommitted += (_, books)
 			=> SearchEngineCommands.OnBookUserDefinedItemCommitted(books);
 
+		LibraryCommands.BookMetadataCommitted += (_, books)
+			=> SearchEngineCommands.OnBookUserDefinedItemCommitted(books);
+
 		ApiExtended.AccountReRegistered += account
 			=> DownloadAttemptFailureStore.ClearForAccount(account.AccountId, DataLayer.DownloadFailureKind.LicenseDenied);
 	}

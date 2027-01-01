@@ -44,6 +44,8 @@ public partial class BookDetailsDialog : DialogWindow
 
 	// Null when the user left the value alone. A download can finish while this dialog is open, and saving the
 	// values it opened with would undo that.
+	public string? NewTitle => _viewModel is { } vm && vm.TitleText != vm.OriginalTitle ? vm.TitleText : null;
+	public string? NewDescription => _viewModel is { } vm && vm.DescriptionText != vm.OriginalDescription ? vm.DescriptionText : null;
 	public string? NewTags => _viewModel is { } vm && vm.Tags != vm.OriginalTags ? vm.Tags : null;
 	public LiberatedStatus? BookLiberatedStatus => _viewModel is { } vm && vm.BookLiberatedSelectedItem != vm.OriginalBookItem ? vm.BookLiberatedSelectedItem?.Status : null;
 	public LiberatedStatus? PdfLiberatedStatus => _viewModel is { } vm && vm.PdfLiberatedSelectedItem != vm.OriginalPdfItem ? vm.PdfLiberatedSelectedItem?.Status : null;
@@ -51,7 +53,7 @@ public partial class BookDetailsDialog : DialogWindow
 	public BookDetailsDialog()
 	{
 		InitializeComponent();
-		ControlToFocusOnShow = tagsTbox;
+		ControlToFocusOnShow = titleTbox;
 
 		if (Design.IsDesignMode)
 		{
@@ -76,7 +78,10 @@ public partial class BookDetailsDialog : DialogWindow
 	protected override async Task SaveAndCloseAsync()
 	{
 		if (Entry is not null)
+		{
+			await Entry.LibraryBook.UpdateBookMetadataAsync(NewTitle, NewDescription);
 			await Entry.LibraryBook.UpdateUserDefinedItemAsync(NewTags, BookLiberatedStatus, PdfLiberatedStatus);
+		}
 		await base.SaveAndCloseAsync();
 	}
 
@@ -102,6 +107,10 @@ public partial class BookDetailsDialog : DialogWindow
 	{
 		public Bitmap Cover { get; set; }
 		public string DetailsText { get; set; }
+		public string TitleText { get; set; }
+		public string OriginalTitle { get; }
+		public string DescriptionText { get; set; }
+		public string OriginalDescription { get; }
 		public string Tags { get; set; }
 		public string OriginalTags { get; }
 		public bool IsSpatial { get; }
@@ -123,6 +132,10 @@ public partial class BookDetailsDialog : DialogWindow
 			var link = $"https://www.audible.{locale.TopDomain}/pd/{libraryBook.Book.AudibleProductId}";
 			OpenInAudibleCommand = ReactiveCommand.Create(() => Go.To.Url(link));
 			IsSpatial = libraryBook.Book.IsSpatial;
+
+			//init editable metadata
+			TitleText = OriginalTitle = libraryBook.Book.Title;
+			DescriptionText = OriginalDescription = libraryBook.Book.Description;
 
 			//init tags
 			Tags = OriginalTags = libraryBook.Book.UserDefinedItem.Tags;
