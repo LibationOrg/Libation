@@ -230,7 +230,7 @@
 			this.label1.Name = "label1";
 			this.label1.Size = new System.Drawing.Size(64, 21);
 			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			this.label1.TabIndex = 5;
+			this.label1.TabIndex = 4;
 			this.label1.Text = "DL Limit:";
 			// 
 			// numericUpDown1
@@ -251,7 +251,7 @@
 			this.numericUpDown1.Name = "numericUpDown1";
 			this.numericUpDown1.Size = new System.Drawing.Size(84, 23);
 			this.numericUpDown1.Suffix = " MB/s";
-			this.numericUpDown1.TabIndex = 4;
+			this.numericUpDown1.TabIndex = 5;
 			this.numericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
 			this.numericUpDown1.ThousandsSeparator = true;
 			this.numericUpDown1.Value = new decimal(new int[] {

@@ -95,6 +95,7 @@
 			cancelBtn.Location = new System.Drawing.Point(348, 6);
 			cancelBtn.Margin = new System.Windows.Forms.Padding(0);
 			cancelBtn.Name = "cancelBtn";
+			cancelBtn.AccessibleName = "Cancel";
 			cancelBtn.Size = new System.Drawing.Size(20, 20);
 			cancelBtn.TabIndex = 4;
 			cancelBtn.UseVisualStyleBackColor = false;
@@ -131,6 +132,7 @@
 			moveUpBtn.ForeColor = System.Drawing.SystemColors.Control;
 			moveUpBtn.Location = new System.Drawing.Point(314, 24);
 			moveUpBtn.Name = "moveUpBtn";
+			moveUpBtn.AccessibleName = "Move up";
 			moveUpBtn.Size = new System.Drawing.Size(30, 17);
 			moveUpBtn.TabIndex = 5;
 			moveUpBtn.UseVisualStyleBackColor = false;
@@ -145,6 +147,7 @@
 			moveDownBtn.ForeColor = System.Drawing.SystemColors.Control;
 			moveDownBtn.Location = new System.Drawing.Point(314, 40);
 			moveDownBtn.Name = "moveDownBtn";
+			moveDownBtn.AccessibleName = "Move down";
 			moveDownBtn.Size = new System.Drawing.Size(30, 17);
 			moveDownBtn.TabIndex = 5;
 			moveDownBtn.UseVisualStyleBackColor = false;
@@ -159,6 +162,7 @@
 			moveFirstBtn.ForeColor = System.Drawing.SystemColors.Control;
 			moveFirstBtn.Location = new System.Drawing.Point(314, 3);
 			moveFirstBtn.Name = "moveFirstBtn";
+			moveFirstBtn.AccessibleName = "Move to top";
 			moveFirstBtn.Size = new System.Drawing.Size(30, 17);
 			moveFirstBtn.TabIndex = 5;
 			moveFirstBtn.UseVisualStyleBackColor = false;
@@ -173,6 +177,7 @@
 			moveLastBtn.ForeColor = System.Drawing.SystemColors.Control;
 			moveLastBtn.Location = new System.Drawing.Point(314, 63);
 			moveLastBtn.Name = "moveLastBtn";
+			moveLastBtn.AccessibleName = "Move to bottom";
 			moveLastBtn.Size = new System.Drawing.Size(30, 17);
 			moveLastBtn.TabIndex = 5;
 			moveLastBtn.UseVisualStyleBackColor = false;

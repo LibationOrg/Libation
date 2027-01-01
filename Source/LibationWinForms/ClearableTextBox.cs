@@ -27,6 +27,13 @@ public partial class ClearableTextBox : UserControl
 		set => textBox1.SelectionStart = value;
 	}
 
+	/// <summary>Screen readers name the inner text box, not this container, so pass the name on.</summary>
+	protected override void OnCreateControl()
+	{
+		base.OnCreateControl();
+		textBox1.AccessibleName = AccessibleName;
+	}
+
 	protected override void OnGotFocus(EventArgs e)
 	{
 		base.OnGotFocus(e);

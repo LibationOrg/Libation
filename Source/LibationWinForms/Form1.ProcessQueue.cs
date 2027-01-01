@@ -117,6 +117,7 @@ public partial class Form1
 
 		Configuration.Instance.SetNonString(splitContainer1.Panel2Collapsed, nameof(splitContainer1.Panel2Collapsed));
 		toggleQueueHideBtn.Text = splitContainer1.Panel2Collapsed ? "❰❰❰" : "❱❱❱";
+		toggleQueueHideBtn.AccessibleName = splitContainer1.Panel2Collapsed ? "Show process queue" : "Hide process queue";
 	}
 
 	private void ToggleQueueHideBtn_Click(object sender, EventArgs e)

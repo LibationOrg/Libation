@@ -50,6 +50,7 @@
 			button1.Size = new System.Drawing.Size(20, 20);
 			button1.TabIndex = 1;
 			button1.Text = "X";
+			button1.AccessibleName = "Clear";
 			button1.UseVisualStyleBackColor = true;
 			button1.Click += button1_Click;
 			// 
