@@ -72,6 +72,13 @@ public partial class ProductsGrid : UserControl
 		defaultFont = gridEntryDataGridView.DefaultCellStyle.Font ?? gridEntryDataGridView.Font;
 	}
 
+	/// <summary>Screen readers name the inner grid, not this container, so pass the name on.</summary>
+	protected override void OnCreateControl()
+	{
+		base.OnCreateControl();
+		gridEntryDataGridView.AccessibleName = AccessibleName;
+	}
+
 	#region Scaling
 
 	[PropertyChangeFilter(nameof(Configuration.GridFontScaleFactor))]

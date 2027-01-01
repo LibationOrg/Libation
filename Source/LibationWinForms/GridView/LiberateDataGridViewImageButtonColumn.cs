@@ -20,6 +20,13 @@ internal class LiberateDataGridViewImageButtonCell : DataGridViewImageButtonCell
 {
 	public LiberateDataGridViewImageButtonCell() : base("Liberate button") { }
 
+	/// <summary>
+	/// Screen readers and copied rows read the cell's formatted value, which would otherwise be the
+	/// <see cref="EntryStatus"/> type name. Painting passes null and is unaffected.
+	/// </summary>
+	protected override object? GetFormattedValue(object? value, int rowIndex, ref DataGridViewCellStyle cellStyle, System.ComponentModel.TypeConverter? valueTypeConverter, System.ComponentModel.TypeConverter? formattedValueTypeConverter, DataGridViewDataErrorContexts context)
+		=> value is EntryStatus status ? status.StatusText : base.GetFormattedValue(value, rowIndex, ref cellStyle, valueTypeConverter, formattedValueTypeConverter, context);
+
 	private static readonly Brush DISABLED_GRAY = new SolidBrush(Color.FromArgb(0x60, Color.LightGray));
 	private static readonly Color HiddenForeColor = Color.LightGray;
 	private static readonly Color SERIES_BG_COLOR = Color.FromArgb(230, 255, 230);

@@ -115,6 +115,7 @@
             this.filterHelpBtn.Size = new System.Drawing.Size(26, 27);
             this.filterHelpBtn.TabIndex = 3;
             this.filterHelpBtn.Text = "?";
+            this.filterHelpBtn.AccessibleName = "Search syntax help";
             this.filterHelpBtn.UseVisualStyleBackColor = true;
             this.filterHelpBtn.Click += new System.EventHandler(this.filterHelpBtn_Click);
             // 
@@ -138,6 +139,7 @@
             this.filterSearchTb.Location = new System.Drawing.Point(195, 5);
             this.filterSearchTb.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.filterSearchTb.Name = "filterSearchTb";
+            this.filterSearchTb.AccessibleName = "Search library";
             this.filterSearchTb.Size = new System.Drawing.Size(681, 25);
             this.filterSearchTb.TabIndex = 1;
             this.filterSearchTb.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.filterSearchTb_KeyPress);
@@ -666,6 +668,7 @@
             this.toggleQueueHideBtn.Size = new System.Drawing.Size(33, 27);
             this.toggleQueueHideBtn.TabIndex = 8;
             this.toggleQueueHideBtn.Text = "❱❱❱";
+            this.toggleQueueHideBtn.AccessibleName = "Hide process queue";
             this.toggleQueueHideBtn.UseVisualStyleBackColor = true;
             this.toggleQueueHideBtn.Click += new System.EventHandler(this.ToggleQueueHideBtn_Click);
             // 

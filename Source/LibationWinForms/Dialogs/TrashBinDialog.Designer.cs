@@ -104,6 +104,7 @@
 			productsGrid1.DisableContextMenu = true;
 			productsGrid1.Location = new System.Drawing.Point(12, 62);
 			productsGrid1.Name = "productsGrid1";
+			productsGrid1.AccessibleName = "Trash bin";
 			productsGrid1.SearchEngine = null;
 			productsGrid1.Size = new System.Drawing.Size(776, 382);
 			productsGrid1.TabIndex = 3;

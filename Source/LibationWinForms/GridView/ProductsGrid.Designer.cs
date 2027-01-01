@@ -36,7 +36,7 @@ namespace LibationWinForms.GridView
 			gridEntryDataGridView = new System.Windows.Forms.DataGridView();
 			removeGVColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
 			liberateGVColumn = new LiberateDataGridViewImageButtonColumn();
-			coverGVColumn = new System.Windows.Forms.DataGridViewImageColumn();
+			coverGVColumn = new CoverGridViewColumn();
 			titleGVColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			authorsGVColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			narratorsGVColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -329,7 +329,7 @@ namespace LibationWinForms.GridView
 		private SyncBindingSource syncBindingSource;
 		private System.Windows.Forms.DataGridViewCheckBoxColumn removeGVColumn;
 		private LiberateDataGridViewImageButtonColumn liberateGVColumn;
-		private System.Windows.Forms.DataGridViewImageColumn coverGVColumn;
+		private CoverGridViewColumn coverGVColumn;
 		private System.Windows.Forms.DataGridViewTextBoxColumn titleGVColumn;
 		private System.Windows.Forms.DataGridViewTextBoxColumn authorsGVColumn;
 		private System.Windows.Forms.DataGridViewTextBoxColumn narratorsGVColumn;

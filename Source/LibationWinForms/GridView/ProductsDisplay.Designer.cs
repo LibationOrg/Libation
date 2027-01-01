@@ -37,6 +37,7 @@
 			productsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
 			productsGrid.Location = new System.Drawing.Point(0, 0);
 			productsGrid.Name = "productsGrid";
+			productsGrid.AccessibleName = "Library";
 			productsGrid.Size = new System.Drawing.Size(1510, 380);
 			productsGrid.TabIndex = 0;
 			productsGrid.VisibleCountChanged += productsGrid_VisibleCountChanged;

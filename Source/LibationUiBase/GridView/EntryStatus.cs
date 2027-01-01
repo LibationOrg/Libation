@@ -136,14 +136,45 @@ public class EntryStatus : ReactiveObject, IComparable
 
 	private string GetTooltip()
 	{
+		var mouseoverText = string.Concat(GetStatusParts());
+
+		if (!IsSeries && !IsUnavailable && BookStatus != LiberatedStatus.Error &&
+			(BookStatus == LiberatedStatus.NotLiberated ||
+			BookStatus == LiberatedStatus.PartialDownload ||
+			PdfStatus == LiberatedStatus.NotLiberated))
+			mouseoverText += Strings.EntryStatus_ClickToDownload;
+
+		return mouseoverText;
+	}
+
+	/// <summary>
+	/// The tooltip's status as one line for screen readers and copied rows, e.g. "Liberated, PDF downloaded".
+	/// The tooltip's line breaks both separate facts and wrap long ones, so it is rebuilt from its parts.
+	/// </summary>
+	public string StatusText
+		=> string.Join(", ", GetStatusParts()
+			.Select(p => string.Join(' ', p.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)))
+			.Where(p => p.Length > 0));
+
+	private IEnumerable<string> GetStatusParts()
+	{
 		if (IsSeries)
-			return Expanded ? Strings.EntryStatus_ClickToCollapse : Strings.EntryStatus_ClickToExpand;
+		{
+			yield return Expanded ? Strings.EntryStatus_ClickToCollapse : Strings.EntryStatus_ClickToExpand;
+			yield break;
+		}
 
 		if (IsUnavailable)
-			return Strings.EntryStatus_ThisBookCannotBeDownloadedBecause;
+		{
+			yield return Strings.EntryStatus_ThisBookCannotBeDownloadedBecause;
+			yield break;
+		}
 
 		if (BookStatus == LiberatedStatus.Error)
-			return Strings.EntryStatus_BookDownloadedERROR;
+		{
+			yield return Strings.EntryStatus_BookDownloadedERROR;
+			yield break;
+		}
 
 		string libState = BookStatus switch
 		{
@@ -166,14 +197,9 @@ public class EntryStatus : ReactiveObject, IComparable
 
 		var plusState = isAudiblePlus ? Strings.EntryStatus_AudiblePlusTitle : "";
 
-		var mouseoverText = libState + pdfState + plusState;
-
-		if (BookStatus == LiberatedStatus.NotLiberated ||
-			BookStatus == LiberatedStatus.PartialDownload ||
-			PdfStatus == LiberatedStatus.NotLiberated)
-			mouseoverText += Strings.EntryStatus_ClickToDownload;
-
-		return mouseoverText;
+		yield return libState;
+		yield return pdfState;
+		yield return plusState;
 	}
 
 	/// <summary>
