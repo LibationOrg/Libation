@@ -403,6 +403,9 @@ namespace DataLayer.Migrations
                             b1.Property<int>("BookStatus")
                                 .HasColumnType("INTEGER");
 
+                            b1.Property<int?>("BookmarksStatus")
+                                .HasColumnType("INTEGER");
+
                             b1.Property<bool>("IsFinished")
                                 .HasColumnType("INTEGER");
 

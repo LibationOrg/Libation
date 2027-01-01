@@ -34,10 +34,15 @@ public partial class LiberatedStatusBatchManualDialog : DialogWindow
 		new liberatedComboBoxItem { Status = LiberatedStatus.NotLiberated, Text = Strings.LiberatedStatusBatchManualDialog_DownloadPending },
 	];
 
-	public LiberatedStatusBatchManualDialog(bool isPdf) : this()
+	public LiberatedStatusBatchManualDialog(bool isPdf, bool isBookmarks = false) : this()
 	{
 		if (isPdf)
 			Title = Strings.LiberatedStatusBatchManualDialog_LiberatedStatusWhetherThePdfHas;
+		else if (isBookmarks)
+		{
+			Title = Strings.LiberatedStatusBatchManualDialog_LiberatedStatusWhetherTheBookmarksHave;
+			StatusLabel.Text = Strings.LiberatedStatusBatchManualDialog_Bookmarks;
+		}
 	}
 
 	public LiberatedStatusBatchManualDialog()

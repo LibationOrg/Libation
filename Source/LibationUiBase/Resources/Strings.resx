@@ -903,6 +903,14 @@ Audible Plus title</value>
   <data name="EntryStatus_BookDownloadedERROR" xml:space="preserve">
     <value>Book downloaded ERROR</value>
   </data>
+  <data name="EntryStatus_BookmarksDownloaded" xml:space="preserve">
+    <value>&#xD;
+Bookmarks downloaded</value>
+  </data>
+  <data name="EntryStatus_BookmarksDownloadPending" xml:space="preserve">
+    <value>&#xD;
+Bookmarks download pending</value>
+  </data>
   <data name="EntryStatus_ClickToCollapse" xml:space="preserve">
     <value>Click to Collapse</value>
   </data>
@@ -1287,6 +1295,12 @@ Are you sure you want to remove the following {0}?
     <value>Mark as &apos;{0}Downloaded&apos;</value>
     <comment>{0} = Accelerator</comment>
   </data>
+  <data name="GridContextMenu_MarkBookmarksAsDownloaded" xml:space="preserve">
+    <value>Mark Bookmarks as &apos;Downloaded&apos;</value>
+  </data>
+  <data name="GridContextMenu_MarkBookmarksAsDownloadPending" xml:space="preserve">
+    <value>Mark Bookmarks as &apos;Download Pending&apos;</value>
+  </data>
   <data name="GridContextMenu_MarkPDFAsDownloadPending" xml:space="preserve">
     <value>Mark PDF as &apos;Download Pending&apos;</value>
   </data>
@@ -1563,11 +1577,17 @@ Would you like to create new install settings in this folder?
   <data name="LiberatedStatusBatchManualDialog_Book" xml:space="preserve">
     <value>Book</value>
   </data>
+  <data name="LiberatedStatusBatchManualDialog_Bookmarks" xml:space="preserve">
+    <value>Bookmarks</value>
+  </data>
   <data name="LiberatedStatusBatchManualDialog_DownloadPending" xml:space="preserve">
     <value>Download Pending</value>
   </data>
   <data name="LiberatedStatusBatchManualDialog_Downloaded" xml:space="preserve">
     <value>Downloaded</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_LiberatedStatusWhetherTheBookmarksHave" xml:space="preserve">
+    <value>Liberated status: Whether the bookmarks have been downloaded</value>
   </data>
   <data name="LiberatedStatusBatchManualDialog_LiberatedStatusWhetherTheBookHas" xml:space="preserve">
     <value>Liberated status: Whether the book has been downloaded</value>
@@ -1593,6 +1613,10 @@ To not download: change to Downloaded</value>
   <data name="LibraryStatsText_Backups" xml:space="preserve">
     <value>BACKUPS: No progress: {0}  In process: {1}  Fully backed up: {2}</value>
     <comment>{0}, {1}, {2} = counts of books</comment>
+  </data>
+  <data name="LibraryStatsText_BookmarksPending" xml:space="preserve">
+    <value>  Bookmarks pending: {0}</value>
+    <comment>Appended to the backups line. {0} = count</comment>
   </data>
   <data name="LibraryStatsText_Errors" xml:space="preserve">
     <value>  Errors: {0}</value>
@@ -1726,6 +1750,10 @@ Copy the current url from your browser&apos;s address bar and paste it here: </v
   <data name="MainVM_BookAndPDFBackupsRemaining" xml:space="preserve">
     <value>Book and PDF Backups: {0} remaining</value>
     <comment>{0} = count</comment>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo5" xml:space="preserve">
+    <value>Are you sure you want to replace bookmarks downloaded status in {0}?</value>
+    <comment>{0} = "this 1 book" or "these 3 books" (MessageBox_ThisBook / MessageBox_TheseBooks)</comment>
   </data>
   <data name="MainVM_BooksLocationUnavailable" xml:space="preserve">
     <value>Books Location Unavailable</value>
@@ -2050,6 +2078,12 @@ Please move or delete the account settings file &apos;{0}&apos;
   </data>
   <data name="MainWindow_SetBookDownloadedStatusManually2" xml:space="preserve">
     <value>Set book &apos;_Downloaded&apos; status manually...</value>
+  </data>
+  <data name="MainWindow_SetBookmarksDownloadedStatusManually" xml:space="preserve">
+    <value>Set bookmarks &apos;Downloaded&apos; status manually...</value>
+  </data>
+  <data name="MainWindow_SetBookmarksDownloadedStatusManually2" xml:space="preserve">
+    <value>Set _bookmarks &apos;Downloaded&apos; status manually...</value>
   </data>
   <data name="MainWindow_SetDownloadedStatusAutomatically" xml:space="preserve">
     <value>Set &apos;Downloaded&apos; status automatically...</value>
@@ -2586,6 +2620,12 @@ Wait for them to finish, or cancel the current queue, then try the upload again.
   </data>
   <data name="ProductsDisplay_Authors" xml:space="preserve">
     <value>Authors</value>
+  </data>
+  <data name="ProductsDisplay_Bookmarks" xml:space="preserve">
+    <value>Bookmarks</value>
+  </data>
+  <data name="ProductsDisplay_BookmarksDownloadStatusTip" xml:space="preserve">
+    <value>Bookmarks download status. Right-click to change it.</value>
   </data>
   <data name="ProductsDisplay_Category" xml:space="preserve">
     <value>Category</value>

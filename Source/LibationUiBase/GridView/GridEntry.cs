@@ -74,6 +74,8 @@ public abstract class GridEntry : ReactiveObject
 	public string? BookTags { get => field; private set => RaiseAndSetIfChanged(ref field, value); }
 	public bool IsSpatial { get => field; protected set => RaiseAndSetIfChanged(ref field, value); }
 	public bool IsFinished { get => field; private set => RaiseAndSetIfChanged(ref field, value); }
+	/// <summary>The "Bookmarks" column: "Downloaded", "Download Pending", or empty when their status is unknown.</summary>
+	public string? BookmarksStatus { get => field; private set => RaiseAndSetIfChanged(ref field, value); }
 	public string? IncludedUntil { get => field; protected set => RaiseAndSetIfChanged(ref field, value); }
 	public string? Account { get => field; protected set => RaiseAndSetIfChanged(ref field, value); }
 
@@ -135,6 +137,7 @@ public abstract class GridEntry : ReactiveObject
 		BookTags = GetBookTags();
 		IsSpatial = Book.IsSpatial;
 		IsFinished = Book.UserDefinedItem.IsFinished;
+		BookmarksStatus = GetBookmarksStatusDisplay(Book.UserDefinedItem.BookmarksStatus);
 		IncludedUntil = GetIncludedUntilString();
 		Account = libraryBook.Account;
 
@@ -154,6 +157,12 @@ public abstract class GridEntry : ReactiveObject
 		int bookLenMins = GetLengthInMinutes();
 		return bookLenMins == 0 ? "" : string.Format(Strings.GridEntry_HrMin, (bookLenMins / 60), (bookLenMins % 60));
 	}
+	private static string GetBookmarksStatusDisplay(LiberatedStatus? bookmarksStatus) => bookmarksStatus switch
+	{
+		LiberatedStatus.Liberated => Strings.LiberatedStatusBatchManualDialog_Downloaded,
+		LiberatedStatus.NotLiberated => Strings.LiberatedStatusBatchManualDialog_DownloadPending,
+		_ => string.Empty
+	};
 
 	#endregion
 
@@ -186,7 +195,12 @@ public abstract class GridEntry : ReactiveObject
 		{
 			case nameof(udi.BookStatus) when Liberate is not null:
 			case nameof(udi.PdfStatus) when Liberate is not null:
-				Liberate.Invalidate(nameof(Liberate.BookStatus), nameof(Liberate.PdfStatus), nameof(Liberate.IsUnavailable), nameof(Liberate.ButtonImage), nameof(Liberate.ToolTip));
+				Liberate.Invalidate(nameof(Liberate.BookStatus), nameof(Liberate.PdfStatus), nameof(Liberate.IsUnavailable), nameof(Liberate.IsLiberateEnabled), nameof(Liberate.ButtonImage), nameof(Liberate.ToolTip));
+				RaisePropertyChanged(nameof(Liberate));
+				break;
+			case nameof(udi.BookmarksStatus) when Liberate is not null:
+				BookmarksStatus = GetBookmarksStatusDisplay(udi.BookmarksStatus);
+				Liberate.Invalidate(nameof(Liberate.BookmarksStatus), nameof(Liberate.IsUnavailable), nameof(Liberate.IsLiberateEnabled), nameof(Liberate.ToolTip));
 				RaisePropertyChanged(nameof(Liberate));
 				break;
 			case nameof(udi.Tags) when Liberate is not null:
@@ -234,6 +248,7 @@ public abstract class GridEntry : ReactiveObject
 		nameof(DateAdded) => DateAdded,
 		nameof(IsSpatial) => IsSpatial,
 		nameof(IsFinished) => IsFinished,
+		nameof(BookmarksStatus) => BookmarksStatus,
 		nameof(IncludedUntil) => GetIncludedUntil() ?? default,
 		nameof(Account) => Account,
 		_ => null
@@ -251,6 +266,7 @@ public abstract class GridEntry : ReactiveObject
 		nameof(Category) => string.IsNullOrWhiteSpace(Category),
 		nameof(Misc) => string.IsNullOrWhiteSpace(Misc),
 		nameof(BookTags) => string.IsNullOrWhiteSpace(BookTags),
+		nameof(BookmarksStatus) => string.IsNullOrWhiteSpace(BookmarksStatus),
 		nameof(IncludedUntil) => string.IsNullOrWhiteSpace(IncludedUntil),
 		nameof(LastDownload) => LastDownload?.IsValid is not true,
 		_ => false

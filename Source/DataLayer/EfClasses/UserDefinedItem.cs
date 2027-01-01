@@ -228,6 +228,36 @@ public partial class UserDefinedItem
 			}
 		}
 	}
+
+	private LiberatedStatus? _bookmarksStatus;
+	/// <summary>
+	/// Whether this book's clips and bookmarks have been saved to disk. Null until their download state is first
+	/// recorded: <see cref="LiberatedStatus.Liberated"/> once a clips/bookmarks file has been downloaded, either with
+	/// the book or on its own, and <see cref="LiberatedStatus.NotLiberated"/> when the user marks them for a fresh
+	/// download.
+	/// </summary>
+	public LiberatedStatus? BookmarksStatus
+	{
+		get => _bookmarksStatus;
+		internal set
+		{
+			if (_bookmarksStatus != value)
+			{
+				_bookmarksStatus = value;
+				OnItemChanged(nameof(BookmarksStatus));
+			}
+		}
+	}
+	/// <summary>
+	/// Null leaves the status as it is, so callers can pass "not changing it" the same way they do for
+	/// <see cref="PdfStatus"/>. Unlike a PDF, which exists only for some titles, any book can have bookmarks, so a
+	/// book with no recorded state may still be marked.
+	/// </summary>
+	public void SetBookmarksStatus(LiberatedStatus? bookmarksStatus)
+	{
+		if (bookmarksStatus.HasValue)
+			BookmarksStatus = bookmarksStatus;
+	}
 	#endregion
 
 	#region IsFinished
